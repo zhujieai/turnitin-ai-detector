@@ -240,6 +240,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
         <button
           type="button"
           data-tool-start
+          data-jtbd-action="ai-score-check"
           className="ss-primary score-start"
           aria-disabled={!ready || busy}
           aria-busy={busy}
