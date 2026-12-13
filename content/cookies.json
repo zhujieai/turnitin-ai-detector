@@ -1,0 +1,39 @@
+{
+  "title": "Cookie Policy — Turnitin AI Detector",
+  "description": "Which cookies Turnitin AI Detector sets: only what the contact form and sign-in need, plus Stripe's own payment cookies. No tracking or ad cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "The tool page needs no cookies: the free check runs in your browser and nothing about your visit is tracked there. Cookies are set only where the site needs to remember something: keeping you signed in after a purchase, and keeping the contact form working between the steps of sending a message. These are functional cookies only. There are no advertising, analytics or cross-site tracking cookies."
+    },
+    {
+      "id": "stripe-cookies",
+      "title": "Cookies set by Stripe",
+      "body": "During checkout, Stripe sets its own cookies to process the payment securely and prevent fraud. Those cookies belong to Stripe, not this site, and are covered by Stripe's own policies."
+    },
+    {
+      "id": "clearing-cookies",
+      "title": "Clearing them",
+      "body": "Any browser can delete or block cookies in its settings; blocking the functional ones may stop sign-in and the contact form from working. How the site handles data overall is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Turnitin AI Detector"
+    }
+  }
+}
