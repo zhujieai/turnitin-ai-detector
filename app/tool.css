@@ -87,10 +87,16 @@
 .score-start:hover:not([aria-disabled="true"]) { background: var(--accent-deep, var(--accent)); }
 .score-start:active:not([aria-disabled="true"]) { transform: translateY(1px); }
 .score-start:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.score-start[aria-disabled="true"] { background: var(--accent); color: var(--on-accent); opacity: 0.5; cursor: not-allowed; }
+/* The one primary action keeps its solid accent fill while it waits for input; full-opacity ink on it. */
+.score-start.ss-primary:where(:disabled, [aria-disabled="true"]) { opacity: 1; }
+.score-start:hover[aria-disabled="true"] { background: var(--accent-deep, var(--accent)); }
 .score-start[aria-busy="true"] { opacity: 1; cursor: progress; }
 .score-hint { flex: 1 1 12rem; margin: 0; font-size: var(--step--1); color: var(--text-muted); }
 .score-message { margin: var(--space-2xs) 0 0; font-size: var(--step--1); color: var(--text-muted); }
+
+/* Comparison table: one cell per column; the row label keeps room for its words, so it never squeezes. */
+.ss-scroll .site-table th[scope="col"] { white-space: nowrap; }
+.ss-scroll .site-table th[scope="row"] { min-inline-size: 6.5rem; }
 
 .score-error { margin: var(--space-2xs) 0 0; padding: var(--space-2xs) var(--space-s); border-radius: var(--radius-control, 8px); background: var(--bad-wash); color: var(--bad-ink); font-size: var(--step-0); font-weight: 600; }
 

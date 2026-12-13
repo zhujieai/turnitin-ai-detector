@@ -43,8 +43,8 @@ export function sectionParts(section: Record<string, unknown>): ReactNode[] {
         {table.caption ? <caption>{inline(table.caption)}</caption> : null}
         <thead>
           <tr>
-            <th scope="col">{table.columns.length === 4 && table.rows[0].cells.length > table.columns.length ? "" : ""}</th>
-            {table.columns.map((column, i) => (i === 0 ? null : <th key={i} scope="col">{inline(column)}</th>))}
+            <th scope="col" aria-label={String(table.columns[0] ?? "")}></th>
+            {table.columns.map((column, i) => (<th key={i} scope="col">{inline(column)}</th>))}
           </tr>
         </thead>
         <tbody>

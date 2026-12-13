@@ -19,7 +19,7 @@ a:hover { color: var(--accent); }
 button.ss-primary, .ss-primary { background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--radius-small); font-weight: 600; }
 button.ss-primary:hover { background: #9E2019; }
 button.ss-primary:active { background: #8A1B15; }
-button.ss-primary[aria-disabled='true'] { background: var(--accent); opacity: 0.45; cursor: not-allowed; }
+button.ss-primary[aria-disabled='true'] { background: var(--accent); color: var(--on-accent); cursor: not-allowed; }
 .ss-secondary { background: var(--surface); color: var(--secondary); border: 1.5px solid var(--line); border-radius: var(--radius-small); }
 .ss-secondary:hover { border-color: var(--secondary); }
 :focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
