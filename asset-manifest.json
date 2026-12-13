@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/entities/overall-ai-score.svg",
+    "/images/entities/paragraph-signals.svg",
+    "/images/entities/sentence-flags.svg",
+    "/images/entities/private-by-design.svg",
+    "/images/entities/low.svg",
+    "/images/entities/medium.svg",
+    "/images/entities/high.svg",
+    "/images/entities/price.svg",
+    "/images/entities/cloud-generations.svg",
+    "/images/entities/device-check.svg",
+    "/images/entities/renews.svg",
+    "/images/entities/credits-reset.svg",
+    "/images/entities/where-the-result-is-made.svg"
+  ],
+  "missing": []
+}

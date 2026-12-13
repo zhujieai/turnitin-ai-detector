@@ -1,0 +1,62 @@
+{
+  "title": "Contact Turnitin AI Detector",
+  "description": "Write to the team behind this free Turnitin AI checker: a result that looks wrong, a feature idea, a billing question or a privacy request.",
+  "h1": "Contact Turnitin AI Detector",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Check a draft now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-to-us",
+      "title": "What to write about",
+      "body": "Turnitin AI Detector is an independent site run by its owner, with no affiliation to Turnitin, LLC. The message form on this page reaches that owner directly, and most messages get a reply within a few days.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the exact text you checked, the ai score the tool gave you, and the score or judgment you expected. The tool explains its estimate with sentence level analysis, so the paragraph-level signals in your result also help. Paste the text in the message; do not attach files."
+        },
+        {
+          "title": "A missing feature or a billing question",
+          "body": "Tell us what you tried to do and what happened instead. For billing, include the email address you paid with and roughly when the charge appeared, so the payment can be found. Questions about what the paid plan includes are answered on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and the email address it is tied to. What the site stores, and what it never stores, is set out in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Three things, each said once here.",
+      "items": [
+        {
+          "title": "Writing or rewriting your essay",
+          "body": "This is a checking tool. It estimates how much of a text reads as large language model output; it does not write, edit or rewrite text for you."
+        },
+        {
+          "title": "Overturning a school's decision",
+          "body": "We have no connection to Turnitin, LLC or any institution, and cannot interpret, contest or remove an official result. If your school flagged a draft, ask your instructor what was flagged and why."
+        },
+        {
+          "title": "Official scores",
+          "body": "The ai score here is an estimate computed in your browser, not an official pre submission check. It tells you what to review before you submit; it does not predict any institution's number."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Turnitin AI Detector",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Turnitin AI Detector"
+    }
+  }
+}

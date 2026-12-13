@@ -1,0 +1,54 @@
+{
+  "title": "Privacy Policy — Turnitin AI Detector",
+  "description": "How Turnitin AI Detector handles your text: the free check runs on your own device and never uploads it; only a paid cloud generation sends input to the server.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-check-stays-on-your-device",
+      "title": "The free check stays on your device",
+      "body": "When you paste or upload English text for the free check, the analysis runs entirely in your browser. Human written text and AI-like patterns are compared on your own machine, so the text itself is never uploaded and never reaches the site's server. No account is needed for this, and the site keeps no copy of what you checked."
+    },
+    {
+      "id": "paid-generations",
+      "title": "Paid cloud generations",
+      "body": "A paid cloud generation is different: to run a stronger cloud model on your text, the generation sends your input to the site's server, processes it, and does not keep the text afterwards. Only purchase records are kept: the email address you paid with, what you bought, and when."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments are handled by Stripe. Card details go to Stripe under its own privacy policy; this site never receives or stores your card number."
+    },
+    {
+      "id": "messages-and-requests",
+      "title": "Messages and deletion requests",
+      "body": "A message sent through the [contact form](/contact/) is kept so it can be answered, and deleted once the thread is closed. To have a purchase record or a message deleted, write through that same form and say which email address it is tied to."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site uses the minimum cookies its forms and sign-in need. The detail is on the [cookie page](/cookies/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Turnitin AI Detector"
+    }
+  }
+}

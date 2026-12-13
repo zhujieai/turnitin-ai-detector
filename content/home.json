@@ -1,0 +1,290 @@
+{
+  "title": "Turnitin AI Detector — Free AI Score Check Before You Submit",
+  "description": "Paste your essay and get an estimated AI score with per-paragraph reasons. Runs in your browser — your text never leaves your device. Free, no sign-up.",
+  "h1": "Turnitin AI Detector",
+  "heroText": "Paste your essay, get an estimated AI score with reasons for every flagged paragraph, and decide what to change before you hand it in. The check runs entirely in your browser: your text never leaves your device, there is no sign-up, and every result is labelled an estimate — this is an independent pre-submission checker, not the Turnitin AI detector your school runs.",
+  "ctas": [
+    {
+      "label": "Check my text",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What you get from one check",
+      "body": "One check reads your whole draft and answers the question you actually have: which parts read as AI written, and why. It runs on your device, so nothing about your essay is uploaded.",
+      "items": [
+        {
+          "title": "An overall score with confidence",
+          "body": "An estimated share of your text that reads as AI generated, shown with a confidence label so you know how much weight the estimate can carry."
+        },
+        {
+          "title": "Paragraph and sentence flags",
+          "body": "Each paragraph gets its own signal, and flagged sentences carry a named reason such as predictable sentence flow or generic academic language."
+        },
+        {
+          "title": "Reasons, not just a number",
+          "body": "The point is knowing what to revise. Every flag tells you which pattern triggered it, so the fix is in your hands."
+        }
+      ],
+      "table": {
+        "caption": "What one free check includes",
+        "columns": [
+          "Included",
+          "What it means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Overall AI score",
+              "An estimate for the whole document, with a confidence label"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-13"
+          },
+          {
+            "cells": [
+              "Paragraph signals",
+              "A separate AI-likelihood reading for each paragraph"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-13"
+          },
+          {
+            "cells": [
+              "Sentence flags",
+              "Flagged sentences with a named reason for each"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-13"
+          },
+          {
+            "cells": [
+              "Private by design",
+              "The free check runs on your device; your text is never uploaded"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-13"
+          }
+        ],
+        "lastCheckedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the check works",
+      "body": "Four steps, and every one of them happens in your browser. No account, no upload, and the same essay checker every time you come back.",
+      "steps": [
+        {
+          "title": "Paste or upload your text",
+          "body": "Paste your draft or upload an English text file. Long essays are read in chunks so an ordinary browser can handle them."
+        },
+        {
+          "title": "A detection model loads in your browser",
+          "body": "The first check downloads an open-source AI-text detection model ([published on the model hub that hosts it](https://huggingface.co/Hello-SimpleAI/chatgpt-detector-roberta)), trained on the HC3 human-versus-ChatGPT corpus ([research paper](https://arxiv.org/abs/2301.07597)). After that first load it runs offline."
+        },
+        {
+          "title": "Signals are measured",
+          "body": "The model scores each chunk, and plain-language checks add signals such as repeated paragraph structure, mechanical transitions and low specific detail."
+        },
+        {
+          "title": "You get the estimate",
+          "body": "The signals combine into an overall score with a confidence label, paragraph-level notes and sentence flags with reasons."
+        },
+        {
+          "title": "Revise and recheck",
+          "body": "Rewrite the flagged passages in your own words, then run the check again to see whether the estimate moves."
+        }
+      ]
+    },
+    {
+      "id": "score-guide",
+      "title": "Reading your score",
+      "body": "The score is a review signal, not a verdict. Read the band, then read the reasons behind it before you change anything.",
+      "items": [
+        {
+          "title": "Low",
+          "body": "Few AI-like patterns. The draft reads, to this model, like your own writing throughout."
+        },
+        {
+          "title": "Medium",
+          "body": "Some passages show AI-like patterns. Look at the flagged paragraphs and ask whether they sound the way you actually write."
+        },
+        {
+          "title": "High",
+          "body": "Much of the draft matches patterns common in AI generated text. Revise the flagged passages before you submit."
+        },
+        {
+          "title": "Why false positives happen",
+          "body": "Human writing can score high when it is formulaic: formal transitions, balanced sentence rhythm, few concrete examples. That is exactly why each flag carries a named reason instead of a bare number."
+        },
+        {
+          "title": "What the score is not",
+          "body": "It is not a plagiarism detection result and not a similarity report. A check against publication databases for copied text is a different tool with a different job."
+        },
+        {
+          "title": "English only, for now",
+          "body": "The model was trained on English text. Results for other languages are unreliable, so the tool tells you so rather than guessing."
+        }
+      ],
+      "table": {
+        "caption": "Score bands at a glance",
+        "columns": [
+          "Band",
+          "What it suggests",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Low",
+              "Few AI-like patterns",
+              "Submit with confidence in your own drafting"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-13"
+          },
+          {
+            "cells": [
+              "Medium",
+              "Some passages look AI-like",
+              "Review the flagged paragraphs and revise any that do not sound like you"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-13"
+          },
+          {
+            "cells": [
+              "High",
+              "Most of the draft looks AI-like",
+              "Rewrite the flagged passages in your own words, then recheck"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-13"
+          }
+        ],
+        "lastCheckedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "start",
+      "title": "Run your check now",
+      "body": "Your draft is already open in another tab. Paste it above and see the estimate in a minute."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this the official Turnitin AI detector?",
+      "answer": "No. Turnitin AI Detector is an independent site run by its owner, with no affiliation to Turnitin, LLC. It estimates how much of your text reads as AI generated so you can revise before submitting. Our [terms of use](/terms/) describe what the site may and may not be used for."
+    },
+    {
+      "question": "Is my text uploaded anywhere?",
+      "answer": "No, not on the free check. It runs on your own device and the text never leaves your browser. A paid cloud check is the only case where your input is sent to the site's server, and the plans page says so plainly."
+    },
+    {
+      "question": "How accurate is the AI writing detection?",
+      "answer": "No AI writing detection is exact. Detectors estimate, and public reporting and research have documented false positives that flagged fully human writing. That is why this tool labels every result an estimate, shows a confidence level, and names the reason behind each flag instead of presenting one number as truth."
+    },
+    {
+      "question": "Will my score match what my school sees?",
+      "answer": "Probably not exactly. Your institution runs its own system, and different detection models disagree with each other. Treat this score as your own early signal: it tells you which passages look risky so you can revise them before anyone else reads them."
+    },
+    {
+      "question": "Does it check for plagiarism?",
+      "answer": "No. This essay checker reads AI-writing signals only. It does not compare your text against a publication database, so it produces no plagiarism detection or similarity report, and a low AI score says nothing about quoted or copied sources."
+    },
+    {
+      "question": "What languages does it work with?",
+      "answer": "English only. The detection model behind the estimate was trained on English text, so results in other languages are unreliable and the tool will tell you rather than return a misleading number."
+    },
+    {
+      "question": "A result looks wrong. What can I do?",
+      "answer": "Tell us through the form on the [contact page](/contact/). Include the text you checked, the score you got, and what you expected. Reports like that are how the signals get tuned, and a human reads every message."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Turnitin AI Detector",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (browser)",
+        "description": "A free browser-based checker that estimates an AI-likelihood score for English text, with per-paragraph and per-sentence signals and named reasons. The free check runs on the visitor's device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this the official Turnitin AI detector?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Turnitin AI Detector is an independent site run by its owner, with no affiliation to Turnitin, LLC. It estimates how much of your text reads as AI generated so you can revise before submitting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my text uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, not on the free check. It runs on your own device and the text never leaves your browser. A paid cloud check is the only case where your input is sent to the site's server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is the AI writing detection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No AI writing detection is exact. Detectors estimate, and false positives that flag fully human writing are documented. This tool labels every result an estimate, shows a confidence level, and names the reason behind each flag."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my score match what my school sees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Probably not exactly. Different detection models disagree with each other. Treat this score as your own early signal for revising risky passages before anyone else reads them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it check for plagiarism?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This essay checker reads AI-writing signals only. It does not compare your text against a publication database, so it produces no plagiarism detection or similarity report."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What languages does it work with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "English only. The detection model behind the estimate was trained on English text, so results in other languages are unreliable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A result looks wrong. What can I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tell us through the form on the contact page, including the text you checked, the score you got, and what you expected. A human reads every message."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
