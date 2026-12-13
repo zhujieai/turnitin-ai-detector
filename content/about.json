@@ -1,0 +1,44 @@
+{
+  "title": "About This Site — Turnitin AI Detector",
+  "description": "What this free AI detector is, how it estimates your AI score before you submit, and what it is not: an unofficial estimate, not Turnitin itself.",
+  "h1": "About this AI detector",
+  "heroText": "This site is a free online AI detector for students and writers who want an independent estimate of their AI score before submitting. The free check needs no sign-up: paste your text and see the result.",
+  "ctas": [
+    {
+      "label": "Run a free check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact the team",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How a result is made",
+      "body": "You paste your text, and the check returns an AI-likelihood score, always marked as an estimate. Alongside it you get the specific passages that look machine-written, so you know exactly where to revise before you submit."
+    },
+    {
+      "id": "what-it-is-not",
+      "title": "What this site is not",
+      "body": "This site is not affiliated with, endorsed by, or connected to Turnitin, and it does not guarantee the score Turnitin itself will give. Every result here is an estimate signal, not an official verdict."
+    },
+    {
+      "id": "accuracy",
+      "title": "Accuracy and false positives",
+      "body": "Human-written text can be flagged as AI-generated. Detectors work from patterns that polished, formal writing often shares with machine output, so a clean draft is sometimes mistaken for a generated one. Read the result as a signal: a flagged passage is a place to review and revise, not a judgement on you or your work."
+    },
+    {
+      "id": "privacy",
+      "title": "Your text and your data",
+      "body": "Free checks run entirely in your browser. Your text is used only to produce the result and is never sold. The [privacy policy](/privacy/) has the full details."
+    },
+    {
+      "id": "contact",
+      "title": "Questions or feedback",
+      "body": "If something is unclear or you have feedback on the tool, the [contact page](/contact/) reaches the team behind this site. And if you have a draft ready, the [free check on the home page](/) is where to start."
+    }
+  ]
+}

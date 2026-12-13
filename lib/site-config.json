@@ -210,6 +210,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About This Site — Turnitin AI Detector",
+      "description": "What this free AI detector is, how it estimates your AI score before you submit, and what it is not: an unofficial estimate, not Turnitin itself.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-13",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -1188,6 +1203,10 @@
     {
       "title": "Help",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"
