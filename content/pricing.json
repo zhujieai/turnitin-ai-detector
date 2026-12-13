@@ -76,63 +76,56 @@
               "Price",
               "$0",
               "$8 a month",
-              "$6.67 a month, billed $80 a year"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
+              "$6.67 a month, billed $80 a year",
+              "$3.99, once"
+            ]
           },
           {
             "cells": [
               "Cloud generations",
               "0",
               "610 a month",
-              "610 a month"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
+              "610 a month",
+              "150 in total"
+            ]
           },
           {
             "cells": [
               "Device check",
               "Included free",
               "Included free",
+              "Included free",
               "Included free"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
+            ]
           },
           {
             "cells": [
               "Renews",
               "Never",
               "Monthly",
-              "Yearly"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
+              "Yearly",
+              "Never"
+            ]
           },
           {
             "cells": [
               "Credits reset",
               "—",
               "Each month",
-              "Each month"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
+              "Each month",
+              "Never"
+            ]
           },
           {
             "cells": [
               "Where the result is made",
               "Your device",
               "The cloud",
+              "The cloud",
               "The cloud"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-13"
+        ]
       }
     },
     {

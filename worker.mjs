@@ -19,6 +19,8 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleApi } from "./backend/site.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -158,6 +160,21 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const pathname = url.pathname;
+    if (pathname === "/indexnow-key.txt" && env.INDEXNOW_KEY) {
+      return new Response(env.INDEXNOW_KEY, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+    }
+    if (pathname.startsWith("/api/")) {
+      try {
+        const answer = await handleApi(request, env, pathname, url);
+        if (answer) return answer;
+      } catch (error) {
+        console.error(`api_error:${pathname}: ${error?.message ?? error}`);
+        return new Response(JSON.stringify({ error: "server_error" }), { status: 500, headers: { "Content-Type": "application/json; charset=utf-8" } });
+      }
+      return new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: { "Content-Type": "application/json; charset=utf-8" } });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
@@ -176,6 +193,8 @@ export default {
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
+    // A preview is never indexed; production carries no X-Robots-Tag.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow"); else headers.delete("X-Robots-Tag");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));

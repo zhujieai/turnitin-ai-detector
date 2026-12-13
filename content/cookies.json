@@ -1,39 +1,25 @@
 {
   "title": "Cookie Policy — Turnitin AI Detector",
-  "description": "Which cookies Turnitin AI Detector sets: only what the contact form and sign-in need, plus Stripe's own payment cookies. No tracking or ad cookies.",
+  "description": "Cookie Policy for Turnitin AI Detector: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the cookie policy for Turnitin AI Detector. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What this site sets",
-      "body": "The tool page needs no cookies: the free check runs in your browser and nothing about your visit is tracked there. Cookies are set only where the site needs to remember something: keeping you signed in after a purchase, and keeping the contact form working between the steps of sending a message. These are functional cookies only. There are no advertising, analytics or cross-site tracking cookies."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "stripe-cookies",
-      "title": "Cookies set by Stripe",
-      "body": "During checkout, Stripe sets its own cookies to process the payment securely and prevent fraud. Those cookies belong to Stripe, not this site, and are covered by Stripe's own policies."
-    },
-    {
-      "id": "clearing-cookies",
-      "title": "Clearing them",
-      "body": "Any browser can delete or block cookies in its settings; blocking the functional ones may stop sign-in and the contact form from working. How the site handles data overall is in the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Turnitin AI Detector"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-13"
   }
 }

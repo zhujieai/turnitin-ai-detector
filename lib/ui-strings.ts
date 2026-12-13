@@ -1,24 +1,86 @@
 // The words the site's own code writes, in every language the site serves.
 //
 // Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
+// from here: a tool's labels, buttons, plain-language states and errors.
+// Primary text (source language): English. Secondary languages are added
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToContent: "Skip to content",
+  menuOpen: "Menu",
+  footerEstimate: "Every score is an estimate, not an official Turnitin result.",
+  closingTitle: "Back to the AI score check",
+  pricingNote: "Prices are in US dollars. Sales are not open yet.",
+  faqTitle: "Questions about the check",
+  closingLine: "Paste a draft and read its red-pen notes before you hand it in.",
+
+  // The checker's inputs
+  toolPasteLabel: "Paste your essay or draft",
+  toolPasteHint: "Checked on this device. Nothing is uploaded.",
+  toolChooseFile: "Choose a file",
+  toolDropHint: "PDF or TXT, up to {limit}",
+  toolTooLarge: "This file is over {limit}. Pick a smaller one or paste the text.",
+  toolUnsupported: "This file type can't be read. Use a PDF or a TXT file.",
+  toolReadFailed: "This file could not be opened. If it is a scanned PDF, paste its text instead.",
+  toolLoaded: "{name} loaded into the paste field.",
+  toolNeedText: "Paste your text to check it",
+  toolStart: "Check this text",
+  toolChecking: "Checking…",
+  toolWordCount: "{count} words",
+  toolClear: "Clear",
+  toolClearLabel: "Clear the text and result",
+
+  // The result
+  toolScoreLabel: "Estimated AI score",
+  toolVerdictHigh: "High chance AI-generated",
+  toolVerdictMedium: "Mixed: some passages read as AI",
+  toolVerdictLow: "Mostly human-written",
+  toolConfidenceLabel: "Confidence",
+  toolStageRead: "Reading {name}…",
+  toolStageDownload: "Loading the detector model, {done} of {total} MB. It is kept for next time.",
+  toolStageLoad: "Starting the detector…",
+  toolStageScore: "Reading passage {done} of {total}…",
+  toolFallbackNote: "The detector model could not be loaded, so this estimate rests on the text's own signals only.",
+  toolConfidenceHigh: "high-confidence estimate",
+  toolConfidenceMedium: "medium-confidence estimate",
+  toolConfidenceLow: "low-confidence estimate",
+  toolHuman: "Human-written",
+  toolAi: "AI-generated",
+  toolReasonsTitle: "Reasons by paragraph",
+  toolSentencesTitle: "Flagged sentences",
+  toolNoReasons: "No paragraph stood out. The estimate rests on the text as a whole.",
+  toolNoSentences: "No single sentence was flagged.",
+  toolReportTitle: "Your report",
+  toolEstimate: "An estimate, not an official Turnitin result.",
+  toolCopyReport: "Copy report",
+  toolCopied: "Copied",
+  toolDownloadReport: "Download report (.txt)",
+
+  // What a flag is called
+  flagStockPhrasing: "stock phrasing",
+  flagConnectiveOpeners: "connective openers",
+  flagRuleOfThree: "rule of three",
+  flagParallelNegation: "parallel negation",
+  flagPunctuation: "punctuation pattern",
+  flagLongSentences: "long sentences",
+  toolParagraphReason: "reads {score}% AI on {flags}",
+
+  // Notes the result carries
+  noteTooShort: "Only {count} words: too little to judge. The estimate below is a low-confidence guess.",
+  noteTruncated: "Checked the first {limit} words of a longer text.",
+  noteNotEnglish: "This text looks mostly non-English. The estimate is unreliable for it.",
+  noteMixed: "Some passages read as human and others as AI-generated.",
+
+  // Contact form
+  contactNameLabel: "Your name",
+  contactEmailLabel: "Email for the reply",
+  contactMessageLabel: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Your message was stored. We reply to the email you gave.",
+  contactError: "The message was not sent. Check the fields and try again.",
+  contactInvalid: "Add a message and a valid email.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -38,17 +100,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+/** Fill a string's {placeholders}. */
+export function fill(text: string, values: Record<string, string | number> = {}): string {
+  return text.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
 }
