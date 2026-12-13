@@ -8,6 +8,7 @@ import type { UiStrings, UiStringKey } from "@/lib/ui-strings";
 import { fill } from "@/lib/ui-strings";
 
 const FILE_LIMIT = 8 * 1024 * 1024;
+const MODEL_BUDGET_MS = 45_000;
 const MAX_WORDS = 15000;
 const FLAG_KEYS = ["stock-phrasing", "connective-openers", "rule-of-three", "parallel-negation", "punctuation", "long-sentences"] as const;
 
@@ -52,6 +53,8 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
   const textarea = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const live = useRef(0);
+  /** Largest model size the download progress has reported, in bytes. */
+  const liveBytes = useRef(0);
 
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   const ready = words > 0;
@@ -69,7 +72,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
     const lines = [
       `${strings.toolScoreLabel}: ${result.score}% (${strings.toolEstimate})`,
       `${strings.toolConfidenceLabel}: ${strings[result.confidence === "high" ? "toolConfidenceHigh" : result.confidence === "medium" ? "toolConfidenceMedium" : "toolConfidenceLow"]}`,
-      `${strings.toolHuman} ${Math.round(result.humanShare * 100)}% · ${strings.toolAi} ${Math.round(result.aiShare * 100)}%`,
+      `${strings.toolHuman} ${Math.round(result.humanShare)}% · ${strings.toolAi} ${Math.round(result.aiShare)}%`,
       fill(strings.toolWordCount, { count: result.wordCount }),
       "",
       strings.toolReasonsTitle,
@@ -81,9 +84,9 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
   const onStage = (s: ModelStage) => {
     if (s.stage === "download") {
       const mb = (n: number) => (n / 1048576).toFixed(0);
-      live.current = Math.max(live.current, s.total);
-      setProgress(Math.min(80, Math.round((s.done / live.current) * 80)));
-      setStageLine(fill(strings.toolStageDownload, { done: mb(s.done), total: mb(live.current) }));
+      liveBytes.current = Math.max(liveBytes.current, s.total);
+      setProgress(Math.min(80, Math.round((s.done / liveBytes.current) * 80)));
+      setStageLine(fill(strings.toolStageDownload, { done: mb(s.done), total: mb(liveBytes.current) }));
     } else if (s.stage === "load") {
       setProgress(82);
       setStageLine(strings.toolStageLoad);
@@ -112,7 +115,14 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
       const limit = trimmed.split(/(?=\s)/).slice(0, MAX_WORDS).join("");
       let scored: ScoreResult;
       try {
-        scored = await scoreWithModel(limit, (s) => { if (live.current === mine) onStage(s); });
+        const modelRun = scoreWithModel(limit, (s) => { if (live.current === mine) onStage(s); });
+        // The first visit downloads the model (about 125 MB): a slow connection must not
+        // leave the visitor on a frozen wait, so the on-device estimate answers past the budget.
+        const budget = new Promise<never>((_, reject) => {
+          setTimeout(() => reject(new Error("model_timeout")), MODEL_BUDGET_MS);
+        });
+        scored = await Promise.race([modelRun, budget]);
+        void modelRun.catch(() => {});
       } catch {
         if (live.current !== mine) return;
         scored = scoreDocument(limit);
@@ -263,9 +273,9 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
         </div>
       </div>
       <div className="score-mix" aria-hidden="true">
-        <span className="score-mix-human" style={{ width: `${Math.round(result.humanShare * 100)}%` }} />
+        <span className="score-mix-human" style={{ width: `${Math.round(result.humanShare)}%` }} />
       </div>
-      <p className="score-mix-legend"><span>{strings.toolHuman} {Math.round(result.humanShare * 100)}%</span><span>{strings.toolAi} {Math.round(result.aiShare * 100)}%</span></p>
+      <p className="score-mix-legend"><span>{strings.toolHuman} {Math.round(result.humanShare)}%</span><span>{strings.toolAi} {Math.round(result.aiShare)}%</span></p>
       {notes.length ? <ul className="score-notes">{notes.map((n, i) => <li key={i}>{noteText(n, result, strings)}</li>)}</ul> : null}
 
       {paragraphs.length ? (
@@ -296,19 +306,20 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
     </div>
   ) : undefined;
 
+  const surfaceState = phase === "working" ? "working" : phase === "error" ? "error" : output ? "success" : "idle";
   return (
+    <div className="score-surface" data-capability="ai-score-check" data-operation="ai-score-check" data-state={surfaceState}>
     <ToolFrame
       id="score-check"
       label={strings.toolScoreLabel}
-      className={"score-tool score-surface" + (output ? " has-output" : "")}
-      data-capability="ai-score-check"
-      data-operation="ai-score-check"
+      className={"score-tool" + (output ? " has-output" : "")}
       data-state={state}
       input={input}
       result={output}
       state={state}
       error={phase === "error" ? errorCode : undefined}
     />
+    </div>
   );
 }
 
