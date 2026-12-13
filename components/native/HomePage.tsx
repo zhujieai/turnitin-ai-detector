@@ -48,6 +48,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as unknown as Record<string, unknown>[];
   const faq = content.faq ?? [];
   const toolId = "tool";
+  const updated = typeof content.dateModified === "string" ? content.dateModified : "";
+  const updatedDate = updated ? new Date(`${updated}T00:00:00Z`) : null;
+  const updatedLabel = updatedDate && !Number.isNaN(updatedDate.getTime())
+    ? updatedDate.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
+    : "";
   return (
     <>
       <SiteHeader config={config} route="/" />
@@ -85,6 +90,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             </a>
           }
         />
+        {updatedLabel ? (
+          <div className="ss-container">
+            <p className="legal-meta home-updated">
+              Last updated <time dateTime={updated}>{updatedLabel}</time>.
+            </p>
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

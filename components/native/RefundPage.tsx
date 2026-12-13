@@ -13,8 +13,8 @@ function Window({ days }: { days: string }) {
         <rect x="8" y="40" width="304" height="24" rx="6" className="rp-track" />
         <rect x="8" y="40" width="152" height="24" rx="6" className="rp-red-fill" />
         <path d="M160 30v44" className="rp-line" />
-        <text x="84" y="30" textAnchor="middle" className="rp-t rp-red">{days} days, full refund</text>
-        <text x="238" y="30" textAnchor="middle" className="rp-t">runs to period end</text>
+        <text x="84" y="27" textAnchor="middle" className="rp-t rp-red">{days} days, full refund</text>
+        <text x="238" y="27" textAnchor="middle" className="rp-t">runs to period end</text>
         <text x="12" y="92" className="rp-s">payment</text>
         <text x="308" y="92" textAnchor="end" className="rp-s">renewal or expiry</text>
       </svg>
