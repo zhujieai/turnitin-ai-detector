@@ -217,7 +217,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
         <textarea
           id="score-text"
           ref={textarea}
-          data-tool-input="text"
+          data-tool-input="draft"
           className="score-text"
           spellCheck={false}
           placeholder={strings.toolNeedText}
