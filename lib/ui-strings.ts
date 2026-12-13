@@ -41,7 +41,7 @@ const primary = {
   toolStageDownload: "Loading the detector model, {done} of {total} MB. It is kept for next time.",
   toolStageLoad: "Starting the detector…",
   toolStageScore: "Reading passage {done} of {total}…",
-  toolFallbackNote: "The detector model could not be loaded, so this estimate rests on the text's own signals only.",
+  toolFallbackNote: "The detector model is not ready on this device yet, so this estimate rests on the text's own signals only.",
   toolConfidenceHigh: "high-confidence estimate",
   toolConfidenceMedium: "medium-confidence estimate",
   toolConfidenceLow: "low-confidence estimate",
