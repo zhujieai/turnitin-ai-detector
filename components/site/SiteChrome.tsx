@@ -1,12 +1,13 @@
-import type { ReactNode } from "react";
-import Link from "next/link";
-import { Header, Footer } from "@/components/Layout";
-// With no sign-in key (publicSalesAllowed false) the header shows no account control:
-// the component would paint a disabled "Sign-in coming soon" button.import type { SiteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
-import type { SiteConfig } from "@/lib/site-config";
+"use client";
 
-export type ChromeProps = { config: SiteConfig; route?: string; language?: string };
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Header, Footer } from "@/components/Layout";
+import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+/** `route`/`currentPath` are accepted for callers; the header reads the live path itself. */
+export type ChromeProps = { config: SiteConfig; route?: string; currentPath?: string; language?: string };
 
 type LinkLike = { label?: string; text?: string; href: string };
 type GroupLike = { title?: string; label?: string; links?: LinkLike[] };
@@ -16,7 +17,9 @@ const name = (item: LinkLike) => item.label ?? item.text ?? item.href;
 function navLinks(config: SiteConfig, route?: string) {
   const items = (config.nav ?? []) as unknown as LinkLike[];
   return items.map((item) => {
-    const active = route === item.href || (item.href !== "/" && route?.startsWith(item.href));
+    // A page may pass its route with or without the trailing slash the static export serves.
+    const current = route?.replace(/\/+$/, "") ?? "";
+    const active = current === item.href || (item.href !== "/" && current.startsWith(`${item.href}/`));
     return (
       <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}>
         {name(item)}
@@ -35,16 +38,22 @@ export function Brand({ config }: { config: SiteConfig }) {
   );
 }
 
-/** The shared header: the brand, the links close together, the account at the right. */
-export function SiteHeader({ config, route, language }: ChromeProps) {
+/**
+ * The shared header: the brand and the links close together. With no sign-in key (publicSalesAllowed
+ * false) it shows no account or checkout control: the site launches free first, and this component
+ * mounts AccountArea only when the config turns accounts on.
+ */
+export function SiteHeader({ config, route, currentPath, language }: ChromeProps) {
   const strings = uiStringsFor(language ?? "");
+  const pathname = usePathname();
+  const path = currentPath ?? route ?? pathname;
   return (
     <>
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" />
       <Header
         brand={<Brand config={config} />}
-        links={navLinks(config, route)}
+        links={navLinks(config, path)}
         actions={undefined}
         menuLabel={strings.menuOpen}
         className="site-header"

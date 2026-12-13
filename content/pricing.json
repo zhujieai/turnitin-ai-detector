@@ -10,28 +10,19 @@
       "primary": false
     },
     {
-      "label": "Get Pro monthly",
+      "label": "Pro monthly — coming soon",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": false
     },
     {
-      "label": "Get Pro yearly",
+      "label": "Pro yearly — coming soon",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
+      "primary": false
     },
     {
-      "label": "Buy credit pack",
+      "label": "Credit pack — coming soon",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [

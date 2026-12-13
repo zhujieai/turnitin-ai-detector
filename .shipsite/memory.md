@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-13 · Site launches free, no sign-in key and publicSalesAllowed=false: the header shows no AccountArea (it would paint a disabled "Sign-in coming soon" button the build check refuses); it mounts only when lib/site-config.json  — why: A visible sign-in or checkout control is refused on a free-first site; feature stays wired to turn on with the key. (from run_69ea2614-4ac)
 - 2026-12-13 · 本站设计方向为「红笔批注稿」：灰纸底 #F2F4EF、墨蓝 #1B2436、红笔 #B3261E 唯一强调色、Fraunces + Inter 五档字号；结果区以红笔批注卡（段落摘录+命名理由）呈现估算，禁再引入紫色/靛蓝等模板色。 — why: 设计契约已通过校验并绘制首屏；后续构建与修复若改色或加字号会破坏已定的系统与「Beating the top three」承诺的可比性。 (from run_72daf2af-baf-design)
