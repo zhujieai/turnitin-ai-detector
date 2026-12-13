@@ -52,7 +52,6 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
   const textarea = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const live = useRef(0);
-  const downloadTotal = useRef(0);
 
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   const ready = words > 0;
@@ -70,7 +69,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
     const lines = [
       `${strings.toolScoreLabel}: ${result.score}% (${strings.toolEstimate})`,
       `${strings.toolConfidenceLabel}: ${strings[result.confidence === "high" ? "toolConfidenceHigh" : result.confidence === "medium" ? "toolConfidenceMedium" : "toolConfidenceLow"]}`,
-      `${strings.toolHuman} ${Math.round(result.humanShare)}% · ${strings.toolAi} ${Math.round(result.aiShare)}%`,
+      `${strings.toolHuman} ${Math.round(result.humanShare * 100)}% · ${strings.toolAi} ${Math.round(result.aiShare * 100)}%`,
       fill(strings.toolWordCount, { count: result.wordCount }),
       "",
       strings.toolReasonsTitle,
@@ -82,9 +81,9 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
   const onStage = (s: ModelStage) => {
     if (s.stage === "download") {
       const mb = (n: number) => (n / 1048576).toFixed(0);
-      downloadTotal.current = Math.max(downloadTotal.current, s.total, 1);
-      setProgress(Math.min(80, Math.round((s.done / downloadTotal.current) * 80)));
-      setStageLine(fill(strings.toolStageDownload, { done: mb(s.done), total: mb(downloadTotal.current) }));
+      live.current = Math.max(live.current, s.total);
+      setProgress(Math.min(80, Math.round((s.done / live.current) * 80)));
+      setStageLine(fill(strings.toolStageDownload, { done: mb(s.done), total: mb(live.current) }));
     } else if (s.stage === "load") {
       setProgress(82);
       setStageLine(strings.toolStageLoad);
@@ -208,7 +207,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
         <textarea
           id="score-text"
           ref={textarea}
-          data-tool-input="draft"
+          data-tool-input="text"
           className="score-text"
           spellCheck={false}
           placeholder={strings.toolNeedText}
@@ -242,7 +241,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
           {!ready ? strings.toolPasteHint : phase === "idle" ? `${fill(strings.toolWordCount, { count: words })} · ${strings.toolPasteHint}` : strings.toolPasteHint}
         </p>
       </div>
-      {message && !result ? <p className="score-message" role="status">{message}</p> : null}
+      {message ? <p className="score-message" role="status">{message}</p> : null}
     </>
   );
 
@@ -254,7 +253,6 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
   ) : phase === "result" && result && !result.empty ? (
     <div className="score-result" id="score-result" data-tool-output data-enter={entered ? "" : undefined}>
       {fallback ? <p className="score-fallback" role="status">{strings.toolFallbackNote}</p> : null}
-      {fileName ? <p className="score-message" role="status">{fill(strings.toolLoaded, { name: fileName })}</p> : null}
       <div className="score-top">
         <ScoreDial score={result.score} />
         <div className="score-verdict">
@@ -265,9 +263,9 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
         </div>
       </div>
       <div className="score-mix" aria-hidden="true">
-        <span className="score-mix-human" style={{ width: `${Math.round(result.humanShare)}%` }} />
+        <span className="score-mix-human" style={{ width: `${Math.round(result.humanShare * 100)}%` }} />
       </div>
-      <p className="score-mix-legend"><span>{strings.toolHuman} {Math.round(result.humanShare)}%</span><span>{strings.toolAi} {Math.round(result.aiShare)}%</span></p>
+      <p className="score-mix-legend"><span>{strings.toolHuman} {Math.round(result.humanShare * 100)}%</span><span>{strings.toolAi} {Math.round(result.aiShare * 100)}%</span></p>
       {notes.length ? <ul className="score-notes">{notes.map((n, i) => <li key={i}>{noteText(n, result, strings)}</li>)}</ul> : null}
 
       {paragraphs.length ? (
@@ -298,21 +296,19 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
     </div>
   ) : undefined;
 
-  // ToolFrame (the kit, read-only) does not forward attributes, so the capability marks that QA addresses the
-  // tool by sit on this root, in the exported HTML too. It carries no data-state: the kit's task events fire
-  // once, from the framed section inside.
   return (
-    <div className="score-root" data-capability="ai-score-check" data-operation="tool-spec">
-      <ToolFrame
-        id="score-check"
-        label={strings.toolScoreLabel}
-        className={"score-tool score-surface" + (output ? " has-output" : "")}
-        input={input}
-        result={output}
-        state={state}
-        error={phase === "error" ? errorCode : undefined}
-      />
-    </div>
+    <ToolFrame
+      id="score-check"
+      label={strings.toolScoreLabel}
+      className={"score-tool score-surface" + (output ? " has-output" : "")}
+      data-capability="ai-score-check"
+      data-operation="ai-score-check"
+      data-state={state}
+      input={input}
+      result={output}
+      state={state}
+      error={phase === "error" ? errorCode : undefined}
+    />
   );
 }
 

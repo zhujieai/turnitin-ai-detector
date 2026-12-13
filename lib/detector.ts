@@ -63,48 +63,15 @@ export function toWindows(text: string): { text: string; unit: number[] }[] {
  * browser on each passage; its verdicts set the score and the named reasons come from the text's signals.
  * A long document is scored on 48 evenly spaced passages. Throws when the model cannot be fetched or run.
  */
-
-/** How long one run waits for the classifier before it is scored with the statistical model and the result says so. */
-export const MODEL_WAIT_MS = 12000;
-
-type Verdict = { label: string; score: number };
-type Classifier = (text: string) => Promise<Verdict | Verdict[]>;
-
-/** One load per page: the first visit downloads the model, and the download goes on for the next run when one run stops waiting. */
-let classifierPromise: Promise<Classifier> | null = null;
-let lastProgress: ModelStage | null = null;
-
-function loadClassifier(onStage: (s: ModelStage) => void): Promise<Classifier> {
-  if (lastProgress) onStage(lastProgress);
-  if (!classifierPromise) {
-    classifierPromise = (async () => {
-      const { pipeline, env } = await import("@huggingface/transformers");
-      env.allowLocalModels = false;
-      // The ONNX runtime runs in its own worker on one thread, so loading and scoring never freeze the page
-      // (a static host serves without the cross-origin isolation threads need).
-      const made = await pipeline("text-classification", MODEL_ID, {
-        revision: MODEL_REV, dtype: "q8", device: "wasm",
-        proxy: true, numThreads: 1,
-        progress_callback: (p: { status?: string; file?: string; progress?: number; loaded?: number; total?: number }) => {
-          if (p.status === "progress" && p.file && p.total) {
-            lastProgress = { stage: "download", done: p.loaded ?? 0, total: p.total, label: p.file };
-            onStage(lastProgress);
-          }
-        },
-      } as never);
-      return made as unknown as Classifier;
-    })();
-    classifierPromise.catch(() => { classifierPromise = null; lastProgress = null; });
-  }
-  return classifierPromise;
-}
-
 export async function scoreWithModel(text: string, onStage: (s: ModelStage) => void): Promise<ScoreResult> {
-  const loaded = await Promise.race([
-    loadClassifier(onStage),
-    new Promise<never>((_, reject) => setTimeout(() => reject(new Error("model_not_ready")), MODEL_WAIT_MS)),
-  ]);
-  const classifier = loaded;
+  const { pipeline, env } = await import("@huggingface/transformers");
+  env.allowLocalModels = false;
+  const classifier = await pipeline("text-classification", MODEL_ID, {
+    revision: MODEL_REV, dtype: "q8", device: "wasm",
+    progress_callback: (p: { status?: string; file?: string; progress?: number; loaded?: number; total?: number }) => {
+      if (p.status === "progress" && p.file && p.total) onStage({ stage: "download", done: p.loaded ?? 0, total: p.total, label: p.file });
+    },
+  } as never);
   onStage({ stage: "load", done: 0, total: 1, label: "" });
   const windows = toWindows(text);
   const MAX = 48;
