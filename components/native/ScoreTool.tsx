@@ -296,19 +296,21 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
     </div>
   ) : undefined;
 
+  // ToolFrame (the kit, read-only) does not forward attributes, so the capability marks that QA addresses the
+  // tool by sit on this root, in the exported HTML too. It carries no data-state: the kit's task events fire
+  // once, from the framed section inside.
   return (
-    <ToolFrame
-      id="score-check"
-      label={strings.toolScoreLabel}
-      className={"score-tool score-surface" + (output ? " has-output" : "")}
-      data-capability="ai-score-check"
-      data-operation="ai-score-check"
-      data-state={state}
-      input={input}
-      result={output}
-      state={state}
-      error={phase === "error" ? errorCode : undefined}
-    />
+    <div className="score-root" data-capability="ai-score-check" data-operation="ai-score-check">
+      <ToolFrame
+        id="score-check"
+        label={strings.toolScoreLabel}
+        className={"score-tool score-surface" + (output ? " has-output" : "")}
+        input={input}
+        result={output}
+        state={state}
+        error={phase === "error" ? errorCode : undefined}
+      />
+    </div>
   );
 }
 
