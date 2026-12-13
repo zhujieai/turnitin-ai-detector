@@ -161,7 +161,10 @@ export async function handleApi(request, env, pathname, url) {
 
   if (method === "POST" && pathname === "/api/_site/contact") {
     if (!env.DB) return json({ error: "database_not_configured" }, 503);
-    const body = await readJson(request);
+    let body;
+    if (/multipart\/form-data|application\/x-www-form-urlencoded/i.test(request.headers.get("Content-Type") ?? "")) {
+      try { body = Object.fromEntries((await request.formData()).entries()); } catch { body = null; }
+    } else body = await readJson(request);
     const clean = (v) => String(typeof v === "string" ? v : "").trim().slice(0, 5000);
     const payload = { name: clean(body?.name), email: clean(body?.email), message: clean(body?.message), ...(body?.topic ? { topic: clean(body.topic) } : {}) };
     if (!payload.message || payload.message.length < 10) return json({ error: "message_required" }, 400);

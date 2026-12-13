@@ -299,7 +299,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
       <div className="score-report">
         <h3 className="score-sub">{strings.toolReportTitle}</h3>
         <div className="score-report-row">
-          <button type="button" className="score-btn-file" onClick={onDownload}>{strings.toolDownloadReport}</button>
+          <button type="button" className="score-btn-file" data-shipsite-export onClick={onDownload}>{strings.toolDownloadReport}</button>
           <button type="button" className="score-btn-file" onClick={() => void onCopy()}>{copied ? strings.toolCopied : strings.toolCopyReport}</button>
         </div>
         <p className="score-visually-hidden" data-tool-result>{JSON.stringify({ score: result.score, confidence: result.confidence, paragraphs: result.paragraphs.length, wordCount: result.wordCount, reason: paragraphs.map((p) => p.reasons.join(", ")).join("; ") })}</p>
