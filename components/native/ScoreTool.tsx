@@ -105,7 +105,6 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
     const mine = ++live.current;
     setPhase("working");
     setErrorCode(undefined);
-    setMessage("");
     setFallback(false);
     setProgress(0);
     setStageLine(strings.toolChecking);
@@ -252,7 +251,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
           {!ready ? strings.toolPasteHint : phase === "idle" ? `${fill(strings.toolWordCount, { count: words })} · ${strings.toolPasteHint}` : strings.toolPasteHint}
         </p>
       </div>
-      {message ? <p className="score-message" role="status">{message}</p> : null}
+      {message && phase !== "result" ? <p className="score-message" role="status">{message}</p> : null}
     </>
   );
 
@@ -263,6 +262,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
     </div>
   ) : phase === "result" && result && !result.empty ? (
     <div className="score-result" id="score-result" data-tool-output data-enter={entered ? "" : undefined}>
+      {message ? <p className="score-message" role="status">{message}</p> : null}
       {fallback ? <p className="score-fallback" role="status">{strings.toolFallbackNote}</p> : null}
       <div className="score-top">
         <ScoreDial score={result.score} />
