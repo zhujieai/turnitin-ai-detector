@@ -1,0 +1,44 @@
+{
+  "title": "Refunds & Cancellation — Turnitin AI Detector",
+  "description": "How refunds and cancellation work: cancel a monthly plan anytime before the next billing date; unused purchases can be refunded within 14 days.",
+  "h1": "Refunds & Cancellation",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel-anytime",
+      "title": "Cancelling a monthly plan",
+      "body": "The monthly plan can be cancelled at any time. Write through the contact form with the email address you paid with, at least a day before your next billing date, and no further charge is made; the plan stays active until the period you already paid for ends."
+    },
+    {
+      "id": "refund-window",
+      "title": "When a refund applies",
+      "body": "If a purchase went wrong — a double charge, a plan that does not do what this page says, or a charge you did not intend — write within 14 days of the charge and the payment is refunded in full to the card it came from. A monthly plan used for part of its period can still be cancelled as above, but the period already used is not refunded. A credit pack is refundable within 14 days only if none of its generations have been used."
+    },
+    {
+      "id": "how-refunds-are-made",
+      "title": "How a refund is made",
+      "body": "Refunds go back to the original payment method through Stripe, usually within a few business days. Include the email you paid with and the date of the charge in your message so the payment can be found quickly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds & Cancellation",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Turnitin AI Detector"
+    }
+  }
+}

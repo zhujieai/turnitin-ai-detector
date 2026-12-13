@@ -1,0 +1,16 @@
+{
+  "name": "Turnitin AI Detector",
+  "short_name": "Turnitin AI Detector",
+  "description": "Run a free Turnitin-style AI detector estimate on your essay. Per-paragraph signals show where AI-like writing appears. Your text never leaves your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2f4ef",
+  "theme_color": "#f2f4ef",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

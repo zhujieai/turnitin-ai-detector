@@ -1,0 +1,104 @@
+/* Turnitin AI Detector: the red-pen manuscript. Grey paper, ink, one red pen. */
+:root {
+  --background: #F2F4EF;
+  --surface: #FFFFFF;
+  --surface-alt: #E9EDE4;
+  --text: #1B2436;
+  --text-muted: #4A5568;
+  --line: #D3D9CC;
+  --accent: #B3261E;
+  --accent-ink: #B3261E;
+  --on-accent: #FFFFFF;
+  --accent-soft: #F7E4E1;
+  --accent-line: #E6B8B2;
+  --secondary: #1D3A5F;
+  --secondary-ink: #1D3A5F;
+  --secondary-soft: #E2E8F0;
+  --secondary-line: #B9C6D8;
+  --ok: #2F6B3A;
+  --ok-ink: #2F6B3A;
+  --ok-soft: #E1EDE2;
+  --ok-line: #A9C9AE;
+  --warn: #8A5A00;
+  --warn-ink: #8A5A00;
+  --warn-soft: #F5EAD0;
+  --warn-line: #DFC58C;
+  --bad: #B3261E;
+  --bad-ink: #B3261E;
+  --bad-soft: #F7E4E1;
+  --bad-line: #E6B8B2;
+  --radius: 6px;
+  --radius-control: 6px;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --ink: #1B2436;
+  --surface-sunken: #E9EDE4;
+  --line-strong: #8C9788;
+  --accent-deep: #8F1D17;
+  --accent-wash: #F7E4E1;
+  --focus-ring: #1D3A5F;
+  --font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html { font-family: var(--font-text); font-size: 17px; line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+p { text-wrap: pretty; }
+body { color: var(--text); background: var(--background); }
+a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+[data-chrome="site"] a:hover { color: var(--accent-ink); }
+@keyframes score-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .score-result[data-enter] { animation: none; } }
+
+/* Chrome */
+.ss-header { background: var(--background); border-bottom: 1px solid var(--line); }
+.ss-footer { background: var(--surface-alt); border-top: 1px solid var(--line); }
+.site-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+.site-brand img { height: 30px; width: auto; }
+.site-brand-mark { width: 30px; height: 30px; color: var(--accent); }
+
+/* Home figures and steps */
+.draft-figure { background: var(--surface); border-radius: var(--radius); padding: 24px; margin: 0; }
+.draft-figure svg { width: 100%; height: auto; display: block; }
+.draft-figure figcaption { margin-top: 12px; font-size: 0.85rem; color: var(--text-muted); }
+.draft-steps { counter-reset: step; list-style: none; padding: 0; display: grid; gap: 12px; }
+.draft-steps > li { counter-increment: step; position: relative; padding-left: 44px; }
+.draft-steps > li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--text); color: var(--background); font-weight: 600; font-size: 0.9rem; display: grid; place-items: center; }
+.draft-steps > li::marker { content: ""; }
+.site-page { display: block; }
+
+/* Legal pages: dated heading, prose in the reading column */
+.legal-meta { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+.contact-form { display: grid; gap: 16px; max-width: 560px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 500; }
+.contact-form input, .contact-form textarea { font: inherit; color: var(--text); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-control); padding: 10px 14px; min-height: 44px; }
+.contact-form textarea { min-height: 140px; }
+.contact-form input:hover, .contact-form textarea:hover { border-color: var(--text-muted); }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { border-color: var(--secondary); }
+.contact-form input[aria-invalid="true"] { border-color: var(--bad-ink); }
+.contact-status { min-height: 1.5em; font-size: 0.9rem; }
+.contact-status[data-state="error"] { color: var(--bad-ink); }
+.contact-status[data-state="ok"] { color: var(--ok-ink); }
+.contact-facts { display: grid; gap: 8px; margin: 0; }
+.contact-facts dt { font-weight: 600; }
+.contact-facts dd { margin: 0 0 8px; }
+
+/* Pricing */
+.tier-note { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+@media (max-width: 720px) {
+  html { font-size: 16px; }
+  .pen-dial { width: 96px; height: 96px; }
+  .pen-dial-number { font-size: 30px; }
+}
+/* Seams come from tone steps and space, never drawn rules */
+.ss-header, .ss-footer { border: 0; box-shadow: none; }
+:where(.ss-faq-item, main details:not([class], .ss-tool details)) { border-block-end: 0; padding-block: var(--space-s); }
+.score-file-row { border-top: 0; background: var(--surface-alt); border-radius: var(--radius-control, 8px); padding: var(--space-2xs) var(--space-s); }
+.score-surface { min-inline-size: 0; }
+.privacy-page .rp-t, .privacy-page .rp-s, .privacy-page svg text { fill: #1b2436; }
+.privacy-page .rp-box { fill: #ffffff; stroke: #1b2436; stroke-width: 1.5; }
+.privacy-page .rp-line { stroke: #1b2436; stroke-width: 1.5; fill: none; }
+.privacy-page .rp-red { fill: #b3261e; stroke: #b3261e; }
+:where(.legal-page, .contact-page) article > div > :where(p, ul, ol) { max-inline-size: 78ch; }
+
+.score-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
