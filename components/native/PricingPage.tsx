@@ -18,6 +18,12 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     const match = text.match(/\$[\d.]+/);
     return match ? match[0] : "";
   };
+  const planPrice = ["$0", "$8", "$6.67", "$3.99"];
+  const updated = typeof content.dateModified === "string" ? content.dateModified : "";
+  const updatedDate = updated ? new Date(`${updated}T00:00:00Z`) : null;
+  const updatedLabel = updatedDate && !Number.isNaN(updatedDate.getTime())
+    ? updatedDate.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
+    : "";
   const featured = [false, true, false, false];
   const billing = [undefined, "month", "year", undefined] as ("month" | "year" | undefined)[];
   return (
@@ -30,7 +36,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <PlanCard
                 key={item.id ?? index}
                 name={inline(item.title ?? "")}
-                price={price(item.body ?? "") || (index === 0 ? "$0" : "")}
+                price={planPrice[index] ?? price(item.body ?? "")}
                 period={<span> {index === 3 ? "once" : index === 2 ? "a month, billed yearly" : index === 1 ? "a month" : "forever"}</span>}
                 terms={inline((item.body ?? "").replace(/^\$[\d.]+\s*(a month|once)?[.:]?\s*/i, ""))}
                 features={[]}
@@ -64,6 +70,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           line={strings.closingLine}
           action={<a className="ss-primary" href="/#tool" data-shipsite-cta data-shipsite-moment="page">{strings.toolStart}</a>}
         />
+        {updatedLabel ? (
+          <div className="ss-container">
+            <p className="legal-meta home-updated">
+              Last updated <time dateTime={updated}>{updatedLabel}</time>.
+            </p>
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config} route="/pricing/" />
     </>

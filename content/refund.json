@@ -24,7 +24,7 @@
     {
       "id": "refund-window",
       "title": "When a refund applies",
-      "body": "If a purchase went wrong — a double charge, a plan that does not do what this page says, or a charge you did not intend — write within 14 days of the charge and the payment is refunded in full to the card it came from. A monthly plan used for part of its period can still be cancelled as above, but the period already used is not refunded. A credit pack is refundable within 14 days only if none of its generations have been used."
+      "body": "If a purchase went wrong — a double charge, a plan that does not do what this page says, or a charge you did not intend — write within the refund window and the payment is refunded in full to the card it came from. A monthly plan used for part of its period can still be cancelled as above, but the period already used is not refunded. A credit pack is refundable within that window only if none of its generations have been used."
     },
     {
       "id": "how-refunds-are-made",
