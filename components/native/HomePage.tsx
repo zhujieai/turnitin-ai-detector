@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { HeroTool, Section, Faq, Closing, inline } from "@/components/Layout";
+import { HeroTool, Section, Faq, Closing, Points, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ScoreTool from "@/components/native/ScoreTool";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -30,14 +30,40 @@ function sectionParts(section: Record<string, unknown>): ReactNode[] {
   const steps = Array.isArray(section.steps) ? (section.steps as Item[]) : [];
   if (steps.length) {
     parts.push(
-      <ol className="ss-steps" key="steps">
-        {steps.map((step, i) => (
-          <li key={step.id ?? i}>
-            {step.title || step.label ? <strong>{inline(step.title ?? step.label ?? "")}. </strong> : null}
-            {inline(step.text ?? step.body ?? step.description ?? "")}
-          </li>
-        ))}
-      </ol>
+      <Points
+        key="steps"
+        ordered
+        items={steps.map((step, i) => ({
+          key: step.id ? String(step.id) : undefined,
+          title: step.title ?? step.label,
+          text: step.text ?? step.body ?? step.description ?? "",
+        }))}
+      />
+    );
+  }
+  /* A table the copy lists is drawn as a table, in the kit's scroll wrapper. */
+  const table = section.table as { caption?: string; columns?: string[]; rows?: { cells?: string[] }[] } | undefined;
+  const columns = Array.isArray(table?.columns) ? table!.columns : [];
+  const rows = Array.isArray(table?.rows) ? table!.rows : [];
+  if (columns.length && rows.length) {
+    parts.push(
+      <div className="ss-scroll" key="table">
+        <table className="site-table">
+          {table!.caption ? <caption>{inline(String(table!.caption))}</caption> : null}
+          <thead>
+            <tr>{columns.map((column, i) => <th key={i} scope="col">{inline(String(column))}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={r}>
+                {row.cells?.map((cell, c) => (c === 0
+                  ? <th key={c} scope="row">{inline(String(cell))}</th>
+                  : <td key={c}>{inline(String(cell))}</td>))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     );
   }
   return parts;
