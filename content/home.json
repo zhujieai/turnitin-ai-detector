@@ -21,20 +21,6 @@
       "id": "tool",
       "title": "What you get from one check",
       "body": "One check reads your whole draft and answers the question you actually have: which parts read as AI written, and why. It runs on your device, so nothing about your essay is uploaded.",
-      "items": [
-        {
-          "title": "An overall score with confidence",
-          "body": "An estimated share of your text that reads as AI generated, shown with a confidence label so you know how much weight the estimate can carry."
-        },
-        {
-          "title": "Paragraph and sentence flags",
-          "body": "Each paragraph gets its own signal, and flagged sentences carry a named reason such as predictable sentence flow or generic academic language."
-        },
-        {
-          "title": "Reasons, not just a number",
-          "body": "The point is knowing what to revise. Every flag tells you which pattern triggered it, so the fix is in your hands."
-        }
-      ],
       "table": {
         "caption": "What one free check includes",
         "columns": [
@@ -81,25 +67,7 @@
     {
       "id": "turnitin-ai-detection",
       "title": "How Turnitin AI detection works: what it looks at",
-      "body": "Turnitin's AI writing detection does not read your essay as one block or compare it with a database. It looks at the prose only, in segments, and asks a language model how much of each segment reads as machine written.",
-      "items": [
-        {
-          "title": "Qualifying text only",
-          "body": "Only prose paragraphs are scored. Lists, tables, code, quotations and the bibliography are left out, so a lab report with mostly data can carry a score built on very little text."
-        },
-        {
-          "title": "Segments of about 300 words",
-          "body": "The text is cut into chunks of roughly five to ten sentences. Each chunk is classified on its own, and the percentage is the share of qualifying text whose chunks were judged AI generated, rounded to the nearest 5."
-        },
-        {
-          "title": "Highlight colours",
-          "body": "In the similarity report, blue marks text judged AI generated and purple marks text judged AI generated and then paraphrased. Unhighlighted text was not flagged."
-        },
-        {
-          "title": "The 20% display threshold",
-          "body": "In most institutional setups the percentage appears only above 20%; below that the report shows an asterisk instead of a number."
-        }
-      ],
+      "body": "Turnitin's AI writing detection does not read your essay as one block or compare it with a database. It looks at the prose only, in segments, and asks a language model how much of each segment reads as machine written. The detail behind each row is on the [about page](/about/#how-turnitin-ai-detection-works).",
       "table": {
         "caption": "What Turnitin's AI score is built from",
         "columns": [
@@ -140,122 +108,12 @@
     {
       "id": "accuracy",
       "title": "Turnitin AI detector accuracy: false positives and why a score is not evidence",
-      "body": "Turnitin reports a false positive rate under 1% at document level in its own testing, and a higher one for individual sentences. Independent studies found much higher error rates on certain kinds of human writing. Either way, a percentage cannot show that a person did not write their own work.",
-      "items": [
-        {
-          "title": "Non-native English writers",
-          "body": "A Stanford study found that common detectors flagged essays by non-native English speakers as AI written far more often than those by native speakers ([published in Patterns, 2023](https://arxiv.org/abs/2304.02819)). Formal, simple sentences read as machine text to the model."
-        },
-        {
-          "title": "Editing tools change the signal",
-          "body": "Grammar and paraphrase checkers smooth a human draft toward the patterns detectors associate with AI. Turnitin's purple highlight exists precisely because light paraphrasing no longer hides machine text from it, and it catches human text too."
-        },
-        {
-          "title": "Formulaic human writing",
-          "body": "Standard essay structures, legal and scientific boilerplate, and memorised definitions are predictable by design. Predictable is what the model was taught to flag."
-        },
-        {
-          "title": "Scores move between runs",
-          "body": "Turnitin has changed its model and display thresholds several times since 2023. The same paper has returned different percentages in different years."
-        }
-      ],
-      "table": {
-        "caption": "What a score can and cannot tell you",
-        "columns": [
-          "Question",
-          "Can an AI score answer it?"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "How much of this text resembles machine writing?",
-              "Yes, as an estimate with a confidence range"
-            ]
-          },
-          {
-            "cells": [
-              "Which passages should I reread in my own voice?",
-              "Yes, that is what highlights and reasons are for"
-            ]
-          },
-          {
-            "cells": [
-              "Did this student use an AI tool?",
-              "No. Style is not proof of process"
-            ]
-          },
-          {
-            "cells": [
-              "Was this text copied from a source?",
-              "No. That is the similarity report's job, a different check"
-            ]
-          }
-        ]
-      }
+      "body": "Turnitin reports a false positive rate under 1% at document level in its own testing, and a higher one for individual sentences. Independent studies found much higher error rates on certain kinds of human writing. Either way, a percentage cannot show that a person did not write their own work. The studies behind each point, and what a score can and cannot answer, are on the [about page](/about/#accuracy)."
     },
     {
       "id": "turnitin-score-meaning",
       "title": "Turnitin AI score meaning: each band, and what to do about it",
-      "body": "The percentage is the share of your prose that Turnitin judged AI generated. The colour bands below are the ones the report uses. Read them as where to look, not as a grade.",
-      "table": {
-        "caption": "Turnitin's AI writing score bands",
-        "columns": [
-          "Score",
-          "Report colour",
-          "What it means",
-          "What to do"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "0%",
-              "None",
-              "No segment was flagged",
-              "Keep your drafts and notes as a record of your process"
-            ]
-          },
-          {
-            "cells": [
-              "Under 20% (asterisk)",
-              "None",
-              "A few segments flagged; number hidden in most setups",
-              "Open the highlights and read the flagged sentences yourself"
-            ]
-          },
-          {
-            "cells": [
-              "20–40%",
-              "Amber",
-              "Up to two fifths of the prose reads as AI generated",
-              "Rewrite the highlighted passages with your own examples and detail"
-            ]
-          },
-          {
-            "cells": [
-              "40–60%",
-              "Orange",
-              "About half the prose reads as AI generated",
-              "Expect a conversation with your instructor; revise before resubmitting"
-            ]
-          },
-          {
-            "cells": [
-              "60–80%",
-              "Red",
-              "Most of the prose reads as AI generated",
-              "Rework the draft from your notes rather than light edits"
-            ]
-          },
-          {
-            "cells": [
-              "80–100%",
-              "Deep red",
-              "Nearly all of the prose reads as AI generated",
-              "Rewrite from scratch in your own voice and keep the earlier version"
-            ]
-          }
-        ]
-      }
+      "body": "The percentage is the share of your prose that Turnitin judged AI generated. The colour bands below are the ones the report uses. Read them as where to look, not as a grade. [Each band and what to do about it](/about/#turnitin-score-meaning) is set out on the about page."
     }
   ],
   "faq": [
