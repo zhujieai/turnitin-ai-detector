@@ -29,7 +29,7 @@ export function sectionParts(section: Record<string, unknown>): ReactNode[] {
       <ol className="ss-steps" key="steps">
         {steps.map((step, i) => (
           <li key={step.id ?? i}>
-            {step.title || step.label ? <strong>{inline(step.title ?? step.label ?? "")}. </strong> : null}
+            {step.title || step.label ? <strong>{inline(step.title ?? step.label ?? "")}</strong> : null}
             {inline(step.text ?? step.body ?? step.description ?? "")}
           </li>
         ))}
