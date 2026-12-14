@@ -92,8 +92,8 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 
 /* Pricing */
 .tier-note { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
-/* The title at display size; four plans in two rows so each card's terms read at 45-90 characters a line */
-.pricing-page h1 { font-size: var(--text-display); }
+/* The title at the largest display size, clearly above the copy; four plans in two rows so each card's terms read at 45-90 characters a line */
+.pricing-page h1 { font-size: var(--text-5); }
 @media (min-width: 60rem) {
   .pricing-page .ss-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
