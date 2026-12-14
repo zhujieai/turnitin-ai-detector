@@ -48,33 +48,6 @@
       ]
     },
     {
-      "id": "estimate-steps",
-      "title": "How the check works",
-      "body": "Four steps, and every one of them happens in your browser. No account, no upload, and the same essay checker every time you come back.",
-      "steps": [
-        {
-          "title": "Paste or upload your text",
-          "body": "Paste your draft or upload an English text file. Long essays are read in chunks so an ordinary browser can handle them."
-        },
-        {
-          "title": "A detection model loads in your browser",
-          "body": "The first check downloads an open-source AI-text detection model ([published on the model hub that hosts it](https://huggingface.co/Hello-SimpleAI/chatgpt-detector-roberta)), trained on the HC3 human-versus-ChatGPT corpus ([research paper](https://arxiv.org/abs/2301.07597)). After that first load it runs offline."
-        },
-        {
-          "title": "Signals are measured",
-          "body": "The model scores each chunk, and plain-language checks add signals such as repeated paragraph structure, mechanical transitions and low specific detail."
-        },
-        {
-          "title": "You get the estimate",
-          "body": "The signals combine into an overall score with a confidence label, paragraph-level notes and sentence flags with reasons."
-        },
-        {
-          "title": "Revise and recheck",
-          "body": "Rewrite the flagged passages in your own words, then run the check again to see whether the estimate moves."
-        }
-      ]
-    },
-    {
       "id": "what-it-is-not",
       "title": "What this site is not",
       "body": "This site is not affiliated with, endorsed by, or connected to Turnitin, and it does not guarantee the score Turnitin itself will give. Every result here is an estimate signal, not an official verdict."
