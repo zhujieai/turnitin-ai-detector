@@ -70,8 +70,11 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 .draft-steps > li::marker { content: ""; }
 .site-page { display: block; }
 /* Numbered steps: each its own point, with room between */
-.ss-steps { display: grid; gap: var(--space-s); padding-inline-start: 1.5em; margin: 0; }
+.ss-steps { display: grid; gap: var(--space-m); padding-inline-start: 1.5em; margin: 0; }
 .ss-steps > li { padding-inline-start: 0.25em; }
+.ss-steps > li::marker { font-weight: 600; color: var(--secondary); }
+/* Each step: its bold title as its own line, the detail below it to be scanned */
+.ss-steps > li > strong { display: block; margin-bottom: 2px; }
 .pricing-page .site-table caption, .ss-scroll > .site-table caption { text-align: start; }
 
 /* Legal pages: dated heading, prose in the reading column */
