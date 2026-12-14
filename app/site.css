@@ -126,4 +126,6 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 .redpen-figure .rp-s { font-family: var(--font-text); font-size: 11px; fill: var(--text-muted); }
 .redpen-figure .rp-red, .redpen-figure .rp-red-fill { fill: var(--accent); }
 .redpen-figure .rp-track { fill: color-mix(in srgb, var(--text) 12%, transparent); }
-.redpen-figure .rp-line { stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.redpen-figure .rp-line { stroke: var(--text); stroke-width: 2; stroke-linecap: round; fill: none; }
+.redpen-figure .rp-box { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.redpen-figure .rp-red-line, .redpen-figure .rp-red-stroke { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; fill: none; }

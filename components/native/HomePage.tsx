@@ -69,6 +69,88 @@ function sectionParts(section: Record<string, unknown>): ReactNode[] {
   return parts;
 }
 
+/* Figures drawn in code, one per reading section: the red-pen figure kit (app/site.css .redpen-figure). */
+function FlowFigure() {
+  return (
+    <figure className="redpen-figure">
+      <svg viewBox="0 0 320 150" role="img" aria-labelledby="flow-title">
+        <title id="flow-title">Your draft goes to a model that runs in your browser; what comes back is an estimate with the passages that triggered it named.</title>
+        <rect x="8" y="10" width="92" height="52" rx="10" className="rp-box" />
+        <text x="54" y="41" textAnchor="middle" className="rp-t">Your draft</text>
+        <path d="M100 36h30m-8-6 8 6-8 6" className="rp-line" />
+        <rect x="130" y="10" width="92" height="52" rx="10" className="rp-box" />
+        <text x="176" y="41" textAnchor="middle" className="rp-t">In-browser</text>
+        <path d="M222 36h30m-8-6 8 6-8 6" className="rp-line" />
+        <rect x="252" y="10" width="60" height="52" rx="10" className="rp-box rp-red-stroke" />
+        <text x="282" y="41" textAnchor="middle" className="rp-t rp-red">Estimate</text>
+        <path d="M160 62v30" className="rp-line" />
+        <rect x="36" y="92" width="248" height="48" rx="10" className="rp-box" />
+        <text x="160" y="113" textAnchor="middle" className="rp-s">flagged passages, each with its named reason</text>
+        <text x="160" y="131" textAnchor="middle" className="rp-s">and a confidence level, never a verdict</text>
+      </svg>
+      <figcaption>The check, from draft to result.</figcaption>
+    </figure>
+  );
+}
+
+function EvidenceFigure() {
+  return (
+    <figure className="redpen-figure">
+      <svg viewBox="0 0 320 150" role="img" aria-labelledby="ev-title">
+        <title id="ev-title">A percentage estimates how much prose reads as AI; it cannot show who wrote or edited the text.</title>
+        <rect x="8" y="10" width="146" height="56" rx="10" className="rp-box" />
+        <text x="81" y="34" textAnchor="middle" className="rp-t">A score can say</text>
+        <text x="81" y="54" textAnchor="middle" className="rp-s">how much reads as AI</text>
+        <rect x="166" y="10" width="146" height="56" rx="10" className="rp-box" />
+        <text x="239" y="34" textAnchor="middle" className="rp-t">It cannot say</text>
+        <text x="239" y="54" textAnchor="middle" className="rp-s">who wrote it</text>
+        <text x="160" y="94" textAnchor="middle" className="rp-s">so a low or high number is where to look,</text>
+        <text x="160" y="112" textAnchor="middle" className="rp-s">not evidence for or against a person.</text>
+        <path d="M81 66v14M239 66v14" className="rp-line" />
+        <path d="M120 118h80" className="rp-red-line" />
+      </svg>
+      <figcaption>What a percentage answers, and what it never will.</figcaption>
+    </figure>
+  );
+}
+
+const bands = [
+  { label: "0%", note: "no AI", fill: "#2F6B3A" },
+  { label: "<20%", note: "asterisk", fill: "#8C9788" },
+  { label: "20–40%", note: "yellow", fill: "#C9A227" },
+  { label: "40–60%", note: "orange", fill: "#D08A2E" },
+  { label: "60–80%", note: "red", fill: "#B3261E" },
+  { label: "80–100%", note: "deep red", fill: "#7F1511" },
+];
+
+function BandsFigure() {
+  return (
+    <figure className="redpen-figure">
+      <svg viewBox={`0 0 320 ${bands.length * 30 + 14}`} role="img" aria-labelledby="bands-title">
+        <title id="bands-title">Turnitin's colour bands: 0 percent, under 20 with an asterisk, 20 to 40 yellow, 40 to 60 orange, 60 to 80 red, 80 to 100 deep red.</title>
+        {bands.map((band, i) => {
+          const y = 8 + i * 30;
+          return (
+            <g key={band.label}>
+              <rect x="8" y={y} width="22" height="20" rx="4" fill={band.fill} />
+              <text x="42" y={y + 15} className="rp-t">{band.label}</text>
+              <text x="118" y={y + 15} className="rp-s">{band.note}</text>
+              <text x="312" y={y + 15} textAnchor="end" className="rp-s">{i === 0 ? "nothing flagged" : i < 3 ? "skim the flagged parts" : "revise, then re-check"}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption>The report's colour bands, and what each one asks of you.</figcaption>
+    </figure>
+  );
+}
+
+const figureFor: Record<string, () => ReactNode> = {
+  "how-it-works": FlowFigure,
+  accuracy: EvidenceFigure,
+  "turnitin-score-meaning": BandsFigure,
+};
+
 export default function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor("");
   const sections = (content.sections ?? []) as unknown as Record<string, unknown>[];
@@ -97,6 +179,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             id={section.id ? String(section.id) : undefined}
             title={section.title ? inline(String(section.title)) : undefined}
             band={index % 2 === 1}
+            aside={section.id && figureFor[String(section.id)] ? figureFor[String(section.id)]() : undefined}
           >
             {sectionParts(section)}
           </Section>
