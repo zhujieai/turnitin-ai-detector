@@ -39,7 +39,8 @@ export function sectionParts(section: Record<string, unknown>): ReactNode[] {
   const table = section.table as { caption?: string; columns?: string[]; rows?: { cells: string[] }[] } | undefined;
   if (table?.columns?.length && table.rows?.length) {
     parts.push(
-      <table key="table" className="site-table">
+      <div key="table" className="ss-scroll">
+      <table className="site-table">
         {table.caption ? <caption>{inline(table.caption)}</caption> : null}
         <thead>
           <tr>
@@ -54,7 +55,8 @@ export function sectionParts(section: Record<string, unknown>): ReactNode[] {
             </tr>
           ))}
         </tbody>
-      </table>,
+      </table>
+      </div>,
     );
   }
   return parts;

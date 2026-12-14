@@ -133,54 +133,9 @@
       }
     },
     {
-      "id": "why-estimates",
-      "title": "Why a detector can only give an estimate",
-      "body": "No detector, Turnitin's included, can see how a sentence was produced. It reads the words and judges how typical they are of machine text. That judgement is a probability, so the honest output is a range with a confidence level, never a fact.",
-      "steps": [
-        {
-          "title": "It measures style, not origin",
-          "body": "The signal is how predictable the wording is: even sentence rhythm, stock transitions, abstract nouns where a human writer would put a specific example. A careful human writer can produce all of that."
-        },
-        {
-          "title": "The model was trained on old text",
-          "body": "A detector learns from examples it has seen. Newer writing tools, and writers who edit machine drafts heavily, drift away from those examples and slip past it."
-        },
-        {
-          "title": "Short texts give noisy results",
-          "body": "One paragraph has too little evidence for a stable reading. The shorter the passage, the wider the true error band around any percentage."
-        },
-        {
-          "title": "Detectors disagree with each other",
-          "body": "Run the same essay through three tools and you will get three numbers. That spread is the clearest proof that each one is an opinion with a score attached."
-        }
-      ]
-    },
-    {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "Four steps, and every one of them happens in your browser. No account, no upload, and the same essay checker every time you come back.",
-      "steps": [
-        {
-          "title": "Paste or upload your text",
-          "body": "Paste your draft or upload an English text file. Long essays are read in chunks so an ordinary browser can handle them."
-        },
-        {
-          "title": "A detection model loads in your browser",
-          "body": "The first check downloads an open-source AI-text detection model ([published on the model hub that hosts it](https://huggingface.co/Hello-SimpleAI/chatgpt-detector-roberta)), trained on the HC3 human-versus-ChatGPT corpus ([research paper](https://arxiv.org/abs/2301.07597)). After that first load it runs offline."
-        },
-        {
-          "title": "Signals are measured",
-          "body": "The model scores each chunk, and plain-language checks add signals such as repeated paragraph structure, mechanical transitions and low specific detail."
-        },
-        {
-          "title": "You get the estimate",
-          "body": "The signals combine into an overall score with a confidence label, paragraph-level notes and sentence flags with reasons."
-        },
-        {
-          "title": "Revise and recheck",
-          "body": "Rewrite the flagged passages in your own words, then run the check again to see whether the estimate moves."
-        }
-      ]
+      "body": "The steps from your draft to its result, why the number is an estimate rather than a verdict, and how to revise and re-check a draft are set out on the [about page](/about/#how-it-works)."
     },
     {
       "id": "accuracy",
@@ -301,103 +256,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "revise-and-recheck",
-      "title": "After you rewrite: recheck the reasons, not just the total",
-      "body": "Chasing a lower number teaches you to write like a detector's blind spot. Chasing the reasons teaches you to write like yourself. Recheck the same draft here after each pass and watch the flagged passages, not only the headline score.",
-      "steps": [
-        {
-          "title": "Open every flagged paragraph",
-          "body": "Read the excerpt beside its reason, for example predictable sentence flow or generic academic language. Decide whether that is actually how the sentence sounds in your voice."
-        },
-        {
-          "title": "Add what only you have",
-          "body": "Specific sources, numbers from your own reading, a concrete example, a sentence that is slightly awkward in the way real writing is. Specificity is the opposite of the pattern detectors flag."
-        },
-        {
-          "title": "Vary the rhythm by hand",
-          "body": "Mix short and long sentences, drop stock transitions such as 'furthermore' and 'in conclusion', and break the one-idea-per-paragraph sameness where the content allows it."
-        },
-        {
-          "title": "Paste the new draft and compare",
-          "body": "The paragraph list is the useful comparison: a flag that clears is a real change, and a score that drops while the same reasons stay means you paraphrased without rewriting."
-        }
-      ]
-    },
-    {
-      "id": "score-guide",
-      "title": "Reading your score",
-      "body": "The score is a review signal, not a verdict. Read the band, then read the reasons behind it before you change anything.",
-      "items": [
-        {
-          "title": "Low",
-          "body": "Few AI-like patterns. The draft reads, to this model, like your own writing throughout."
-        },
-        {
-          "title": "Medium",
-          "body": "Some passages show AI-like patterns. Look at the flagged paragraphs and ask whether they sound the way you actually write."
-        },
-        {
-          "title": "High",
-          "body": "Much of the draft matches patterns common in AI generated text. Revise the flagged passages before you submit."
-        },
-        {
-          "title": "Why false positives happen",
-          "body": "Human writing can score high when it is formulaic: formal transitions, balanced sentence rhythm, few concrete examples. That is exactly why each flag carries a named reason instead of a bare number."
-        },
-        {
-          "title": "What the score is not",
-          "body": "It is not a plagiarism detection result and not a similarity report. A check against publication databases for copied text is a different tool with a different job."
-        },
-        {
-          "title": "English only, for now",
-          "body": "The model was trained on English text. Results for other languages are unreliable, so the tool tells you so rather than guessing."
-        }
-      ],
-      "table": {
-        "caption": "Score bands at a glance",
-        "columns": [
-          "Band",
-          "What it suggests",
-          "What to do"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Low",
-              "Few AI-like patterns",
-              "Submit with confidence in your own drafting"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
-          },
-          {
-            "cells": [
-              "Medium",
-              "Some passages look AI-like",
-              "Review the flagged paragraphs and revise any that do not sound like you"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
-          },
-          {
-            "cells": [
-              "High",
-              "Most of the draft looks AI-like",
-              "Rewrite the flagged passages in your own words, then recheck"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
-          }
-        ],
-        "lastCheckedAt": "2026-12-13"
-      }
-    },
-    {
-      "id": "start",
-      "title": "Run your check now",
-      "body": "Your draft is already open in another tab. Paste it above and see the estimate in a minute."
     }
   ],
   "faq": [

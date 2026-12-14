@@ -41,7 +41,7 @@
         },
         {
           "title": "Pro yearly — $80 a year",
-          "body": "The same 610 cloud generations a month, at $6.67 a month. Billed $80 yearly, saving about 17% against paying monthly."
+          "body": "The same monthly allowance as Pro monthly, about 17% cheaper than paying month by month."
         },
         {
           "title": "Credit pack — $3.99 once",
@@ -122,7 +122,45 @@
     {
       "id": "faq",
       "title": "Before you buy",
-      "body": "Short answers below. If yours is not here, the [contact form](/contact/) reaches a person."
+      "body": "Short answers below. If yours is not here, the [contact form](/contact/) reaches a person.",
+      "table": {
+        "caption": "Which plan fits how you check",
+        "columns": [
+          "How you check",
+          "What fits",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Now and then, before a deadline",
+              "Free",
+              "Runs on your device and never runs out"
+            ]
+          },
+          {
+            "cells": [
+              "Most weeks",
+              "Pro monthly",
+              "Cancels anytime before the next renewal"
+            ]
+          },
+          {
+            "cells": [
+              "All year",
+              "Pro yearly",
+              "The same allowance, one bill a year"
+            ]
+          },
+          {
+            "cells": [
+              "One deadline coming",
+              "Credit pack",
+              "Generations that wait until you need them"
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
@@ -212,5 +250,6 @@
         ]
       }
     ]
-  }
+  },
+  "dateModified": "2026-12-14"
 }

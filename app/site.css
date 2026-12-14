@@ -69,6 +69,10 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
   background: var(--text); color: var(--background); font-weight: 600; font-size: 0.9rem; display: grid; place-items: center; }
 .draft-steps > li::marker { content: ""; }
 .site-page { display: block; }
+/* Numbered steps: each its own point, with room between */
+.ss-steps { display: grid; gap: var(--space-s); padding-inline-start: 1.5em; margin: 0; }
+.ss-steps > li { padding-inline-start: 0.25em; }
+.pricing-page .site-table caption, .ss-scroll > .site-table caption { text-align: start; }
 
 /* Legal pages: dated heading, prose in the reading column */
 .legal-meta { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
@@ -88,6 +92,12 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 
 /* Pricing */
 .tier-note { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+/* The title at display size; four plans in two rows so each card's terms read at 45-90 characters a line */
+.pricing-page h1 { font-size: var(--text-display); }
+@media (min-width: 60rem) {
+  .pricing-page .ss-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.pricing-page .site-table { margin: 0; }
 
 @media (max-width: 720px) {
   html { font-size: 16px; }
