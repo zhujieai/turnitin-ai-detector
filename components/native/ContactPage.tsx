@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Section, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { sectionParts } from "./copy";
+import { sectionParts, Updated } from "./copy";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 /** Contact: the form is the page's object, first and large; what to write and what cannot be helped sit beside and below it. */
@@ -13,6 +13,11 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as unknown as Record<string, unknown>[];
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
+  const updated = typeof content.dateModified === "string" ? content.dateModified : "";
+  const updatedDate = updated ? new Date(`${updated}T00:00:00Z`) : null;
+  const updatedLabel = updatedDate && !Number.isNaN(updatedDate.getTime())
+    ? updatedDate.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
+    : "";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -74,6 +79,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           line={strings.closingLine}
           action={<a className="ss-primary" href="/#tool" data-shipsite-cta data-shipsite-moment="page">{strings.toolStart}</a>}
         />
+        {updatedLabel ? <Updated date={updated} label={updatedLabel} /> : null}
       </article>
       </main>
       <SiteFooter config={config} route="/contact/" />

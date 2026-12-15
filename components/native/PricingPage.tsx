@@ -1,7 +1,7 @@
 import { Section, Faq, Closing, Plans, PlanCard, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { sectionParts } from "./copy";
+import { sectionParts, Updated } from "./copy";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 type PlanItem = { id?: string; title?: string; body?: string; label?: string; text?: string };
@@ -71,11 +71,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           action={<a className="ss-primary" href="/#tool" data-shipsite-cta data-shipsite-moment="page">{strings.toolStart}</a>}
         />
         {updatedLabel ? (
-          <div className="ss-container">
-            <p className="legal-meta home-updated">
-              Last updated <time dateTime={updated}>{updatedLabel}</time>.
-            </p>
-          </div>
+          <Updated date={updated} label={updatedLabel} />
         ) : null}
       </main>
       <SiteFooter config={config} route="/pricing/" />

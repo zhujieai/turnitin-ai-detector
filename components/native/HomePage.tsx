@@ -1,8 +1,9 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { HeroTool, Section, Faq, Closing, Points, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ScoreTool from "@/components/native/ScoreTool";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { Updated } from "./copy";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 type Item = { id?: string; title?: string; text?: string; body?: string; label?: string; description?: string };
@@ -174,8 +175,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <ScoreTool strings={strings} />
         </HeroTool>
         {sections.map((section, index) => (
+          <Fragment key={String(section.id ?? index)}>
+          {String(section.id) === "turnitin-score-meaning" ? <span id="score-guide" className="ss-anchor" /> : null}
           <Section
-            key={String(section.id ?? index)}
             id={section.id ? String(section.id) : undefined}
             title={section.title ? inline(String(section.title)) : undefined}
             band={index % 2 === 1}
@@ -183,12 +185,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           >
             {sectionParts(section)}
           </Section>
+          </Fragment>
         ))}
         {faq.length ? (
           <Section id="faq" title={strings.faqTitle}>
             <Faq items={faq.map((item: { question: string; answer: string }) => ({ question: item.question, answer: item.answer }))} />
           </Section>
         ) : null}
+        <div className="ss-anchor" id="start" />
         <Closing
           id="check-again"
           title={content.ctas?.[0]?.label ?? strings.toolStart}
@@ -200,11 +204,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           }
         />
         {updatedLabel ? (
-          <div className="ss-container">
-            <p className="legal-meta home-updated">
-              Last updated <time dateTime={updated}>{updatedLabel}</time>.
-            </p>
-          </div>
+          <Updated date={updated} label={updatedLabel} />
         ) : null}
       </main>
       <SiteFooter config={config} />

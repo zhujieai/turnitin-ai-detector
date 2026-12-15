@@ -43,8 +43,8 @@ export function sectionParts(section: Record<string, unknown>): ReactNode[] {
       <table className="site-table">
         {table.caption ? <caption>{inline(table.caption)}</caption> : null}
         <thead>
+          {/* One header cell per column: the first column's values are the row headers below its label. */}
           <tr>
-            <th scope="col" aria-label={String(table.columns[0] ?? "")}></th>
             {table.columns.map((column, i) => (<th key={i} scope="col">{inline(column)}</th>))}
           </tr>
         </thead>
@@ -60,4 +60,17 @@ export function sectionParts(section: Record<string, unknown>): ReactNode[] {
     );
   }
   return parts;
+}
+
+/** The page's last-updated line, on the same feature edge as the page's other blocks. */
+export function Updated({ date, label }: { date: string; label: string }) {
+  return (
+    <div className="ss-lines">
+      <div className="ss-container">
+        <p className="legal-meta home-updated">
+          Last updated <time dateTime={date}>{label}</time>.
+        </p>
+      </div>
+    </div>
+  );
 }

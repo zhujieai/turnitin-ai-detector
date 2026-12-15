@@ -129,3 +129,6 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 .redpen-figure .rp-line { stroke: var(--text); stroke-width: 2; stroke-linecap: round; fill: none; }
 .redpen-figure .rp-box { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
 .redpen-figure .rp-red-line, .redpen-figure .rp-red-stroke { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; fill: none; }
+
+/* Jump targets (the home page's score guide and start): no height, on the page's own column like the blocks after them. */
+.ss-anchor { grid-column: full; inline-size: 0; block-size: 0; overflow: hidden; }
