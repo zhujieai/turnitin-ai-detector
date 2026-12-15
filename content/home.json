@@ -65,6 +65,48 @@
       }
     },
     {
+      "id": "worked-example",
+      "title": "Worked example: one draft, its AI score, the reasons behind each flag, and the re-check",
+      "body": "This is the AI score checker's browser-based check: an estimated whole-document score with a confidence label, per-paragraph signals, sentence flags with a reason for each, and no upload of your text. The sample below was written for this page to show what a result looks like. The readings described are the kind of output the checker returns on it; the free check gives you exact readings for your own draft, so paste your text in rather than copying these numbers.",
+      "steps": [
+        {
+          "id": "sample-text",
+          "title": "A real passage, pasted as written",
+          "text": "\"In recent years, artificial intelligence has become an increasingly integral component of modern educational practices. It is important to note that AI offers numerous benefits, including personalized learning and improved efficiency. Furthermore, educators must carefully consider the ethical implications. My grandmother taught me to draft essays by hand, on the back of her grocery lists, and I still hear her pencil scratching when I start a new paragraph. Ultimately, the integration of AI represents a paradigm shift that will shape the future of education.\""
+        },
+        {
+          "id": "overall-score",
+          "title": "The whole-document score and its confidence label",
+          "text": "The checker returns one estimated percentage for the draft, the share of its prose that reads as machine written, with a confidence label (high, medium or low) saying how sure the signals are. A short draft like this one often comes back with a medium label, because there are few paragraphs to compare. The label matters as much as the number: a 40% with a low label is a weaker signal than a 40% with a high one."
+        },
+        {
+          "id": "paragraph-signals",
+          "title": "Per-paragraph signals: which paragraphs read as machine written",
+          "text": "Each paragraph gets its own AI-likelihood reading. In the sample, the sentences built from broad, interchangeable statements (\"In recent years…\", \"Furthermore, educators must…\") read as more machine written. The sentence about the pencil on grocery lists reads as more human: it carries a specific, personal detail that a general-purpose model would be unlikely to produce. The whole-document score is an average of these paragraph readings, not a separate judgement."
+        },
+        {
+          "id": "sentence-flags",
+          "title": "Sentence flags and the reason for each",
+          "text": "Every flagged sentence comes with a named reason, so you know what triggered it. Typical reasons on this sample: \"generic phrasing\" for sentences that could sit in any essay on the topic; \"stock transitions\" for openers such as \"Furthermore\" and \"Ultimately\"; \"abstract nouns with no concrete detail\" for phrases like \"paradigm shift\" and \"integration of AI\"; and \"overly balanced structure\" for sentences that name benefits and then concerns in a fixed rhythm. A sentence with no flag has no reason to show, and the checker leaves it alone."
+        },
+        {
+          "id": "revise",
+          "title": "Rewriting against the reasons",
+          "text": "Revise by answering each reason, not by swapping synonyms. For \"generic phrasing\", say something specific: which AI tool, used for what, in which class. For \"stock transitions\", cut \"Furthermore\" and \"Ultimately\" and let the content carry the order. For \"abstract nouns\", replace \"paradigm shift\" with the concrete thing that changed, for example \"the writing centre now sees drafts that were outlined by a chatbot\". Keep the sentences that were not flagged, since they are what reads as yours."
+        },
+        {
+          "id": "recheck",
+          "title": "Re-check: the readings after the rewrite",
+          "text": "Paste the revised draft back into the checker. Expect the paragraph readings to drop where you replaced generic statements with concrete detail, and the flagged-sentence list to shorten. The score rarely falls to zero, and it does not need to: the checker is an estimate of how your text reads, not proof of who wrote it. The aim is that every remaining flag is one you can explain."
+        },
+        {
+          "id": "your-draft",
+          "title": "Paste your own draft into the checker above",
+          "text": "Scroll back to the top of this page, paste your essay or load a PDF or TXT, and run the free check. It runs in your browser, your text is not uploaded, and you get the same kind of result: a score with a confidence label, per-paragraph signals and a reason for every flag."
+        }
+      ]
+    },
+    {
       "id": "turnitin-ai-detection",
       "title": "How Turnitin AI detection works: what it looks at",
       "body": "Turnitin's AI writing detection does not read your essay as one block or compare it with a database. It looks at the prose only, in segments, and asks a language model how much of each segment reads as machine written. The detail behind each row is on the [about page](/about/#how-turnitin-ai-detection-works).",
