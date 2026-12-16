@@ -39,6 +39,25 @@
 .score-text::placeholder { color: var(--text-muted); }
 .score-text:focus { outline: none; }
 
+/* One accent-filled action at a time: before any input the file picker is the step to take, so it is
+   the largest, solid control and the start button waits quiet; once text is in, they swap. */
+.score-drop[data-ready] .score-btn-file {
+  min-block-size: var(--ss-control, 44px);
+  font-size: var(--step-0);
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.score-drop:not([data-ready]) .score-btn-file {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent, #fff);
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+.score-drop:not([data-ready]) .score-btn-file:hover { background: var(--accent-deep, var(--accent)); border-color: var(--accent-deep, var(--accent)); }
+.score-drop:not([data-ready]) .score-btn-file:active { background: var(--accent-soft); color: var(--text); }
+.score-drop:not([data-ready]) .score-btn-file:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .score-file-row {
   display: flex;
   align-items: center;
@@ -54,7 +73,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2xs);
-  min-block-size: var(--ss-control, 44px);
+  min-block-size: 3.25rem;
   padding-inline: var(--space-m);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-control, var(--radius, 8px));
@@ -87,9 +106,19 @@
 .score-start:hover:not([aria-disabled="true"]) { background: var(--accent-deep, var(--accent)); }
 .score-start:active:not([aria-disabled="true"]) { transform: translateY(1px); }
 .score-start:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-/* The one primary action keeps its solid accent fill while it waits for input; full-opacity ink on it. */
-.score-actions .score-start.ss-primary:where(:disabled, [aria-disabled="true"]) { opacity: 1; }
-.score-start:hover[aria-disabled="true"] { background: var(--accent-deep, var(--accent)); }
+/* Before input the start button is the waiting step: a quiet outlined control with full-contrast ink,
+   not a filled one that dominates the picker; once the text is in it takes the solid accent fill. */
+.score-actions .score-start.ss-primary[aria-disabled="true"]:not([aria-busy="true"]) {
+  background: var(--surface);
+  color: var(--accent-ink, var(--text));
+  border: 1px solid var(--line-strong);
+  opacity: 1;
+  cursor: pointer;
+  min-block-size: var(--ss-control, 44px);
+  font-size: var(--step-0);
+}
+.score-actions .score-start.ss-primary[aria-disabled="true"]:not([aria-busy="true"]):hover { background: var(--accent-wash); border-color: var(--accent); }
+.score-start:hover:not([aria-disabled="true"]) { background: var(--accent-deep, var(--accent)); }
 .score-start[aria-busy="true"] { opacity: 1; cursor: progress; }
 .score-hint { flex: 1 1 12rem; margin: 0; font-size: var(--step--1); color: var(--text-muted); }
 .score-message { margin: var(--space-2xs) 0 0; font-size: var(--step--1); color: var(--text-muted); }

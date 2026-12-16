@@ -208,6 +208,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
       <label className="score-label" htmlFor="score-text">{strings.toolPasteLabel}</label>
       <div
         className={"score-drop" + (over ? " is-over" : "")}
+        data-ready={ready ? "" : undefined}
         data-tool-input-root
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
