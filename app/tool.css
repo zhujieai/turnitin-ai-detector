@@ -49,6 +49,7 @@
   color: var(--text);
 }
 .score-drop:not([data-ready]) .score-btn-file {
+  flex: 1 1 100%;
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent, #fff);
