@@ -8,7 +8,19 @@ export function sectionParts(section: Record<string, unknown>): ReactNode[] {
   const parts: ReactNode[] = [];
   const body = typeof section.body === "string" ? section.body : "";
   if (body) {
-    body.split(/\n{2,}/).filter((t) => t.trim()).forEach((text, i) => parts.push(<p key={`p${i}`}>{inline(text)}</p>));
+    // A "### " line in the copy is a sub-heading of the section; it renders as h3, the paragraph after it as p.
+    const blocks = body
+      .replace(/^###\s+(.+?)\s*$/gm, "\u0000$1\u0000")
+      .split(/\n{2,}|\u0000/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+    blocks.forEach((text, i) => {
+      if (/^###\s+/.test(text)) {
+        parts.push(<h3 key={`h${i}`}>{inline(text.replace(/^###\s+/, ""))}</h3>);
+        return;
+      }
+      parts.push(<p key={`p${i}`}>{inline(text)}</p>);
+    });
   }
   const items = Array.isArray(section.items) ? (section.items as Item[]) : [];
   if (items.length) {

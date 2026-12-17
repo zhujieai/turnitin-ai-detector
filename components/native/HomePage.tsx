@@ -25,7 +25,7 @@ function sectionParts(section: Record<string, unknown>): ReactNode[] {
   const parts: ReactNode[] = [];
   const body = typeof section.body === "string" ? section.body : "";
   if (body) {
-    body.split(/\n{2,}/).filter((t) => t.trim()).forEach((text, i) => {
+    body.split(/\n+/).filter((t) => t.trim()).forEach((text, i) => {
       const heading = /^###\s+(.+?)\s*$/m.exec(text.trim());
       if (heading && text.trim() === heading[0]) return parts.push(<h3 key={`h${i}`}>{inline(heading[1])}</h3>);
       return parts.push(<p key={`p${i}`}>{prose(text)}</p>);
