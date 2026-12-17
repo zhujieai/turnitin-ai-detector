@@ -35,6 +35,7 @@
   --line-strong: #8C9788;
   --accent-deep: #8F1D17;
   --accent-wash: #F7E4E1;
+  color-scheme: light;
   --focus-ring: #1D3A5F;
   --font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
