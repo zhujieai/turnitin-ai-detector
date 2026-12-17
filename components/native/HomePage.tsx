@@ -8,12 +8,28 @@ import type { NativeRouteProps } from "@/components/native/registry";
 
 type Item = { id?: string; title?: string; text?: string; body?: string; label?: string; description?: string };
 
+/** Copy whose bold phrases are written **like this**: real emphasis, never the asterisks themselves. */
+const bold = (node: ReactNode): ReactNode => {
+  if (typeof node === "string") {
+    return node.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((p, i) => (
+      p.startsWith("**") ? <strong key={i}>{p.slice(2, -2)}</strong> : <Fragment key={i}>{p}</Fragment>
+    ));
+  }
+  if (Array.isArray(node)) return node.map(bold);
+  return node;
+};
+const prose = (text: string) => bold(inline(text));
+
 /** A content section's pieces below its prose, in the order the copy lists them. */
 function sectionParts(section: Record<string, unknown>): ReactNode[] {
   const parts: ReactNode[] = [];
   const body = typeof section.body === "string" ? section.body : "";
   if (body) {
-    body.split(/\n{2,}/).filter((t) => t.trim()).forEach((text, i) => parts.push(<p key={`p${i}`}>{inline(text)}</p>));
+    body.split(/\n+/).filter((t) => t.trim()).forEach((text, i) => {
+      const heading = /^###\s+(.+?)\s*$/m.exec(text.trim());
+      if (heading && text.trim() === heading[0]) return parts.push(<h3 key={`h${i}`}>{inline(heading[1])}</h3>);
+      return parts.push(<p key={`p${i}`}>{prose(text)}</p>);
+    });
   }
   const items = Array.isArray(section.items) ? (section.items as Item[]) : [];
   if (items.length) {

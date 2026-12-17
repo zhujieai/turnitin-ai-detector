@@ -156,8 +156,13 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+const PROSE_SUBHEADING = /^###\s+(.+?)\s*$/;
+
+function sanitizeProseBlock(block: string): string {
+  const subheading = PROSE_SUBHEADING.exec(block.trim());
+  // A copy sub-heading line ("### …") stays a heading line: cleaned as a heading, not joined into the paragraph after it.
+  if (subheading) return `### ${sanitizeHeading(subheading[1])}`;
+  const normalized = block.replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
@@ -165,6 +170,16 @@ function sanitizeProse(value: string): string {
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
     .trim();
+}
+
+function sanitizeProse(value: string): string {
+  const text = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "");
+  // Paragraph blocks (a blank line between them) and sub-heading lines keep their structure; the page renders them as p and h3.
+  return text
+    .split(/\n{2,}|\n(?=###\s)/)
+    .map(sanitizeProseBlock)
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {
