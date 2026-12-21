@@ -60,7 +60,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </Section>
         ))}
         {faq.length ? (
-          <Section id="faq" title={strings.faqTitle} className="pricing-faq">
+          <Section id="faq" title={strings.faqTitle} className="pricing-faq" band={rest.length % 2 === 0}>
             <Faq items={faq.map((item: { question: string; answer: string }) => ({ question: item.question, answer: item.answer }))} />
           </Section>
         ) : null}

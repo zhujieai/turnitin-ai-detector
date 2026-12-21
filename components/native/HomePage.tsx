@@ -145,15 +145,76 @@ function BandsFigure() {
   );
 }
 
-const figureFor: Record<string, () => ReactNode> = {
-  "how-it-works": FlowFigure,
-  accuracy: EvidenceFigure,
-};
+/* A flagged passage, read three ways: what the false-positive steps ask of each highlight. */
+function ReviewFigure() {
+  return (
+    <figure className="redpen-figure">
+      <svg viewBox="0 0 320 150" role="img" aria-labelledby="review-title">
+        <title id="review-title">Each flagged passage is checked for a quote or citation, a template phrase and even sentence lengths; what you find becomes a note for your record.</title>
+        <rect x="8" y="12" width="104" height="48" rx="10" className="rp-box rp-red-stroke" />
+        <text x="60" y="33" textAnchor="middle" className="rp-t rp-red">Flagged passage</text>
+        <text x="60" y="50" textAnchor="middle" className="rp-s">highlighted in the report</text>
+        <path d="M112 36h22m-8-6 8 6-8 6" className="rp-line" />
+        <rect x="134" y="8" width="178" height="26" rx="8" className="rp-box" />
+        <text x="223" y="25" textAnchor="middle" className="rp-s">Quoted or cited? It does not count against you.</text>
+        <rect x="134" y="40" width="178" height="26" rx="8" className="rp-box" />
+        <text x="223" y="57" textAnchor="middle" className="rp-s">A template phrase? Rewrite it in your own words.</text>
+        <rect x="134" y="72" width="178" height="26" rx="8" className="rp-box" />
+        <text x="223" y="89" textAnchor="middle" className="rp-s">Even sentence lengths? Vary them, then re-check.</text>
+        <path d="M60 60v30" className="rp-line" />
+        <rect x="8" y="94" width="304" height="46" rx="10" className="rp-box" />
+        <text x="160" y="113" textAnchor="middle" className="rp-t">Keep a note for your record</text>
+        <text x="160" y="131" textAnchor="middle" className="rp-s">what you found, the draft you checked, the date and the result</text>
+      </svg>
+      <figcaption>One flagged passage, the three questions to ask it, and the note to keep.</figcaption>
+    </figure>
+  );
+}
+
+/* Rewrite, re-check, compare: the loop the false-positive steps end with. */
+function RecheckFigure() {
+  return (
+    <figure className="redpen-figure">
+      <svg viewBox="0 0 320 150" role="img" aria-labelledby="recheck-title">
+        <title id="recheck-title">Rewrite the flagged passages, run the check again, compare the two results, and keep both with your drafts so you can show how the text was made.</title>
+        <rect x="8" y="30" width="88" height="46" rx="10" className="rp-box" />
+        <text x="52" y="50" textAnchor="middle" className="rp-t">Rewrite</text>
+        <text x="52" y="66" textAnchor="middle" className="rp-s">flagged passages only</text>
+        <path d="M96 53h28m-8-6 8 6-8 6" className="rp-line" />
+        <rect x="124" y="30" width="88" height="46" rx="10" className="rp-box" />
+        <text x="168" y="50" textAnchor="middle" className="rp-t">Re-check</text>
+        <text x="168" y="66" textAnchor="middle" className="rp-s">same tool, new draft</text>
+        <path d="M212 53h28m-8-6 8 6-8 6" className="rp-line" />
+        <rect x="240" y="30" width="72" height="46" rx="10" className="rp-box rp-red-stroke" />
+        <text x="276" y="50" textAnchor="middle" className="rp-t rp-red">Compare</text>
+        <text x="276" y="66" textAnchor="middle" className="rp-s">did it move?</text>
+        <path d="M168 76v18" className="rp-line" />
+        <rect x="36" y="96" width="264" height="44" rx="10" className="rp-box" />
+        <text x="168" y="114" textAnchor="middle" className="rp-t">Keep both results</text>
+        <text x="168" y="131" textAnchor="middle" className="rp-s">with your notes, outlines and earlier drafts</text>
+      </svg>
+      <figcaption>Rewrite, re-check, compare, and keep the trail.</figcaption>
+    </figure>
+  );
+}
 
 /** A figure that follows a section's content across the full column, rather than standing in a short aside beside it. */
 const figureAfter: Record<string, () => ReactNode> = {
+  "how-it-works": FlowFigure,
+  accuracy: EvidenceFigure,
   "turnitin-score-meaning": BandsFigure,
 };
+
+/* Reading figures set into a long section, after the paragraph whose point they draw (index = paragraph order in the body). */
+const figuresWithin: Record<string, Record<number, () => ReactNode>> = {
+  "false-positive-steps": { 1: ReviewFigure, 3: RecheckFigure },
+};
+
+function partsWithFigures(section: Record<string, unknown>): ReactNode[] {
+  const within = section.id ? figuresWithin[String(section.id)] : undefined;
+  if (!within) return sectionParts(section);
+  return sectionParts(section).flatMap((part, i) => (within[i] ? [part, within[i]()] : [part]));
+}
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor("");
@@ -184,9 +245,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             id={section.id ? String(section.id) : undefined}
             title={section.title ? inline(String(section.title)) : undefined}
             band={index % 2 === 1}
-            aside={section.id && figureFor[String(section.id)] ? figureFor[String(section.id)]() : undefined}
           >
-            {sectionParts(section)}
+            {partsWithFigures(section)}
             {section.id && figureAfter[String(section.id)] ? figureAfter[String(section.id)]() : null}
           </Section>
           </Fragment>
