@@ -124,7 +124,12 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 .score-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Refund window figure (drawn in code): the labels sit above the track in their own room */
-.redpen-figure svg { display: block; width: 100%; height: auto; }
+/* One measure for reading text and one for headings, on every content section: right edges line up from block to block. */
+.ss-section .ss-head, .ss-section .ss-flow > :where(h3, h4) { max-inline-size: var(--ss-lead); }
+.ss-section .ss-flow :where(p, ul, ol, dl, figure), .contact-facts dd { max-inline-size: 60ch; }
+.legal-meta.home-updated, .ss-hero-intro > p { max-inline-size: 60ch; }
+.redpen-figure { margin-block: var(--space-m-l, 1.5rem); }
+.redpen-figure svg { display: block; width: 100%; height: auto; max-inline-size: 36rem; }
 .redpen-figure .rp-t { font-family: var(--font-text); font-size: 13px; font-weight: 600; fill: var(--text); }
 .redpen-figure .rp-s { font-family: var(--font-text); font-size: 11px; fill: var(--text-muted); }
 .redpen-figure .rp-red, .redpen-figure .rp-red-fill { fill: var(--accent); }
