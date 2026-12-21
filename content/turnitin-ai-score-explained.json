@@ -54,7 +54,7 @@
     {
       "id": "false-positives",
       "title": "When human text gets flagged",
-      "body": "False positives happen, and they cluster in predictable places: non-native English writing, textbook-standard phrasing, even sentence lengths, and sections like literature reviews that follow a fixed template. When you read your highlighted passages, ask what triggered it — is this a stretch where you leaned on stock phrases instead of your own reasoning? Rewriting those passages so they carry your argument, in your words, with sources cited, both improves the essay and lowers the chance of a flag. The full treatment of why flags happen and what to do about them lives on [Turnitin AI false positives](/turnitin-ai-false-positives/)."
+      "body": "False positives happen, and they cluster in predictable places: non-native English writing, textbook-standard phrasing, even sentence lengths, and sections like literature reviews that follow a fixed template. When you read your highlighted passages, ask what triggered it — is this a stretch where you leaned on stock phrases instead of your own reasoning? Rewriting those passages so they carry your argument, in your words, with sources cited, both improves the essay and lowers the chance of a flag. The full treatment of why flags happen and what to do about them lives on [Turnitin AI false positives](/#false-positive-steps)."
     },
     {
       "id": "next-steps",
