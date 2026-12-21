@@ -41,7 +41,9 @@
 }
 html { font-family: var(--font-text); font-size: 17px; line-height: 1.6; }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
-p { text-wrap: pretty; }
+p, li, dd { text-wrap: pretty; }
+/* One measure for headings and the lead beside them: the lead breaks between phrases, with no orphan last line. */
+.ss-section .ss-lead { max-inline-size: min(var(--ss-lead), 56ch); text-wrap: balance; }
 body { color: var(--text); background: var(--background); }
 a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 :focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
@@ -119,15 +121,25 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 .privacy-page .rp-box { fill: #ffffff; stroke: #1b2436; stroke-width: 1.5; }
 .privacy-page .rp-line { stroke: #1b2436; stroke-width: 1.5; fill: none; }
 .privacy-page .rp-red { fill: #b3261e; stroke: #b3261e; }
-:where(.legal-page, .contact-page) article > div > :where(p, ul, ol) { max-inline-size: 78ch; }
+/* Section rhythm: every pair of same-level sections sits one token apart (the kit zeroes a plain section's top
+   padding after another plain one; the hero-to-form gap is the kit's own rule and keeps it). */
+.ss-section:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start: var(--ss-section); }
+/* Below 1025px the aside figure takes the full row above the column it illustrates: no empty column beside it. */
+@media (max-width: 64rem) {
+  .ss-body[data-aside] { flex-direction: column-reverse; }
+  .ss-body[data-aside] > :first-child, .ss-body[data-aside] > :last-child { flex-basis: auto; min-inline-size: 0; inline-size: 100%; }
+  .redpen-figure svg { max-inline-size: 100%; }
+}
+:root { --ss-reading: 56ch; }
+:where(.legal-page, .contact-page) article > div > :where(p, ul, ol) { max-inline-size: var(--ss-reading); }
 
 .score-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Refund window figure (drawn in code): the labels sit above the track in their own room */
 /* One measure for reading text and one for headings, on every content section: right edges line up from block to block. */
 .ss-section .ss-head, .ss-section .ss-flow > :where(h3, h4) { max-inline-size: var(--ss-lead); }
-.ss-section .ss-flow :where(p, ul, ol, dl, figure), .contact-facts dd { max-inline-size: 60ch; }
-.legal-meta.home-updated, .ss-hero-intro > p { max-inline-size: 60ch; }
+.ss-section .ss-flow :where(p, ul, ol, dl, figure), .contact-facts dd { max-inline-size: var(--ss-reading); }
+.legal-meta.home-updated, .ss-hero-intro > p { max-inline-size: var(--ss-reading); }
 .redpen-figure { margin-block: var(--space-m-l, 1.5rem); }
 .redpen-figure svg { display: block; width: 100%; height: auto; max-inline-size: 36rem; }
 .redpen-figure .rp-t { font-family: var(--font-text); font-size: 13px; font-weight: 600; fill: var(--text); }
