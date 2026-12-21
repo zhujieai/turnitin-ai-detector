@@ -1,0 +1,83 @@
+{
+  "title": "Turnitin AI Score Meaning: Each Band, Explained",
+  "description": "What the Turnitin AI score actually measures, what each score band does and does not tell you, and how to read it before you submit your essay.",
+  "h1": "What Your Turnitin AI Score Means",
+  "heroText": "The Turnitin AI score is a percentage of your submission that the model judges likely AI-generated. It is not a probability that your whole essay was written by AI. This site is independent and not affiliated with Turnitin; we explain the score so you know where to look, then you can run a free estimate before you submit.",
+  "ctas": [
+    {
+      "label": "Run a free pre-submission check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How we estimate",
+      "href": "/about/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "score-bands",
+      "title": "The score bands, in plain words",
+      "body": "Turnitin returns a number from 0 to 100. Read it as a map of where to look in your essay, not a verdict on you. Each band below says what it does and does not tell you.",
+      "items": [
+        {
+          "title": "0%",
+          "body": "The model found no passages it judges likely AI-generated. This tells you the detector saw nothing worth flagging. It does not prove every sentence was handwritten — only that nothing matched the patterns the model looks for. Read the essay once more on your own terms and submit."
+        },
+        {
+          "title": "1–20%",
+          "body": "A small portion of the text is highlighted. Often this is a phrase-heavy stretch: a definition, a methods boilerplate, or a paragraph whose rhythm happens to be even. It does not mean a fifth of your essay is AI. Open the highlighted passages and ask whether they genuinely sound like you."
+        },
+        {
+          "title": "21–40%",
+          "body": "A noticeable share of passages is flagged. This is where to look before submitting, not proof of misconduct. Check whether the flagged parts are formulaic writing — lists, transitions, standard academic phrasing — and whether they say what you actually meant. Revising them in your own words is the right move either way."
+        },
+        {
+          "title": "41–60%",
+          "body": "About half the submission reads as AI-like to the model. It still cannot tell you who wrote it. Read the highlights as a set: if they cluster in your most generic paragraphs, the fix is to make those paragraphs more specifically yours — your evidence, your reasoning, your sources cited."
+        },
+        {
+          "title": "61–80%",
+          "body": "Most of the text matches patterns the model associates with AI generation. Non-native English writing and heavily templated academic prose can land here too, so treat it as a signal to work through the essay section by section, rewriting flagged passages in your own words and citing sources — never as a settled finding."
+        },
+        {
+          "title": "81–100%",
+          "body": "Nearly everything is flagged. This is a strong signal, not a proof of authorship. If you wrote the essay yourself, false positives at this level are hardest to argue after submission, which is exactly why checking and revising beforehand matters. Rewriting in your own voice, with your own reasoning and citations, is the honest fix."
+        }
+      ]
+    },
+    {
+      "id": "reading-signals",
+      "title": "Why the score is an estimate",
+      "body": "The score is stylistic. The model reads patterns of wording and rhythm and judges how AI-like they seem; it never sees your writing process and cannot prove who typed the words. Turnitin's own documentation says as much: the score should be used to start a conversation, not to decide a case on its own, and the highlighted text should be reviewed by a human. Independent reporting backs the caution: investigations such as [The Washington Post's testing of AI detectors](https://www.washingtonpost.com/technology/2024/04/18/ai-cheating-turnitin-chatgpt-students/) and academic studies (for example [Liang et al., 2023, on detector reliability across writing styles](https://arxiv.org/abs/2304.02819)) found that detectors disproportionately flag writing by non-native English speakers and other formulaic human prose. So a number on a report is one input, and the passages underneath it are the real evidence. How our own estimate is made is documented on the [about page](/about/)."
+    },
+    {
+      "id": "false-positives",
+      "title": "When human text gets flagged",
+      "body": "False positives happen, and they cluster in predictable places: non-native English writing, textbook-standard phrasing, even sentence lengths, and sections like literature reviews that follow a fixed template. When you read your highlighted passages, ask what triggered it — is this a stretch where you leaned on stock phrases instead of your own reasoning? Rewriting those passages so they carry your argument, in your words, with sources cited, both improves the essay and lowers the chance of a flag. The full treatment of why flags happen and what to do about them lives on [Turnitin AI false positives](/turnitin-ai-false-positives/)."
+    },
+    {
+      "id": "next-steps",
+      "title": "What to do before you submit",
+      "body": "This site's free pre-submission check is not Turnitin's official score and will not match it. It is an estimate from a different model, run entirely in your browser — your text never leaves your device — and no check can promise what your school's report will say. What it gives you is the same thing Turnitin's number gives your instructor: a shortlist of passages worth a second look, with an explanation of why each one reads as AI-like. Use it as a rehearsal. Paste your draft, read the flagged passages, then revise them in your own words and cite your sources where they rest on someone else's work — that is honest revision, not evasion, and it is the only revision that helps. Then run the check again to see how the essay changed. When you are ready, the [free check is on the home page](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is 20% a bad AI score?",
+      "answer": "Not on its own. It means a small share of the text was judged likely AI-generated. Read the highlighted passages: if they are genuinely your writing, a low band is rarely a problem, and Turnitin's documentation treats the score as a prompt for human review, not a verdict."
+    },
+    {
+      "question": "Does a high score prove I used AI?",
+      "answer": "No. The score is a stylistic estimate and cannot prove authorship. Independent reporting and research have documented false positives, especially for non-native English and formulaic writing. Keep your drafts and notes as evidence of your process."
+    },
+    {
+      "question": "Will my school see the same score this site gives me?",
+      "answer": "No. Our check uses a different model and runs in your browser, so the result is an estimate that will not match Turnitin's official report. Use it to find passages to revise, not to predict the exact number your instructor sees."
+    },
+    {
+      "question": "What should I do about highlighted passages?",
+      "answer": "Revise them in your own words and cite your sources. Rewriting flagged passages so they carry your own reasoning improves the essay honestly; it is not a way to trick a detector, and we do not help with that."
+    }
+  ]
+}
