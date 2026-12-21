@@ -133,5 +133,11 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 .redpen-figure .rp-box { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
 .redpen-figure .rp-red-line, .redpen-figure .rp-red-stroke { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; fill: none; }
 
+/* An intro section's two actions: one group, one width on a phone; side by side with their own width from tablet up. */
+@media (max-width: 48rem) {
+  p.about-ctas { display: grid; grid-template-columns: 1fr; gap: var(--space-2xs); }
+  p.about-ctas > a { inline-size: 100%; }
+}
+
 /* Jump targets (the home page's score guide and start): no height, on the page's own column like the blocks after them. */
 .ss-anchor { grid-column: full; inline-size: 0; block-size: 0; overflow: hidden; }

@@ -148,6 +148,10 @@ function BandsFigure() {
 const figureFor: Record<string, () => ReactNode> = {
   "how-it-works": FlowFigure,
   accuracy: EvidenceFigure,
+};
+
+/** A figure that follows a section's content across the full column, rather than standing in a short aside beside it. */
+const figureAfter: Record<string, () => ReactNode> = {
   "turnitin-score-meaning": BandsFigure,
 };
 
@@ -183,6 +187,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             aside={section.id && figureFor[String(section.id)] ? figureFor[String(section.id)]() : undefined}
           >
             {sectionParts(section)}
+            {section.id && figureAfter[String(section.id)] ? figureAfter[String(section.id)]() : null}
           </Section>
           </Fragment>
         ))}
