@@ -22,10 +22,12 @@ function pipeTable(lines: string[], key: string) {
   const rows = rest.filter((r) => r.length === head.length);
   if (head.length < 2 || !rows.length) return <p key={key}>{prose(lines.join(" "))}</p>;
   return (
-    <div key={key} className="ss-scroll">
+    <div key={key} className="ss-scroll" tabIndex={0} role="region">
       <table className="site-table">
         <thead><tr>{head.map((h, i) => <th key={i} scope="col">{inline(h)}</th>)}</tr></thead>
-        <tbody>{rows.map((r, i) => r.map((c, j) => (j === 0 ? <th key={`${i}-${j}`} scope="row">{inline(c)}</th> : <td key={`${i}-${j}`}>{inline(c)}</td>)))}</tbody>
+        <tbody>{rows.map((r, i) => (
+          <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row">{inline(c)}</th> : <td key={j}>{inline(c)}</td>))}</tr>
+        ))}</tbody>
       </table>
     </div>
   );
@@ -92,7 +94,7 @@ export function sectionParts(section: Record<string, unknown>): ReactNode[] {
   const table = section.table as { caption?: string; columns?: string[]; rows?: { cells: string[] }[] } | undefined;
   if (table?.columns?.length && table.rows?.length) {
     parts.push(
-      <div key="table" className="ss-scroll">
+      <div key="table" className="ss-scroll" tabIndex={0} role="region">
       <table className="site-table">
         {table.caption ? <caption>{inline(table.caption)}</caption> : null}
         <thead>

@@ -47,7 +47,7 @@ function sectionParts(section: Record<string, unknown>): ReactNode[] {
   const rows = Array.isArray(table?.rows) ? table!.rows : [];
   if (columns.length && rows.length) {
     parts.push(
-      <div className="ss-scroll" key="table">
+      <div className="ss-scroll" tabIndex={0} role="region" key="table">
         <table className="site-table">
           {table!.caption ? <caption>{inline(String(table!.caption))}</caption> : null}
           <thead>
