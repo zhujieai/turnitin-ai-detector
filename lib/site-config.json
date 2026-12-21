@@ -221,6 +221,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-13",
       "canonical": "/about/"
+    },
+    {
+      "path": "/turnitin-ai-score-explained/",
+      "contentKey": "turnitin-ai-score-explained",
+      "role": "guide",
+      "title": "Turnitin AI Score Meaning: Each Band, Explained",
+      "description": "What the Turnitin AI score actually measures, what each score band does and does not tell you, and how to read it before you submit your essay.",
+      "index": true,
+      "navLabel": "AI score meaning",
+      "lastModified": "2026-12-21",
+      "canonical": "/turnitin-ai-score-explained/"
     }
   ],
   "nav": [
@@ -231,6 +242,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "AI score meaning",
+      "href": "/turnitin-ai-score-explained/"
     },
     {
       "label": "About",

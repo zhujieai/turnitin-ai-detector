@@ -1,7 +1,8 @@
 import { Section, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { sectionParts } from "./copy";
+import { sectionParts, Updated } from "./copy";
+
 import type { NativeRouteProps } from "@/components/native/registry";
 
 /** About: a reading page in the pricing family. The title with its lead and links, then one band per section, then the tool. */
@@ -9,6 +10,10 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor("");
   const sections = (content.sections ?? []) as unknown as Record<string, unknown>[];
   const ctas = (content.ctas ?? []) as { label?: string; href: string; primary?: boolean }[];
+  const updated = typeof content.dateModified === "string" ? content.dateModified : (config.routes.find((route) => route.path === "/about/")?.lastModified ?? "");
+  const updatedDate = updated ? new Date(`${updated}T00:00:00Z`) : null;
+  const updatedLabel = updatedDate && !Number.isNaN(updatedDate.getTime())
+    ? updatedDate.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" }) : "";
   return (
     <>
       <SiteHeader config={config} route="/about/" />
@@ -39,6 +44,7 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
           line={strings.closingLine}
           action={<a className="ss-primary" href="/#tool" data-shipsite-cta data-shipsite-moment="page">{strings.toolStart}</a>}
         />
+        {updatedLabel ? <Updated date={updated} label={updatedLabel} /> : null}
       </main>
       <SiteFooter config={config} route="/about/" />
     </>

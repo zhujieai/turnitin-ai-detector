@@ -242,7 +242,6 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
           data-tool-start
           data-jtbd-action="ai-score-check"
           className="ss-primary score-start"
-          aria-disabled={!ready || busy}
           aria-busy={busy}
           onClick={() => { if (ready && !busy) void run(text); else textarea.current?.focus(); }}
         >
