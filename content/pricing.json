@@ -1,255 +1,212 @@
 {
-  "title": "Pricing — Turnitin AI Detector",
-  "description": "Free on-device checks, Pro cloud checks at $8 a month or $80 a year, or a $3.99 pack of 150. Cancel anytime, secure card checkout.",
-  "h1": "Pricing",
-  "heroText": "Plans are for students who check drafts often and want the result from the cloud instead of waiting on their own device. The free check on the home page always stays free; nothing here changes it.",
+  "title": "Pricing: Free AI Detector and Sentence Suggestions | AI Detector",
+  "description": "AI Detector pricing: a free score on your own device with no sign-up, plus Pro and Plus plans that add rewrite suggestions for high-risk paragraphs.",
+  "h1": "AI Detector pricing",
+  "heroText": "The free check is for anyone with a draft to look over before submitting. The paid plans are for students who check drafts every week and want rewrite suggestions for the paragraphs flagged as high risk.",
   "ctas": [
     {
-      "label": "Start free",
+      "label": "Check a draft free",
       "href": "/",
       "primary": false
     },
     {
-      "label": "Pro monthly — coming soon",
-      "href": "/pricing/",
-      "primary": false
+      "label": "Start Pro for $4.99",
+      "href": "/pricing/#plans",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
     },
     {
-      "label": "Pro yearly — coming soon",
-      "href": "/pricing/",
-      "primary": false
+      "label": "Get Pro yearly",
+      "href": "/pricing/#plans",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
     },
     {
-      "label": "Credit pack — coming soon",
-      "href": "/pricing/",
-      "primary": false
+      "label": "Get Plus",
+      "href": "/pricing/#plans",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Plus yearly",
+      "href": "/pricing/#plans",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus-yearly",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "The plans",
-      "body": "One free lane and two ways to buy cloud checks: a subscription if you check weekly, a one-time pack if you do not. Every paid tier adds the same thing — your result comes from a stronger cloud model instead of your device.",
+      "title": "Choose your plan",
+      "body": "Start free and upgrade when you want suggestions for rewriting. Billing opens on monthly prices; switch to yearly to save.",
       "items": [
         {
-          "title": "Free — $0",
-          "body": "The whole tool on your own device, no sign-up. Free checks spend no credits and upload nothing."
+          "title": "Free",
+          "body": "For checking a draft before you submit. $0. The estimated score and a risk level for every paragraph, on your own device, with no sign-up."
         },
         {
-          "title": "Pro — $8 a month",
-          "body": "610 cloud generations a month. Results come from the cloud instead of waiting on your device. Renews monthly; cancel anytime. Recommended."
+          "title": "Pro",
+          "body": "For students who check one or two drafts a week. $9.99 a month, 200 suggestion sets a month, one high-risk paragraph each. New customers pay $4.99 for the first month."
         },
         {
-          "title": "Pro yearly — $80 a year",
-          "body": "The same monthly allowance as Pro monthly, about 17% cheaper than paying month by month."
+          "title": "Pro (yearly)",
+          "body": "The same plan for a full academic year. $8.33 a month, save 17%, billed $99.99 yearly."
         },
         {
-          "title": "Credit pack — $3.99 once",
-          "body": "150 cloud generations that never expire. Pay once, nothing to renew; use them whenever a deadline is close."
+          "title": "Plus",
+          "body": "For frequent writers with long or repeated drafts. $19.99 a month, 600 suggestion sets a month, one high-risk paragraph each."
+        },
+        {
+          "title": "Plus (yearly)",
+          "body": "The same plan for a full academic year. $16.67 a month, save 17%, billed $199.99 yearly."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "No plan promises to beat your school's detector: a paid plan runs the same check in the cloud, and every result is still an estimate.",
+      "title": "What differs between the plans",
+      "body": "Every plan gives the estimated score and per-paragraph risk levels. This is where they part.",
       "table": {
-        "caption": "Free, Pro and the credit pack side by side",
+        "caption": "Plan differences",
         "columns": [
           "Free",
-          "Pro monthly",
-          "Pro yearly",
-          "Credit pack"
+          "Pro",
+          "Pro (yearly)",
+          "Plus",
+          "Plus (yearly)"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$8 a month",
-              "$6.67 a month, billed $80 a year",
-              "$3.99, once"
-            ]
+              "Suggestion sets each month",
+              "None",
+              "200",
+              "200",
+              "600"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "Cloud generations",
-              "0",
-              "610 a month",
-              "610 a month",
-              "150 in total"
-            ]
+              "Sign-in",
+              "Never needed",
+              "With purchase",
+              "With purchase",
+              "With purchase"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "Device check",
-              "Included free",
-              "Included free",
-              "Included free",
-              "Included free"
-            ]
-          },
-          {
-            "cells": [
-              "Renews",
-              "Never",
-              "Monthly",
-              "Yearly",
-              "Never"
-            ]
-          },
-          {
-            "cells": [
-              "Credits reset",
+              "First-month price",
               "—",
-              "Each month",
-              "Each month",
-              "Never"
-            ]
+              "$4.99 for new customers",
+              "Not offered",
+              "Not offered"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "Where the result is made",
-              "Your device",
-              "The cloud",
-              "The cloud",
-              "The cloud"
-            ]
+              "When you are charged",
+              "—",
+              "Monthly",
+              "Once a year",
+              "Monthly"
+            ],
+            "status": "working"
           }
         ]
       }
     },
     {
       "id": "faq",
-      "title": "Before you buy",
-      "body": "Short answers below. If yours is not here, the [contact form](/contact/) reaches a person.",
-      "table": {
-        "caption": "Which plan fits how you check",
-        "columns": [
-          "How you check",
-          "What fits",
-          "Why"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Now and then, before a deadline",
-              "Free",
-              "Runs on your device and never runs out"
-            ]
-          },
-          {
-            "cells": [
-              "Most weeks",
-              "Pro monthly",
-              "Cancels anytime before the next renewal"
-            ]
-          },
-          {
-            "cells": [
-              "All year",
-              "Pro yearly",
-              "The same allowance, one bill a year"
-            ]
-          },
-          {
-            "cells": [
-              "One deadline coming",
-              "Credit pack",
-              "Generations that wait until you need them"
-            ]
-          }
-        ]
-      }
+      "title": "Billing questions",
+      "body": "Secure checkout by Stripe."
     }
   ],
   "faq": [
     {
-      "question": "What counts as a cloud generation?",
-      "answer": "One full check of a document run from the cloud. Checks on your own device never count and never will, whatever plan you are on. Cloud checks are sold, not sampled: there is no free trial of them."
+      "question": "When does a paid plan renew?",
+      "answer": "Monthly plans renew each month on the date you bought them, and yearly plans once a year. Each renewal restores that month's suggestion sets."
     },
     {
-      "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime, from your checkout receipt or by writing to us through the contact form. Cancelling stops the next renewal, and you keep your cloud generations until the end of the period you have paid for."
+      "question": "What happens when my suggestion sets run out?",
+      "answer": "The tool says so plainly and stops offering suggestions until the plan renews. Your free score keeps working in the meantime. If you run out every month, the next plan up is the step to take."
     },
     {
-      "question": "Do credit pack credits expire?",
-      "answer": "No. A pack's 150 generations stay usable until you have spent them, however long that takes. Nothing renews and nothing is charged again."
+      "question": "How do I cancel?",
+      "answer": "Cancel any time from the link in your Stripe receipt email. Cancelling stops the next charge and does not remove the plan. Full terms are on the [refund and cancellation page](/refund/)."
     },
     {
-      "question": "What happens when my monthly generations run out?",
-      "answer": "You will see an honest message, not a broken tool. You can buy a credit pack to keep going at once, wait for the next month's reset, or keep using the free device check, which never runs out."
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the terms on the [refund and cancellation page](/refund/). If a suggestion set did not deliver, [write to the owner](/contact/) with the email you checked out with."
     },
     {
-      "question": "How do I pay, and what about refunds?",
-      "answer": "Card checkout, handled securely by Stripe. We never see your card details. Refunds follow our [refund policy](/refund/); if a purchase went wrong, write to us through the contact form and we will sort it."
+      "question": "Does the first-month price apply to the yearly plan?",
+      "answer": "No. The $4.99 first month is for new customers on the monthly Pro plan only. After the first month it continues at the regular monthly price unless you cancel."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Turnitin AI Detector Pro",
-        "description": "Cloud-based AI-writing checks for the Turnitin AI Detector tool: 610 cloud generations a month, or a one-time pack of 150 that never expires.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Turnitin AI Detector"
-        },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Pro monthly",
-            "price": "8.00",
-            "priceCurrency": "USD",
-            "category": "subscription"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "80.00",
-            "priceCurrency": "USD",
-            "category": "subscription"
-          },
-          {
-            "@type": "Offer",
-            "name": "Credit pack",
-            "price": "3.99",
-            "priceCurrency": "USD",
-            "category": "one-time"
-          }
-        ]
+        "@type": "WebPage",
+        "name": "AI Detector pricing"
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I cancel Pro?",
+            "name": "When does a paid plan renew?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. Cancelling stops the next renewal, and you keep your cloud generations until the end of the period you have paid for."
+              "text": "Monthly plans renew each month on the date you bought them, and yearly plans once a year. Each renewal restores that month's suggestion sets."
             }
           },
           {
             "@type": "Question",
-            "name": "Do credit pack credits expire?",
+            "name": "What happens when my suggestion sets run out?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A pack's 150 generations stay usable until you have spent them. Nothing renews."
+              "text": "The tool says so plainly and stops offering suggestions until the plan renews. Your free score keeps working in the meantime. If you run out every month, the next plan up is the step to take."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens when my monthly generations run out?",
+            "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can buy a credit pack, wait for the next month's reset, or keep using the free device check."
+              "text": "Cancel any time from the link in your Stripe receipt email. Cancelling stops the next charge and does not remove the plan. Full terms are on the refund and cancellation page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the terms on the refund and cancellation page. If a suggestion set did not deliver, write to the owner with the email you checked out with."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the first-month price apply to the yearly plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The $4.99 first month is for new customers on the monthly Pro plan only. After the first month it continues at the regular monthly price unless you cancel."
             }
           }
         ]
       }
     ]
-  },
-  "dateModified": "2026-12-14"
+  }
 }

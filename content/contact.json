@@ -1,37 +1,42 @@
 {
-  "title": "Contact Turnitin AI Detector",
-  "description": "Write to the team behind this free Turnitin AI checker: a result that looks wrong, a feature idea, a billing question or a privacy request.",
-  "h1": "Contact Turnitin AI Detector",
-  "heroText": "",
-  "dateModified": "2026-12-14",
-  "ctas": [
-    {
-      "label": "Check a draft now",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Contact AI Detector",
+  "description": "Write to AI Detector about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
+  "h1": "Contact AI Detector",
+  "heroText": "Use the form on this page to write to the site's owner. Messages are kept for the owner and answered from there.",
+  "ctas": [],
   "sections": [
     {
-      "id": "write-to-us",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Turnitin AI Detector is independent, with no affiliation to Turnitin, LLC. The form reaches its owner directly; most messages get a reply within a few days.\n\n| You are writing about | What to include |\n| --- | --- |\n| A result that looks wrong | The exact text you checked, the ai score the tool gave you and the score you expected. Paste the text in the message; do not attach files. Your result's paragraph-level signals also help. |\n| A missing feature or a billing question | What you tried to do and what happened instead. For billing, the email address you paid with and roughly when the charge appeared; the paid plan is on the [pricing page](/pricing/). |\n| A privacy or deletion request | What you want deleted and the email address it is tied to. What the site stores, and never stores, is set out in the [privacy policy](/privacy/). |",
-      "items": []
+      "body": "Most messages fall into one of these.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the text you pasted and the score you expected. It helps to say whether you wrote it yourself, edited it with AI, or generated it."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to do when the tool stopped short."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Send the email you checked out with. Details of each plan are on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask for a deletion or a copy of what the site holds, using the address you signed in with."
+        }
+      ]
     },
     {
-      "id": "cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "| This site cannot | Because |\n| --- | --- |\n| Write or rewrite your essay | It is a checking tool that estimates how much of a text reads as large language model output; it never writes, edits or rewrites text for you. |\n| Overturn a school's decision | No connection to Turnitin, LLC or any institution, so the site cannot interpret, contest or remove an official result. If your school flagged a draft, ask your instructor why. |\n| Give an official score | An estimate computed in your browser, not an official pre submission check: it tells you what to review before you submit, not any institution's number. |",
-      "items": []
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot change a score your school reported, contact your instructor, or explain [how Turnitin reads a paper](/turnitin-ai-score-explained/) in your specific case."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Turnitin AI Detector",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Turnitin AI Detector"
-    }
+    "@type": "ContactPage",
+    "name": "Contact AI Detector"
   }
 }

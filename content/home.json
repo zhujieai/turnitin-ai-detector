@@ -1,155 +1,195 @@
 {
-  "title": "Turnitin AI Detector — Free AI Score Check Before You Submit",
-  "description": "Paste your essay and get an estimated AI score with per-paragraph reasons. Runs in your browser — your text never leaves your device. Free, no sign-up.",
-  "dateModified": "2026-12-14",
-  "h1": "Turnitin AI Detector",
-  "heroText": "Paste your essay, get an estimated AI score with reasons for every flagged paragraph, and decide what to change before you hand it in. The check runs entirely in your browser: your text never leaves your device, there is no sign-up, and every result is labelled an estimate — this is an independent pre-submission checker, not the Turnitin AI detector your school runs.",
+  "title": "AI Detector: Free Turnitin AI Detector, Estimated Score",
+  "description": "Paste your English essay and get a free estimated Turnitin-style AI score with a risk level and reason for every paragraph. No sign-up, nothing uploaded.",
+  "h1": "Free Turnitin AI Detector",
+  "heroText": "Paste an English essay and get an estimated AI detection score as a percentage, plus a risk level and a short reason for every paragraph. It is free, needs no sign-up and runs in your browser, so your text is never uploaded. The number is an estimate of how a Turnitin-style check might read your writing, not Turnitin's own result.",
   "ctas": [
     {
-      "label": "Check my text",
+      "label": "Check my essay free",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See plans",
-      "href": "/pricing/",
+      "label": "What each score range means",
+      "href": "/turnitin-ai-score-explained/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "What you get from one check",
-      "body": "One check reads your whole draft and answers the question you actually have: which parts read as AI written, and why. It runs on your device, so nothing about your essay is uploaded.",
-      "table": {
-        "caption": "What one free check includes",
-        "columns": [
-          "Included",
-          "What it means"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Overall AI score",
-              "An estimate for the whole document, with a confidence label"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
-          },
-          {
-            "cells": [
-              "Paragraph signals",
-              "A separate AI-likelihood reading for each paragraph"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
-          },
-          {
-            "cells": [
-              "Sentence flags",
-              "Flagged sentences with a named reason for each"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
-          },
-          {
-            "cells": [
-              "Private by design",
-              "The free check runs on your device; your text is never uploaded"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-13"
-          }
-        ],
-        "lastCheckedAt": "2026-12-13"
-      }
-    },
-    {
-      "id": "turnitin-ai-detection",
-      "title": "How Turnitin AI detection works: what it looks at",
-      "body": "Turnitin's AI writing detection does not read your essay as one block or compare it with a database. It looks at the prose only, in segments, and asks a language model how much of each segment reads as machine written. The detail behind each row is on the [about page](/about/#how-turnitin-ai-detection-works).",
-      "table": {
-        "caption": "What Turnitin's AI score is built from",
-        "columns": [
-          "Input",
-          "How it is used",
-          "What it does not do"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Prose paragraphs",
-              "Cut into segments and classified one by one",
-              "Does not compare against sources or past papers"
-            ]
-          },
-          {
-            "cells": [
-              "Segment verdicts",
-              "Averaged into one percentage for the document",
-              "Does not name the sentence that triggered a flag"
-            ]
-          },
-          {
-            "cells": [
-              "Paraphrase signals",
-              "Shown as purple highlight on top of the AI verdict",
-              "Does not prove who wrote or edited the text"
-            ]
-          }
-        ]
-      }
-    },
-    {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "The steps from your draft to its result, why the number is an estimate rather than a verdict, and how to revise and re-check a draft are set out on the [about page](/about/#how-it-works).\n\nTurnitin's AI detection does not read a paper as one block. It reads in segments and reports what it found in each one.\n\n### Judged segment by segment, not as one block\nTurnitin splits the submitted text into overlapping segments of roughly five to ten sentences and judges each one on its own, against a model of how human academic prose and generated prose usually differ.\n\n- A passage that is judged AI-written is marked in the report.\n- The passages around it are judged separately, so one strong human paragraph does not carry a heavily generated one, and the reverse.\n\nBring the text back to the detector at the top of this page: paste it or upload the file, and it returns an AI likelihood for each segment, a whole-document estimated score and a reason beside every segment, so you can see which passages still read as machine-made. The result is an estimate to guide revision, not proof.\n\n### How segment verdicts average into one percentage\nThe whole-document percentage is the share of the segments the model judged AI-generated, weighted by the amount of text in each. If 40 of 100 segments are flagged, the report shows about 40%, whichever ones they were; it is not a confidence level for the whole paper. Because it is an average, a short, uniformly generated paper can score higher than a long one with a few generated passages.\n\n### What the purple mark means, and what it does not\nThe purple underlining marks segments that Turnitin's model classified as AI-generated. It does not mean the words were copied from anywhere, that the sentence is false, or that a person could not have written it; it means the model found the segment closer to generated prose than human prose on its measures. A common source of the mark is text that was lightly edited from a draft, because the rhythm of the sentences survives the edits.\n\n### AI detection and similarity are two different reports\nThe similarity report compares the paper against a database of published work, other papers and the web, and finds matching text. The AI detection report never looks at that database: it judges style, not sources. A paper can be 0% similar and 60% AI, or the reverse, and the two scores answer different questions.\n\n### Come back to the tool on this page and re-check\nThis page's detector works the same way at a smaller scale: it reads your text segment by segment, shows an AI likelihood for each, and a whole-document estimated score with a named reason for each segment, in your browser. Paste a draft or upload the file, read the segments it flags, revise those, and check the revision again before you submit."
+      "body": "Everything happens in the box above, from the first paste to the revised draft. Four steps take you from a finished essay to a list of paragraphs worth another look.",
+      "steps": [
+        {
+          "title": "Paste your essay",
+          "body": "Paste the full English text. A complete draft gives a steadier reading than a lone paragraph, because the score is drawn from the whole piece."
+        },
+        {
+          "title": "Read the overall score",
+          "body": "The first result is an estimated AI likelihood percentage for the whole text. Treat it as a starting point that tells you how much of the essay to look at, not as a verdict."
+        },
+        {
+          "title": "Find the paragraphs that stand out",
+          "body": "Every paragraph carries its own risk level and a named reason. That shows you which passages a checker is likely to question, and what about them drew attention."
+        },
+        {
+          "title": "Revise and run it again",
+          "body": "Paste the new version once you have reworked the flagged passages. Each run is scored afresh on your device, so you can watch a paragraph's risk level change as you edit. A result that looks wrong can be reported through the [contact page](/contact/)."
+        }
+      ]
     },
     {
-      "id": "accuracy",
-      "title": "Turnitin AI detector accuracy: false positives and why a score is not evidence",
-      "body": "Turnitin reports a false positive rate under 1% at document level in its own testing, and a higher one for individual sentences. Independent studies found much higher error rates on certain kinds of human writing. Either way, a percentage cannot show that a person did not write their own work. The studies behind each point, and what a score can and cannot answer, are on the [about page](/about/#accuracy)."
+      "id": "detector-accuracy",
+      "title": "How accurate is any AI detector?",
+      "body": "Detector accuracy has a ceiling that every tool shares, including the one your school uses. Two published sets of figures show where that ceiling sits.",
+      "items": [
+        {
+          "title": "Mixed texts are the hardest",
+          "body": "Writing that blends AI output with human editing, or that was paraphrased after generation, is difficult for every detector. Scribbr's best tool caught only 60% of these texts."
+        },
+        {
+          "title": "Scores tend to the extremes",
+          "body": "Most detectors return a figure close to 0% or close to 100% even when a text is half and half, so a big number does not mean every sentence was machine-written."
+        },
+        {
+          "title": "Use the percentage as a map",
+          "body": "The paragraphs marked as high risk are the reliable part of any result. They tell you where to spend your editing time before the deadline."
+        }
+      ],
+      "table": {
+        "caption": "Published accuracy figures for AI text detection",
+        "columns": [
+          "Finding",
+          "Who measured it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Best result in a test of 12 detectors: 84% of texts labelled correctly",
+              "[Scribbr](https://www.scribbr.com/ai-tools/best-ai-detector/)"
+            ],
+            "status": "working",
+            "recordKey": "scribbr-detector-test-2026",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.scribbr.com/ai-tools/best-ai-detector/"
+          },
+          {
+            "cells": [
+              "False positives on native English writers: a rate of 0.013",
+              "[Turnitin](https://www.turnitin.com/solutions/topics/ai-writing)"
+            ],
+            "status": "working",
+            "recordKey": "turnitin-fp-native",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.turnitin.com/solutions/topics/ai-writing"
+          },
+          {
+            "cells": [
+              "False positives on English learners: a rate of 0.014",
+              "[Turnitin](https://www.turnitin.com/solutions/topics/ai-writing)"
+            ],
+            "status": "working",
+            "recordKey": "turnitin-fp-ell",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.turnitin.com/solutions/topics/ai-writing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
     },
     {
-      "id": "false-positive-steps",
-      "eyebrow": "If you are flagged",
-      "title": "Turnitin AI false positive: what to do when your own writing is flagged",
-      "body": "A Turnitin false flag is common enough that every student should know the steps before it happens. This section covers why a false positive occurs, what to keep, how to review each flagged paragraph, how to re-check a rewrite with the tool on this page, and what you can show if you are falsely flagged.\n\n**Why false positives happen.** Turnitin AI detection accuracy is not perfect: the detector judges writing style, not writing process. It looks at sentence length, word choice and how even the structure is, then gives a percentage. Writers who are not native English speakers, who favour short sentences, or who follow a fixed template are more likely to be flagged. That is why a score is a signal, not proof, and why AI detection false positive cases keep appearing at schools.\n\n**What to keep first.** Save your draft with its timestamp, your document's version history, the notes and sources you consulted, and any chat or email that shows your writing process. Do not delete the original or run it through a rewriting tool before you submit, as both make a review harder.\n\n**Read the flag paragraph by paragraph.** Open the report, look at which sentences are highlighted, and compare them with your own draft. Ask: is this a quote or a paraphrase of a source? Is it a template sentence? Is it a run of short, even sentences? Knowing where the marks cluster is more useful than arguing about the total score.\n\n**Re-check your rewrite on this page.** Paste the rewritten draft into the browser-based AI score check at the top of this page and see whether the flags drop and which paragraphs still carry them. The check runs in your browser and your text is not uploaded. A re-check is a reference only: it cannot promise the same result from the tool your school uses.\n\n**What you can show if you are falsely flagged.** Give your teacher or the academic integrity office your drafts, source notes and process records, and point out which paragraphs are your own and which are quotations. Most schools let students explain and appeal, and honest writing records are the strongest material you can bring. For how this tool works and its limits, see the [about page](/about/#how-it-works)."
+      "id": "limitations",
+      "title": "What this tool does not do",
+      "body": "The check is deliberately narrow, so it is worth knowing its edges before you rely on it.",
+      "items": [
+        {
+          "title": "It is not Turnitin",
+          "body": "This is an independent site with no affiliation to Turnitin. The figure here is an estimate in the same spirit as Turnitin's report, and your school's result can differ."
+        },
+        {
+          "title": "English only",
+          "body": "Essays written in other languages, or mostly in another language with some English, are outside what the check can judge."
+        },
+        {
+          "title": "No plagiarism check",
+          "body": "The tool reads writing style to estimate AI likelihood. It does not compare your text with published sources or with other students' work."
+        },
+        {
+          "title": "Paragraphs, not sentences",
+          "body": "The free result marks each paragraph with a risk level and a reason. It does not give sentence-level highlights, so expect to reread a flagged paragraph yourself to find the sentences behind it."
+        }
+      ]
     },
     {
-      "id": "turnitin-score-meaning",
-      "title": "Turnitin AI score meaning: each band, and what to do about it",
-      "body": "The percentage is the share of your prose that Turnitin judged AI generated. The colour bands below are the ones the report uses. Read them as where to look, not as a grade. [Each band and what to do about it](/about/#turnitin-score-meaning) is set out on the about page.\n\nA Turnitin AI score of 20% does not mean \"20% likely to be AI\". Read on for what it does mean, and why one number is not the whole story.\n\n### Why the same paper scores differently twice\nTurnitin's model and its classification threshold are updated over time, and a re-submission is also segmented slightly differently when the file's formatting changes. The same paper can score 18% one week and 31% the next without a word being edited.\n\n### Why different detectors disagree\nOther detectors use different models, different segment sizes and different definitions of the score: some report a probability for the whole document, others a share of generated segments. A 30% from Turnitin and a 70% from another tool can describe the same text. Compare a detector only with itself, on the same version of a paper.\n\n| What differs | Turnitin | Another detector |\n| --- | --- | --- |\n| Model | Turnitin's own model, updated over time | A different model |\n| Segment size | Roughly five to ten sentences | Its own size |\n| What the score is | A share of prose judged AI generated | Some: a probability for the whole document. Others: a share of generated segments |\n| Example | 30% | 70%, for the same text |\n\n### Do not read the gap between two scores as progress\nBecause the score moves with the model and the segmentation, a drop from 40% to 25% may be a revision that worked or may be noise. Judge a revision by the passages that stopped being flagged, not by the size of the gap, and keep the two reports side by side to see which segments changed.\n\n### Bring your revision back to the tool on this page\nCheck the revision here first: paste or upload the text, and the detector shows the AI likelihood of each segment and the whole-document estimated score, with a reason beside each segment. Revise the segments that are still high, re-check, and submit when the reasons no longer describe the passages you care about. The scores are estimates to guide revision, not proof either way."
+      "id": "before-you-submit",
+      "title": "Use the result with academic integrity",
+      "body": "A pre-submission check is there to help you submit work that is genuinely yours. Turnitin describes its own detector as part of safeguarding academic integrity, and this estimate works best in the same spirit ([Turnitin](https://www.turnitin.com/solutions/topics/ai-writing)).",
+      "steps": [
+        {
+          "title": "Check your course rules first",
+          "body": "Rules on AI use differ between instructors and institutions. A low estimate does not make help your course forbids acceptable, and a high one is not an offence by itself."
+        },
+        {
+          "title": "Keep your drafts and notes",
+          "body": "Version history, outlines and reading notes show how the work developed. They are what you would show if a report ever questions writing you did yourself."
+        },
+        {
+          "title": "Treat flagged paragraphs as a revision list",
+          "body": "A high-risk paragraph is usually one short on your own sources, examples and argument. Adding those changes the substance of the text, not only its wording."
+        },
+        {
+          "title": "Know what to do about a false positive",
+          "body": "Turnitin publishes [a guide for students confronted with a false positive](https://www.turnitin.com/papers/ai-conversations-handling-false-positives-for-students). Read it before you need it, and ask your instructor how such cases are handled."
+        }
+      ]
+    },
+    {
+      "id": "sentence-level-help",
+      "title": "Sentence-level help on a paid plan",
+      "body": "The free result tells you which paragraphs carry risk. The paid plans add a revision suggestion for each sentence of one high-risk paragraph you choose.",
+      "items": [
+        {
+          "title": "Pro",
+          "body": "$9.99 a month for 200 suggestion sets a month, each covering one paragraph. New customers pay $4.99 for their first month."
+        },
+        {
+          "title": "Where the paid step runs",
+          "body": "Each suggestion set sends the selected paragraph to the site's server. You sign in when you buy a plan."
+        },
+        {
+          "title": "Yearly and larger plans",
+          "body": "A yearly Pro plan and the larger Plus plan are listed on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Check your next draft here",
+      "body": "Paste your essay above and read the paragraphs it flags before you submit."
     }
   ],
   "faq": [
     {
-      "question": "Is this the official Turnitin AI detector?",
-      "answer": "No. Turnitin AI Detector is an independent site run by its owner, with no affiliation to Turnitin, LLC. It estimates how much of your text reads as AI generated so you can revise before submitting. The [about page](/about/) explains the method and its limits; our [terms of use](/terms/) describe what the site may and may not be used for."
+      "question": "Does Turnitin need a minimum length?",
+      "answer": "Turnitin's published false-positive figures apply to papers of at least 300 words. Shorter texts give any detector less to work with, and the same holds here: run this check on a full draft rather than one paragraph before you draw conclusions from the score."
     },
     {
-      "question": "Is my text uploaded anywhere?",
-      "answer": "No, not on the free check. It runs on your own device and the text never leaves your browser. A paid cloud check is the only case where your input is sent to the site's server, and the plans page says so plainly."
+      "question": "Why did writing I did myself get a high score?",
+      "answer": "A detector judges patterns in the words, not who typed them, so every tool misreads some human writing. [Scribbr's test](https://www.scribbr.com/ai-tools/best-ai-detector/) recorded false positives in four of the twelve detectors it ran. A high estimate on your own work is a reason to reread those paragraphs and keep your drafts as evidence, nothing more."
     },
     {
-      "question": "How accurate is the AI writing detection?",
-      "answer": "No AI writing detection is exact. Detectors estimate, and public reporting and research have documented false positives that flagged fully human writing. That is why this tool labels every result an estimate, shows a confidence level, and names the reason behind each flag instead of presenting one number as truth."
-    },
-    {
-      "question": "Will my score match what my school sees?",
-      "answer": "Probably not exactly. Your institution runs its own system, and different detection models disagree with each other. Treat this score as your own early signal: it tells you which passages look risky so you can revise them before anyone else reads them."
-    },
-    {
-      "question": "Does it check for plagiarism?",
-      "answer": "No. This essay checker reads AI-writing signals only. It does not compare your text against a publication database, so it produces no plagiarism detection or similarity report, and a low AI score says nothing about quoted or copied sources."
-    },
-    {
-      "question": "What languages does it work with?",
-      "answer": "English only. The detection model behind the estimate was trained on English text, so results in other languages are unreliable and the tool will tell you rather than return a misleading number."
-    },
-    {
-      "question": "A result looks wrong. What can I do?",
-      "answer": "Tell us through the form on the [contact page](/contact/). Include the text you checked, the score you got, and what you expected. Reports like that are how the signals get tuned, and a human reads every message."
+      "question": "What is a Turnitin AI detection score?",
+      "answer": "Turnitin's AI writing report shows instructors a percentage for how much of a submission it judges likely to be AI-generated, with the likely passages marked. Your institution decides whether and how it acts on that figure. What each range tends to mean is covered in [the guide to the Turnitin AI score](/turnitin-ai-score-explained/)."
     }
   ],
   "schema": {
@@ -157,10 +197,16 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Turnitin AI Detector",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any (browser)",
-        "description": "A free browser-based checker that estimates an AI-likelihood score for English text, with per-paragraph and per-sentence signals and named reasons. The free check runs on the visitor's device.",
+        "@id": "https://site.example/#app",
+        "name": "AI Detector",
+        "url": "https://site.example/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "description": "Free browser-based checker that estimates the AI likelihood of English text and gives each paragraph a risk level with a reason.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -168,62 +214,52 @@
         }
       },
       {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "AI Detector",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/",
+        "url": "https://site.example/",
+        "name": "AI Detector: Free Turnitin AI Detector, Estimated Score",
+        "isPartOf": {
+          "@id": "https://site.example/#org"
+        },
+        "about": {
+          "@id": "https://site.example/#app"
+        },
+        "mainEntity": {
+          "@id": "https://site.example/#faq"
+        }
+      },
+      {
         "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is this the official Turnitin AI detector?",
+            "name": "Does Turnitin need a minimum length?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Turnitin AI Detector is an independent site run by its owner, with no affiliation to Turnitin, LLC. It estimates how much of your text reads as AI generated so you can revise before submitting."
+              "text": "Turnitin's published false-positive figures apply to papers of at least 300 words. Shorter texts give any detector less to work with, and the same holds here: run this check on a full draft rather than one paragraph before you draw conclusions from the score."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my text uploaded anywhere?",
+            "name": "Why did writing I did myself get a high score?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No, not on the free check. It runs on your own device and the text never leaves your browser. A paid cloud check is the only case where your input is sent to the site's server."
+              "text": "A detector judges patterns in the words, not who typed them, so every tool misreads some human writing. Scribbr's test recorded false positives in four of the twelve detectors it ran. A high estimate on your own work is a reason to reread those paragraphs and keep your drafts as evidence, nothing more."
             }
           },
           {
             "@type": "Question",
-            "name": "How accurate is the AI writing detection?",
+            "name": "What is a Turnitin AI detection score?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No AI writing detection is exact. Detectors estimate, and false positives that flag fully human writing are documented. This tool labels every result an estimate, shows a confidence level, and names the reason behind each flag."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will my score match what my school sees?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Probably not exactly. Different detection models disagree with each other. Treat this score as your own early signal for revising risky passages before anyone else reads them."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it check for plagiarism?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. This essay checker reads AI-writing signals only. It does not compare your text against a publication database, so it produces no plagiarism detection or similarity report."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What languages does it work with?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "English only. The detection model behind the estimate was trained on English text, so results in other languages are unreliable."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "A result looks wrong. What can I do?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Tell us through the form on the contact page, including the text you checked, the score you got, and what you expected. A human reads every message."
+              "text": "Turnitin's AI writing report shows instructors a percentage for how much of a submission it judges likely to be AI-generated, with the likely passages marked. Your institution decides whether and how it acts on that figure. What each range tends to mean is covered in the guide to the Turnitin AI score."
             }
           }
         ]

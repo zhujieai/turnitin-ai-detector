@@ -1,89 +1,59 @@
 {
-  "title": "About This Site — Turnitin AI Detector",
-  "description": "What this free AI detector is, how it estimates your AI score before you submit, and what it is not: an unofficial estimate, not Turnitin itself.",
-  "h1": "About this AI detector",
-  "heroText": "This site is a free online AI detector for students and writers who want an independent estimate of their AI score before submitting. The free check needs no sign-up: paste your text and see the result.",
+  "title": "About AI Detector: Who We Are",
+  "description": "AI Detector is an independent site run by its owner. It estimates how AI-like an English draft reads, on your own device, before you submit it.",
+  "h1": "About AI Detector",
+  "heroText": "AI Detector is an independent site run by its owner, built for students who want to read a draft the way an AI checker might before they hand it in.",
   "ctas": [
     {
-      "label": "Run a free check",
+      "label": "Run the free check",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Contact the team",
-      "href": "/contact/"
     }
   ],
   "sections": [
     {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "Students and other academic writers with a finished English draft and a nagging question: does this read as AI-written? The [free check](/) gives an estimated answer in seconds, with no sign-up."
+    },
+    {
       "id": "how-it-works",
-      "title": "How a result is made",
-      "body": "You paste your text, and the check returns an AI-likelihood score, always marked as an estimate. Alongside it you get the specific passages that look machine-written, so you know exactly where to revise before you submit."
-    },
-    {
-      "id": "check-steps",
-      "title": "How the check works",
-      "body": "Four steps, and every one of them happens in your browser. No account, no upload, and the same essay checker every time you come back.",
-      "steps": [
-        {
-          "title": "Paste or upload your text",
-          "body": "Paste your draft or upload an English text file. Long essays are read in chunks so an ordinary browser can handle them."
-        },
-        {
-          "title": "A detection model loads in your browser",
-          "body": "The first check downloads an open-source AI-text detection model ([published on the model hub that hosts it](https://huggingface.co/Hello-SimpleAI/chatgpt-detector-roberta)), trained on the HC3 human-versus-ChatGPT corpus ([research paper](https://arxiv.org/abs/2301.07597)). After that first load it runs offline."
-        },
-        {
-          "title": "Signals are measured",
-          "body": "The model scores each chunk, and plain-language checks add signals such as repeated paragraph structure, mechanical transitions and low specific detail."
-        },
-        {
-          "title": "You get the estimate",
-          "body": "The signals combine into an overall score with a confidence label, paragraph-level notes and sentence flags with reasons."
-        },
-        {
-          "title": "Revise and recheck",
-          "body": "Rewrite the flagged passages in your own words, then run the check again to see whether the estimate moves."
-        }
-      ]
-    },
-    {
-      "id": "what-it-is-not",
-      "title": "What this site is not",
-      "body": "This site is not affiliated with, endorsed by, or connected to Turnitin, and it does not guarantee the score Turnitin itself will give. Every result here is an estimate signal, not an official verdict."
-    },
-    {
-      "id": "how-turnitin-ai-detection-works",
-      "title": "What Turnitin's AI detection looks at",
-      "body": "Four things decide how Turnitin's AI score is built. Each is a reason to read the percentage as a signal about style, not as a finding about you.\n\nEach colour band and what to do about it is explained in the Turnitin AI score meaning table on the [home page](/#turnitin-score-meaning). How accurate the estimate is, and when human text gets flagged, is covered in the [accuracy sections on the home page](/#accuracy).",
+      "title": "How the tool works",
+      "body": "You paste your text. The reading runs in your browser, on your own device, and your text is never uploaded. It returns an estimated AI-likelihood percentage and, for each paragraph, a risk level with the reason behind it.",
       "items": [
         {
-          "title": "Qualifying text only",
-          "body": "Only prose paragraphs are scored. Lists, tables, code, quotations and the bibliography are left out, so a lab report with mostly data can carry a score built on very little text."
+          "title": "The free score",
+          "body": "Looks at sentence rhythm, word choice and structure, and treats the result as an estimate, not a measurement."
         },
         {
-          "title": "Segments of about 300 words",
-          "body": "The text is cut into chunks of roughly five to ten sentences. Each chunk is classified on its own, and the percentage is the share of qualifying text whose chunks were judged AI generated, rounded to the nearest 5."
-        },
-        {
-          "title": "Highlight colours",
-          "body": "In the similarity report, blue marks text judged AI generated and purple marks text judged AI generated and then paraphrased. Unhighlighted text was not flagged."
-        },
-        {
-          "title": "The 20% display threshold",
-          "body": "In most institutional setups the percentage appears only above 20%; below that the report shows an asterisk instead of a number."
+          "title": "Paid suggestions",
+          "body": "Each suggestion set rewrites one high-risk paragraph. This step uses a stronger cloud model, so that paragraph is sent to the site's server. See [pricing](/pricing/)."
         }
       ]
     },
     {
-      "id": "privacy",
-      "title": "Your text and your data",
-      "body": "Free checks run entirely in your browser. Your text is used only to produce the result and is never sold. The [privacy policy](/privacy/) has the full details."
-    },
-    {
-      "id": "contact",
-      "title": "Questions or feedback",
-      "body": "If something is unclear or you have feedback on the tool, the [contact page](/contact/) reaches the team behind this site. If the number is what worries you, [what your Turnitin AI score means](/turnitin-ai-score-explained/) explains each band. And if you have a draft ready, the [free check on the home page](/) is where to start.\n\nReady to check a draft? Open the [turnitin ai detector](/) on the home page."
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "AI Detector is not affiliated with Turnitin and does not produce a Turnitin score. [What that score means](/turnitin-ai-score-explained/) is explained separately.",
+      "items": [
+        {
+          "title": "It does not judge you",
+          "body": "Human-written text can read as AI-generated, and AI-edited text can read as human. The result is a guide for revision."
+        },
+        {
+          "title": "It does not write your paper",
+          "body": "Suggestions show how a flagged paragraph could read in a more natural voice. The argument and the evidence stay yours."
+        }
+      ]
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About AI Detector",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "AI Detector"
+    }
+  }
 }

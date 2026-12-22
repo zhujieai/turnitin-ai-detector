@@ -1,25 +1,64 @@
 {
-  "title": "Cookie Policy — Turnitin AI Detector",
-  "description": "Cookie Policy for Turnitin AI Detector: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Turnitin AI Detector. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Cookie Policy – AI Detector",
+  "description": "Which cookies AI Detector sets: a sign-in cookie only after you buy a plan, none for the free check, no advertising cookies, and how to block them.",
+  "h1": "Cookies at AI Detector",
+  "heroText": "This page lists the cookies related to AI Detector. For most visitors the list is nearly empty: the free check needs no cookie at all.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-this-site-sets",
+      "title": "What this site sets",
+      "body": "AI Detector sets one kind of cookie of its own, and only after a purchase. The hosting platform may also set a technical cookie needed to deliver pages securely.",
+      "items": [
+        {
+          "title": "Sign-in cookie",
+          "body": "When you buy a plan, a cookie keeps you signed in so the site knows your allowance on your next visit. It contains a session identifier, not your password."
+        },
+        {
+          "title": "Nothing on the free check",
+          "body": "Pasting text and getting an estimate sets no cookie and needs no sign-in. Your test results stay in the tab and are gone when you close it."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "what-others-set",
+      "title": "What others set",
+      "body": "Checkout leaves this site, and AI Detector itself places no advertising.",
+      "items": [
+        {
+          "title": "Payment pages",
+          "body": "Checkout takes place with the payment processor, on its own domain, under its own cookie policy. AI Detector does not control those."
+        },
+        {
+          "title": "No advertising cookies",
+          "body": "The site shows no ads and sets no cross-site tracking or advertising cookies. The [privacy policy](/privacy/) covers the data behind your account."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "Your browser can block or delete cookies at any time.",
+      "items": [
+        {
+          "title": "Blocking all cookies",
+          "body": "The free check keeps working. The sign-in cookie is then refused, so a paid account may not stay signed in between visits."
+        },
+        {
+          "title": "Deleting cookies",
+          "body": "Removing them signs you out and removes nothing else: your plan is tied to your email address, not to the cookie."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-13"
+    "@type": "WebPage"
   }
 }

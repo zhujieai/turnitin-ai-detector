@@ -1,18 +1,19 @@
 {
   "available": [
-    "/images/entities/overall-ai-score.svg",
-    "/images/entities/paragraph-signals.svg",
-    "/images/entities/sentence-flags.svg",
-    "/images/entities/private-by-design.svg",
-    "/images/entities/low.svg",
-    "/images/entities/medium.svg",
-    "/images/entities/high.svg",
-    "/images/entities/price.svg",
-    "/images/entities/cloud-generations.svg",
-    "/images/entities/device-check.svg",
-    "/images/entities/renews.svg",
-    "/images/entities/credits-reset.svg",
-    "/images/entities/where-the-result-is-made.svg"
+    "/images/late-night-draft.png",
+    "/images/vision-manifest.json",
+    "/images/entities/scribbr-detector-test-2026.svg",
+    "/images/entities/turnitin-fp-native.svg",
+    "/images/entities/turnitin-fp-ell.svg",
+    "/images/entities/1-20.svg",
+    "/images/entities/21-40.svg",
+    "/images/entities/41-60.svg",
+    "/images/entities/61-80.svg",
+    "/images/entities/81-100.svg",
+    "/images/entities/suggestion-sets-each-month.svg",
+    "/images/entities/sign-in.svg",
+    "/images/entities/first-month-price.svg",
+    "/images/entities/when-you-are-charged.svg"
   ],
   "missing": []
 }

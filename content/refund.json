@@ -1,44 +1,64 @@
 {
-  "title": "Refunds & Cancellation — Turnitin AI Detector",
-  "description": "How refunds and cancellation work: cancel a monthly plan anytime before the next billing date; unused purchases can be refunded within 14 days.",
-  "h1": "Refunds & Cancellation",
-  "heroText": "",
+  "title": "Refund and Cancellation – AI Detector",
+  "description": "How to cancel an AI Detector plan, what happens to your allowance after cancelling, and which charges are refunded.",
+  "h1": "Refunds and cancellation at AI Detector",
+  "heroText": "You can cancel a plan at any time, and a charge that is wrong or for an allowance you could not use is refunded. This page sets out both in plain words.",
   "ctas": [
     {
-      "label": "Request a refund",
+      "label": "Ask about a charge",
       "href": "/contact/",
-      "primary": true
-    },
-    {
-      "label": "See the plans",
-      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "cancel-anytime",
-      "title": "Cancelling a monthly plan",
-      "body": "The monthly plan can be cancelled at any time. Write through the contact form with the email address you paid with, at least a day before your next billing date, and no further charge is made; the plan stays active until the period you already paid for ends."
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancelling stops the next charge and takes effect at the end of the period you already paid for.",
+      "items": [
+        {
+          "title": "What you keep",
+          "body": "Your suggestion sets remain available until the paid month or year runs out. Cancelling midway does not shorten them."
+        },
+        {
+          "title": "What stops",
+          "body": "No further payment is taken. After the period ends, the plan lapses and the free on-device check is still there on [the home page](/)."
+        }
+      ]
     },
     {
-      "id": "refund-window",
-      "title": "When a refund applies",
-      "body": "If a purchase went wrong — a double charge, a plan that does not do what this page says, or a charge you did not intend — write within the refund window and the payment is refunded in full to the card it came from. A monthly plan used for part of its period can still be cancelled as above, but the period already used is not refunded. A credit pack is refundable within that window only if none of its generations have been used."
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "Write within a reasonable time of the charge and say what happened. Each request is answered on its facts.",
+      "items": [
+        {
+          "title": "Refunded",
+          "body": "A duplicated or mistaken charge, or a period in which the paid suggestions could not be used because the site failed."
+        },
+        {
+          "title": "Not refunded",
+          "body": "Allowance already used, and the difference where you simply changed your mind after using the plan."
+        }
+      ]
     },
     {
-      "id": "how-refunds-are-made",
-      "title": "How a refund is made",
-      "body": "Refunds go back to the original payment method through Stripe, usually within a few business days. Include the email you paid with and the date of the charge in your message so the payment can be found quickly."
+      "id": "writing-to-us",
+      "title": "Writing to us",
+      "body": "Use [the contact form](/contact/) so your message reaches the owner directly.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email address you paid with, the plan name, the date and amount of the charge, and whether you want to cancel or be refunded."
+        },
+        {
+          "title": "An allowance that ran out early",
+          "body": "Say how many suggestion sets you used and what you expected. Plan sizes are on [the pricing page](/pricing/)."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refunds & Cancellation",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Turnitin AI Detector"
-    }
+    "@type": "WebPage"
   }
 }

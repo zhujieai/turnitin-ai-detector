@@ -1,0 +1,180 @@
+{
+  "title": "Turnitin AI Score Explained: What Each Range Means | AI Detector",
+  "description": "What Turnitin's AI score and its asterisk ranges mean, why the same draft scores differently, and how to read your result before you submit.",
+  "h1": "Turnitin AI score explained",
+  "heroText": "Turnitin's AI score is the percentage of your paper that its detector judges to be AI-generated text, and the parts it flags are underlined in the report. It is a reading of the writing, not a verdict on you. [Check your draft free](/) to see how yours looks first.",
+  "ctas": [
+    {
+      "label": "Check my draft free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what a paid plan adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-score-means",
+      "title": "What the score means",
+      "body": "Turnitin groups the sentences it judges AI-generated and reports how much of the paper they cover. Below one in five, it shows no highlighted text at all; above that, a star rating tells you the range.",
+      "table": {
+        "caption": "Turnitin's ranges and what to do about each",
+        "columns": [
+          "Score",
+          "Report shows",
+          "What to do next"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1–20% (*)",
+              "A small share flagged",
+              "Open the flagged passages and check they carry your own examples."
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "21–40% (**)",
+              "A fifth to two fifths flagged",
+              "Rewrite the flagged paragraphs in your own reasoning."
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "41–60% (***)",
+              "About half flagged",
+              "Rework the paper's main sections, not just single sentences."
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "61–80% (****)",
+              "Most of the paper flagged",
+              "Plan a substantial rewrite with your own evidence."
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "81–100% (*****)",
+              "Nearly everything flagged",
+              "Rebuild the argument from your notes before you submit."
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-results-differ",
+      "title": "Why results differ",
+      "body": "The same essay can score 10% in one checker and 60% in another. Each result answers a slightly different question.",
+      "items": [
+        {
+          "title": "Each detector learned differently",
+          "body": "Turnitin's detector and any independent checker, including this one, were trained on different examples of AI-generated and human-written text, so they draw the line in different places."
+        },
+        {
+          "title": "Short drafts swing more",
+          "body": "A low word count gives little to go on. Adding or cutting a few paragraphs can move the number more than a real change in how the paper was written."
+        },
+        {
+          "title": "Quotes and references are treated differently",
+          "body": "Turnitin leaves quoted and referenced material out of its score. A checker that counts them will read higher."
+        },
+        {
+          "title": "Small edits change the pattern",
+          "body": "Rewriting one opening sentence per paragraph can lower a score, because detectors read rhythm and phrasing rather than who typed the words."
+        },
+        {
+          "title": "Human-written text can score high",
+          "body": "Writing that is very polished, general or evenly paced can look machine-made. A high score is a reason to revise, not proof of misconduct."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "See where your draft stands",
+      "body": "[Run the free check](/) and read your paragraphs one risk level at a time."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Turnitin show an AI percentage below 20%?",
+      "answer": "It reports the percentage, but it does not highlight any sentences below 20%. A paper at 15% is shown as 15% with no underlined text. Schools that set a threshold usually act on the highlighted passages rather than on the number alone."
+    },
+    {
+      "question": "Is the score for the whole paper or for each sentence?",
+      "answer": "For the paper as a whole. Turnitin's percentage is the share of the paper covered by the passages it judges AI-generated. The highlighting shows where those passages are, but the detector does not label every sentence separately."
+    },
+    {
+      "question": "Why did my score drop after I rewrote only a little?",
+      "answer": "Detectors read how sentences are built: their length, rhythm and word choice. Changing the shape of a few paragraphs changes those patterns across the paper. That is also why a score is a guide for revision and not a measure of how much of the work is yours."
+    },
+    {
+      "question": "Does Turnitin score images, code or other languages?",
+      "answer": "Its AI score covers English prose only. Images, and writing that is not in English, are not given an AI percentage, so a paper mixing languages may be scored on part of its content."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Turnitin AI score explained",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Detector"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Detector"
+        },
+        "mainEntityOfPage": "https://site.example/turnitin-ai-score-explained/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Turnitin show an AI percentage below 20%?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It reports the percentage, but it does not highlight any sentences below 20%. A paper at 15% is shown as 15% with no underlined text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the score for the whole paper or for each sentence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For the paper as a whole. Turnitin's percentage is the share of the paper covered by the passages it judges AI-generated. The highlighting shows where those passages are, but the detector does not label every sentence separately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my score drop after I rewrote only a little?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Detectors read how sentences are built: their length, rhythm and word choice. Changing the shape of a few paragraphs changes those patterns across the paper. That is also why a score is a guide for revision and not a measure of how much of the work is yours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Turnitin score images, code or other languages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Its AI score covers English prose only. Images, and writing that is not in English, are not given an AI percentage, so a paper mixing languages may be scored on part of its content."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

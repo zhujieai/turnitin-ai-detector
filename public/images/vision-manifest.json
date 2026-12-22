@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T08:16:53.147Z",
+  "assets": {
+    "/images/late-night-draft.png": {
+      "path": "/images/late-night-draft.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#fbfbf9",
+        "#cac3bc",
+        "#bab7b4",
+        "#c5beb8",
+        "#a7a7a6"
+      ],
+      "contentDescription": "A young woman in an orange shirt writes in an open notebook at a wooden desk by a bright window, with a laptop, pen holder, and books beside her.",
+      "subjectTags": [
+        "student",
+        "writing",
+        "notebook",
+        "laptop",
+        "desk",
+        "window"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-22T08:16:53.147Z",
+      "sourceEtag": "204dc8e010904e25c5a977ad42f94244"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-22T08:16:53.147Z"
+  }
+}

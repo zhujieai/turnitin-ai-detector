@@ -1,7 +1,7 @@
 {
-  "name": "Turnitin AI Detector",
-  "short_name": "Turnitin AI Detector",
-  "description": "Run a free Turnitin-style AI detector estimate on your essay. Per-paragraph signals show where AI-like writing appears. Your text never leaves your device.",
+  "name": "AI Detector",
+  "short_name": "AI Detector",
+  "description": "Paste your text and see an estimated AI score with paragraph-level risk, explained. Free, no sign-up, runs in your browser. Not affiliated with Turnitin.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f2f4ef",

@@ -1,75 +1,79 @@
 {
-  "title": "Privacy Policy — Turnitin AI Detector",
-  "description": "How Turnitin AI Detector handles your text: the free check runs on your own device and never uploads it; only a paid cloud generation sends input to the server.",
-  "h1": "Privacy Policy",
-  "heroText": "What this site does with your text, your files and your messages, clause by clause.",
+  "title": "Privacy Policy – AI Detector",
+  "description": "What AI Detector keeps and what it never collects: free checks stay on your device, paid paragraph suggestions send one paragraph to our server, and how to ask for deletion.",
+  "h1": "Privacy at AI Detector",
+  "heroText": "This page explains what AI Detector collects when you check text, buy a plan or write to us, and what stays on your own device. Most visits leave nothing behind: the free check runs in your browser and nothing you paste is uploaded.",
   "ctas": [
     {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
+      "label": "Read the cookie policy",
+      "href": "/cookies/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "free-check-stays-on-your-device",
-      "title": "The free check stays on your device",
-      "body": "When you paste or upload English text for the free check, the analysis runs entirely in your browser. Human written text and AI-like patterns are compared on your own machine, so the text itself is never uploaded and never reaches the site's server. No account is needed for this, and the site keeps no copy of what you checked."
-    },
-    {
-      "id": "paid-generations",
-      "title": "Paid cloud generations",
-      "body": "A paid cloud generation is different: to run a stronger cloud model on your text, the generation sends your input to the site's server, processes it, and does not keep the text afterwards. Only purchase records are kept: the email address you paid with, what you bought, and when."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Payments are handled by Stripe. Card details go to Stripe under its own privacy policy; this site never receives or stores your card number."
-    },
-    {
-      "id": "messages-and-requests",
-      "title": "Messages and deletion requests",
-      "body": "A message sent through the [contact form](/contact/) is kept so it can be answered, and deleted once the thread is closed. To have a purchase record or a message deleted, write through that same form and say which email address it is tied to."
-    },
-    {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "The site uses the minimum cookies its forms and sign-in need. The detail is on the [cookie page](/cookies/)."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
+      "id": "text-you-check",
+      "title": "Text you check",
+      "body": "The free check scores your text on your own device. It is never uploaded, and AI Detector keeps no copy of it.",
       "items": [
         {
-          "title": "Cloud storage",
-          "body": "Files processed in the cloud are uploaded to the operator's own storage."
+          "title": "Free check",
+          "body": "Your text, its estimated AI-likelihood percentage and the test results on screen exist only in your browser tab and are gone when you close it. No sign-in is needed, so there is no account to attach it to."
         },
         {
-          "title": "The switch beside the upload control, on by default",
-          "body": "While it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked."
+          "title": "Paid paragraph suggestions",
+          "body": "When you buy a suggestion set for one high-risk paragraph, that paragraph is sent to the site's server to write the suggestions. See [the pricing page](/pricing/) for what a plan includes."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-payments",
+      "title": "Accounts and payments",
+      "body": "Signing in is needed only when you buy a plan. The payment itself is handled by a payment processor, not by this site.",
+      "items": [
+        {
+          "title": "Account",
+          "body": "Your email address and the plan you hold, so the site knows your monthly allowance when you return."
         },
         {
-          "title": "The switch off",
-          "body": "With it off, the file is deleted as soon as the job finishes."
+          "title": "Payment",
+          "body": "The processor takes your card details on its own pages. AI Detector receives only the confirmation, the plan and the amount, never the card number."
+        }
+      ]
+    },
+    {
+      "id": "messages-you-send",
+      "title": "Messages you send",
+      "body": "When you write through [the contact form](/contact/), your message and email address are kept so the owner can read and answer it.",
+      "items": [
+        {
+          "title": "What to expect",
+          "body": "Messages are used only to reply to you. They are not added to a mailing list unless you separately ask for that."
         },
         {
-          "title": "Processing on your device",
-          "body": "Processing that runs on your device uploads no file."
+          "title": "A result that looks wrong",
+          "body": "You do not need to send your full text. The paragraph concerned and the score you expected are enough for us to look into it."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can ask what the site holds about you, or ask for it to be deleted.",
+      "items": [
+        {
+          "title": "Account data",
+          "body": "Write through the contact page from the email address you signed in with. Account and message records are deleted on request, apart from receipts the law requires us to keep."
         },
         {
-          "title": "What the site records",
-          "body": "The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+          "title": "No tracking for ads",
+          "body": "AI Detector shows no ads and does not sell or share personal data with advertisers. The [cookie policy](/cookies/) lists what little is set."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Turnitin AI Detector"
-    }
+    "@type": "WebPage"
   }
 }
