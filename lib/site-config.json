@@ -6,424 +6,363 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Detector: Free Turnitin AI Detector, Estimated Score",
-    "description": "Paste your English essay and get a free estimated Turnitin-style AI score with a risk level and reason for every paragraph. No sign-up, nothing uploaded.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "AI Detector",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9c6d56b71bd9190d9f091a408716c8c47c787f2f086215d3771e8a277d03bb54",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:61b24dc830a534fc20b8b106c1bbd01c2f27ed45e1b2bda770ffa1f79b218fb7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/turnitin-ai-score-explained/",
-    "contentKey": "score_explained",
-    "title": "Turnitin AI Score Explained: What Each Range Means | AI Detector",
-    "description": "What Turnitin's AI score and its asterisk ranges mean, why the same draft scores differently, and how to read your result before you submit.",
-    "index": true,
-    "canonical": "/turnitin-ai-score-explained/",
-    "navLabel": "AI Score Explained",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:55abd9f20800ba4ef1a76673e8272f4b6c8fd3ecd1ceceebf0937448d7d02fe0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing: Free AI Detector and Sentence Suggestions | AI Detector",
-    "description": "AI Detector pricing: a free score on your own device with no sign-up, plus Pro and Plus plans that add rewrite suggestions for high-risk paragraphs.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9c6d56b71bd9190d9f091a408716c8c47c787f2f086215d3771e8a277d03bb54",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:db8e771f55e1ddeebf8daf898c74661faf06681c097e9103dec42cee8edb47b7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About AI Detector: Who We Are",
-    "description": "AI Detector is an independent site run by its owner. It estimates how AI-like an English draft reads, on your own device, before you submit it.",
-    "index": true,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ba29a7937104789bae107e39d48e080b183520c9fedc79edba3c75a58282a151",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact AI Detector",
-    "description": "Write to AI Detector about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:80b3491f962ba9f41e4d3ab7ebfc5ef13c0e92b622f3a2bc6598820f99715075",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – AI Detector",
-    "description": "What AI Detector keeps and what it never collects: free checks stay on your device, paid paragraph suggestions send one paragraph to our server, and how to ask for deletion.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:331468acf501bf9401d9df6208ad5789354a4d2f9d7a2fef3f33e925658296fd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – AI Detector",
-    "description": "The terms for using AI Detector: the score is an estimate, your text is your own, what a paid plan includes and renews, and who is responsible for what.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:120a78ef7b800e7e835a23e35cae6e7d79d8b92f6a37ab52970c56ae6f1e8e39",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – AI Detector",
-    "description": "Which cookies AI Detector sets: a sign-in cookie only after you buy a plan, none for the free check, no advertising cookies, and how to block them.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a7b3a7931a15e32bb90864bc8c5c05175e3f172efbabcf0599b07421576eb19e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund and Cancellation – AI Detector",
-    "description": "How to cancel an AI Detector plan, what happens to your allowance after cancelling, and which charges are refunded.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:390a4ffd638267a4f73ff645df7b5cd3fc519e3470444de0c4100bb90b2e104e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Detector: Free Turnitin AI Detector, Estimated Score",
+      "description": "Paste your English essay and get a free estimated Turnitin-style AI score with a risk level and reason for every paragraph. No sign-up, nothing uploaded.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "AI Detector",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9c6d56b71bd9190d9f091a408716c8c47c787f2f086215d3771e8a277d03bb54",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:61b24dc830a534fc20b8b106c1bbd01c2f27ed45e1b2bda770ffa1f79b218fb7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/turnitin-ai-score-explained/",
+      "contentKey": "score_explained",
+      "title": "Turnitin AI Score Explained: What Each Range Means | AI Detector",
+      "description": "What Turnitin's AI score and its asterisk ranges mean, why the same draft scores differently, and how to read your result before you submit.",
+      "index": true,
+      "canonical": "/turnitin-ai-score-explained/",
+      "navLabel": "AI Score Explained",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:55abd9f20800ba4ef1a76673e8272f4b6c8fd3ecd1ceceebf0937448d7d02fe0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing: Free AI Detector and Sentence Suggestions | AI Detector",
+      "description": "AI Detector pricing: a free score on your own device with no sign-up, plus Pro and Plus plans that add rewrite suggestions for high-risk paragraphs.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9c6d56b71bd9190d9f091a408716c8c47c787f2f086215d3771e8a277d03bb54",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:db8e771f55e1ddeebf8daf898c74661faf06681c097e9103dec42cee8edb47b7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About AI Detector: Who We Are",
+      "description": "AI Detector is an independent site run by its owner. It estimates how AI-like an English draft reads, on your own device, before you submit it.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ba29a7937104789bae107e39d48e080b183520c9fedc79edba3c75a58282a151",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AI Detector",
+      "description": "Write to AI Detector about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:80b3491f962ba9f41e4d3ab7ebfc5ef13c0e92b622f3a2bc6598820f99715075",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – AI Detector",
+      "description": "What AI Detector keeps and what it never collects: free checks stay on your device, paid paragraph suggestions send one paragraph to our server, and how to ask for deletion.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:331468acf501bf9401d9df6208ad5789354a4d2f9d7a2fef3f33e925658296fd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – AI Detector",
+      "description": "The terms for using AI Detector: the score is an estimate, your text is your own, what a paid plan includes and renews, and who is responsible for what.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:120a78ef7b800e7e835a23e35cae6e7d79d8b92f6a37ab52970c56ae6f1e8e39",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – AI Detector",
+      "description": "Which cookies AI Detector sets: a sign-in cookie only after you buy a plan, none for the free check, no advertising cookies, and how to block them.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a7b3a7931a15e32bb90864bc8c5c05175e3f172efbabcf0599b07421576eb19e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund and Cancellation – AI Detector",
+      "description": "How to cancel an AI Detector plan, what happens to your allowance after cancelling, and which charges are refunded.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:390a4ffd638267a4f73ff645df7b5cd3fc519e3470444de0c4100bb90b2e104e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    }
+  ],
   "nav": [
-  {
-    "label": "AI Detector",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "AI Score Explained",
-    "href": "/turnitin-ai-score-explained/"
-  }
-],
+    {
+      "label": "AI Detector",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "AI Score Explained",
+      "href": "/turnitin-ai-score-explained/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f2f4ef",
-  "surface": "#ffffff",
-  "text": "#1b2436",
-  "accent": "#b3261e",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "how-it-works",
-    "detector-accuracy",
-    "limitations",
-    "before-you-submit",
-    "sentence-level-help",
-    "closing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.45,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f2f4ef",
     "surface": "#ffffff",
     "text": "#1b2436",
     "accent": "#b3261e",
-    "secondary": "#1d3a5f",
-    "gradient": {
-      "angle": 150,
-      "from": "#eadbd6",
-      "to": "#dfb6b0"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "how-it-works",
+      "detector-accuracy",
+      "limitations",
+      "before-you-submit",
+      "sentence-level-help",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f2f4ef",
+      "surface": "#ffffff",
+      "text": "#1b2436",
+      "accent": "#b3261e",
+      "secondary": "#1d3a5f",
+      "gradient": {
+        "angle": 150,
+        "from": "#eadbd6",
+        "to": "#dfb6b0"
+      },
+      "font": "'Inter','Helvetica Neue',Arial,sans-serif",
+      "headingFont": "'Fraunces',Georgia,serif"
     },
-    "font": "'Inter','Helvetica Neue',Arial,sans-serif",
-    "headingFont": "'Fraunces',Georgia,serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
-    },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.5,
-      "distance": 0.6,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "A red pen, not a verdict.",
-    "lede": "Paste your draft and get an estimated AI score with a named reason for every paragraph, on your own device."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "红笔色场上的一行衬线标题，白色字",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "一张白色稿纸卡：左输入右结果，运行前右侧不画空框",
-        "capability": "ai-score-check"
-      },
-      {
-        "type": "prose",
-        "variant": "工具下方一句短答，红笔色场上白字",
-        "label": "short-answer",
-        "emphasis": "lead"
-      },
-      {
-        "type": "steps",
-        "variant": "序号与正文同字号，红笔色数字",
-        "source": "how-it-works"
-      },
-      {
-        "type": "table",
-        "variant": "数字等宽，推荐列不着色",
-        "source": "detector-accuracy",
-        "mobilePresentation": "cards"
-      },
-      {
-        "type": "prose",
-        "source": "limitations",
-        "emphasis": "normal"
-      },
-      {
-        "type": "steps",
-        "source": "before-you-submit"
-      },
-      {
-        "type": "prose",
-        "variant": "一段付费说明，Pro 价格旁红笔下划线",
-        "source": "sentence-level-help",
-        "emphasis": "quiet"
-      },
-      {
-        "type": "actions",
-        "variant": "墨蓝色块，一个回到本页工具的动作",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.5,
+        "distance": 0.6,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "A red pen, not a verdict.",
+      "lede": "Paste your draft and get an estimated AI score with a named reason for every paragraph, on your own device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -483,463 +422,545 @@
       ]
     }
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "红笔色场上的一行衬线标题，白色字",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "一张白色稿纸卡：左输入右结果，运行前右侧不画空框",
-          "capability": "ai-score-check"
-        },
-        {
-          "type": "prose",
-          "variant": "工具下方一句短答，红笔色场上白字",
-          "label": "short-answer",
-          "emphasis": "lead"
-        },
-        {
-          "type": "steps",
-          "variant": "序号与正文同字号，红笔色数字",
-          "source": "how-it-works"
-        },
-        {
-          "type": "table",
-          "variant": "数字等宽，推荐列不着色",
-          "source": "detector-accuracy",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "limitations",
-          "emphasis": "normal"
-        },
-        {
-          "type": "steps",
-          "source": "before-you-submit"
-        },
-        {
-          "type": "prose",
-          "variant": "一段付费说明，Pro 价格旁红笔下划线",
-          "source": "sentence-level-help",
-          "emphasis": "quiet"
-        },
-        {
-          "type": "actions",
-          "variant": "墨蓝色块，一个回到本页工具的动作",
-          "source": "closing"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "红笔色场上的一行衬线标题，白色字",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "一张白色稿纸卡：左输入右结果，运行前右侧不画空框",
+            "capability": "ai-score-check"
+          },
+          {
+            "type": "prose",
+            "variant": "工具下方一句短答，红笔色场上白字",
+            "label": "short-answer",
+            "emphasis": "lead"
+          },
+          {
+            "type": "steps",
+            "variant": "序号与正文同字号，红笔色数字",
+            "source": "how-it-works"
+          },
+          {
+            "type": "table",
+            "variant": "数字等宽，推荐列不着色",
+            "source": "detector-accuracy",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "limitations",
+            "emphasis": "normal"
+          },
+          {
+            "type": "steps",
+            "source": "before-you-submit"
+          },
+          {
+            "type": "prose",
+            "variant": "一段付费说明，Pro 价格旁红笔下划线",
+            "source": "sentence-level-help",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "actions",
+            "variant": "墨蓝色块，一个回到本页工具的动作",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "红笔色场上的一行衬线标题，白色字",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "一张白色稿纸卡：左输入右结果，运行前右侧不画空框",
+            "capability": "ai-score-check"
+          },
+          {
+            "type": "prose",
+            "variant": "工具下方一句短答，红笔色场上白字",
+            "label": "short-answer",
+            "emphasis": "lead"
+          },
+          {
+            "type": "steps",
+            "variant": "序号与正文同字号，红笔色数字",
+            "source": "how-it-works"
+          },
+          {
+            "type": "table",
+            "variant": "数字等宽，推荐列不着色",
+            "source": "detector-accuracy",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "limitations",
+            "emphasis": "normal"
+          },
+          {
+            "type": "steps",
+            "source": "before-you-submit"
+          },
+          {
+            "type": "prose",
+            "variant": "一段付费说明，Pro 价格旁红笔下划线",
+            "source": "sentence-level-help",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "actions",
+            "variant": "墨蓝色块，一个回到本页工具的动作",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
-  }
-},
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "ai-score-check",
-    "title": "AI score check",
-    "jtbd": "Scores English text pasted by the visitor in their browser with an overall estimated AI-likelihood percentage and a per-paragraph risk level with a named reason, labelled as an estimate, without uploading the text.",
-    "inputs": [
-      {
-        "id": "draft",
-        "kind": "text",
-        "label": "Paste your draft",
-        "placeholder": "Paste your draft here",
-        "required": true,
-        "multiline": true,
-        "typical": {
+    {
+      "id": "ai-score-check",
+      "title": "AI score check",
+      "jtbd": "Scores English text pasted by the visitor in their browser with an overall estimated AI-likelihood percentage and a per-paragraph risk level with a named reason, labelled as an estimate, without uploading the text.",
+      "inputs": [
+        {
+          "id": "draft",
           "kind": "text",
-          "profile": "an English essay of 300–3,000 words in 3–15 paragraphs"
+          "label": "Paste your draft",
+          "placeholder": "Paste your draft here",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "an English essay of 300–3,000 words in 3–15 paragraphs"
+          }
         }
-      }
-    ],
-    "output": {
-      "label": "Estimated AI score with paragraph notes",
-      "description": "An overall estimated AI-likelihood percentage labelled as an estimate with a confidence note, a three-way split (AI-like / AI-refined / Human-like), and for every paragraph a risk level (High / Medium"
-    },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {
-          "draft": "Deadline pressure changes how students plan their week. Some start early and finish with time to spare, while others wait until the last night and then write everything in one sitting. I have done both, and the second way always costs me a grade.\n\nResearch on study habits suggests that structured revision improves outcomes more than extra hours. In this essay, I argue that the real difference is not time but feedback: students who show a draft to someone else before submitting tend to catch the problems that matter.\n\nIn conclusion, planning, feedback and a willingness to revise are the three habits that separate a finished essay from a good one. I still write some essays the night before, but I never submit without reading the draft aloud once."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "estimated"
-          },
-          {
-            "kind": "contains",
-            "value": "%"
-          },
-          {
-            "kind": "contains",
-            "value": "Risk"
-          },
-          {
-            "kind": "contains",
-            "value": "not an official Turnitin score"
-          }
-        ]
+      ],
+      "output": {
+        "label": "Estimated AI score with paragraph notes",
+        "description": "An overall estimated AI-likelihood percentage labelled as an estimate with a confidence note, a three-way split (AI-like / AI-refined / Human-like), and for every paragraph a risk level (High / Medium"
       },
-      {
-        "id": "short-text",
-        "given": {
-          "draft": "I wrote this the night before and it is far too short to judge."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "40 words"
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "draft": "Deadline pressure changes how students plan their week. Some start early and finish with time to spare, while others wait until the last night and then write everything in one sitting. I have done both, and the second way always costs me a grade.\n\nResearch on study habits suggests that structured revision improves outcomes more than extra hours. In this essay, I argue that the real difference is not time but feedback: students who show a draft to someone else before submitting tend to catch the problems that matter.\n\nIn conclusion, planning, feedback and a willingness to revise are the three habits that separate a finished essay from a good one. I still write some essays the night before, but I never submit without reading the draft aloud once."
           },
-          {
-            "kind": "contains",
-            "value": "low confidence"
-          },
-          {
-            "kind": "contains",
-            "value": "estimated"
-          }
-        ]
-      },
-      {
-        "id": "empty",
-        "given": {
-          "draft": ""
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "estimated"
+            },
+            {
+              "kind": "contains",
+              "value": "%"
+            },
+            {
+              "kind": "contains",
+              "value": "Risk"
+            },
+            {
+              "kind": "contains",
+              "value": "not an official Turnitin score"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Paste your draft first"
-          }
-        ],
-        "expectedState": "error"
-      }
+        {
+          "id": "short-text",
+          "given": {
+            "draft": "I wrote this the night before and it is far too short to judge."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "40 words"
+            },
+            {
+              "kind": "contains",
+              "value": "low confidence"
+            },
+            {
+              "kind": "contains",
+              "value": "estimated"
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "given": {
+            "draft": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Paste your draft first"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free check runs entirely in the visitor's browser; the pasted text is never uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Scores English text pasted by the visitor in their browser with an overall estimated AI-likelihood percentage and a per-paragraph risk level with a named reason, labelled as an estimate, without uploading the text."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The free check runs entirely in the visitor's browser; the pasted text is never uploaded."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Scores English text pasted by the visitor in their browser with an overall estimated AI-likelihood percentage and a per-paragraph risk level with a named reason, labelled as an estimate, without uploading the text."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "d4669166ee202aeab984f83a2aab3bf03a6614862e2da14f9ee8e7ca49fbdfe7",
   "assetPlan": [
-  {
-    "path": "/images/late-night-draft.png",
-    "subject": "A student's hands on a laptop with an open draft, late at night",
-    "purpose": "",
-    "alt": "Hands typing an essay on a laptop at a desk late at night",
-    "source": "https://images.pexels.com/photos/3807759/pexels-photo-3807759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-woman-in-mustard-shirt-studying-3807759/",
-    "license": "pexels-license",
-    "attribution": "Andrea Piacquadio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "before-you-submit",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set to the column width as an attributed figure with a small caption; a thin red-pen underline runs under the caption's first words, no frame or shadow",
-    "caption": "Keep the drafts you write tonight; they are your evidence if a score ever looks wrong."
-  },
-  {
-    "path": "/images/entities/scribbr-detector-test-2026.svg",
-    "subject": "Best result in a test of 12 detectors: 84% of texts labelled correctly",
-    "purpose": "",
-    "alt": "Best result in a test of 12 detectors: 84% of texts labelled correctly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "scribbr-detector-test-2026",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/turnitin-fp-native.svg",
-    "subject": "False positives on native English writers: a rate of 0.013",
-    "purpose": "",
-    "alt": "False positives on native English writers: a rate of 0.013",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "turnitin-fp-native",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/turnitin-fp-ell.svg",
-    "subject": "False positives on English learners: a rate of 0.014",
-    "purpose": "",
-    "alt": "False positives on English learners: a rate of 0.014",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "turnitin-fp-ell",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/1-20.svg",
-    "subject": "1–20% (*)",
-    "purpose": "",
-    "alt": "1–20% (*)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "1–20% (*)",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/21-40.svg",
-    "subject": "21–40% (**)",
-    "purpose": "",
-    "alt": "21–40% (**)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "21–40% (**)",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/41-60.svg",
-    "subject": "41–60% (***)",
-    "purpose": "",
-    "alt": "41–60% (***)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "41–60% (***)",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/61-80.svg",
-    "subject": "61–80% (****)",
-    "purpose": "",
-    "alt": "61–80% (****)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "61–80% (****)",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/81-100.svg",
-    "subject": "81–100% (*****)",
-    "purpose": "",
-    "alt": "81–100% (*****)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "81–100% (*****)",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/suggestion-sets-each-month.svg",
-    "subject": "Suggestion sets each month",
-    "purpose": "",
-    "alt": "Suggestion sets each month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Suggestion sets each month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sign-in.svg",
-    "subject": "Sign-in",
-    "purpose": "",
-    "alt": "Sign-in",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sign-in",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/first-month-price.svg",
-    "subject": "First-month price",
-    "purpose": "",
-    "alt": "First-month price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "First-month price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/when-you-are-charged.svg",
-    "subject": "When you are charged",
-    "purpose": "",
-    "alt": "When you are charged",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "When you are charged",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/late-night-draft.png",
+      "subject": "A student's hands on a laptop with an open draft, late at night",
+      "purpose": "",
+      "alt": "Hands typing an essay on a laptop at a desk late at night",
+      "source": "https://images.pexels.com/photos/3807759/pexels-photo-3807759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-woman-in-mustard-shirt-studying-3807759/",
+      "license": "pexels-license",
+      "attribution": "Andrea Piacquadio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "before-you-submit",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set to the column width as an attributed figure with a small caption; a thin red-pen underline runs under the caption's first words, no frame or shadow",
+      "caption": "Keep the drafts you write tonight; they are your evidence if a score ever looks wrong."
+    },
+    {
+      "path": "/images/entities/scribbr-detector-test-2026.svg",
+      "subject": "Best result in a test of 12 detectors: 84% of texts labelled correctly",
+      "purpose": "",
+      "alt": "Best result in a test of 12 detectors: 84% of texts labelled correctly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "scribbr-detector-test-2026",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/turnitin-fp-native.svg",
+      "subject": "False positives on native English writers: a rate of 0.013",
+      "purpose": "",
+      "alt": "False positives on native English writers: a rate of 0.013",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "turnitin-fp-native",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/turnitin-fp-ell.svg",
+      "subject": "False positives on English learners: a rate of 0.014",
+      "purpose": "",
+      "alt": "False positives on English learners: a rate of 0.014",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "turnitin-fp-ell",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/1-20.svg",
+      "subject": "1–20% (*)",
+      "purpose": "",
+      "alt": "1–20% (*)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "1–20% (*)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/21-40.svg",
+      "subject": "21–40% (**)",
+      "purpose": "",
+      "alt": "21–40% (**)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "21–40% (**)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/41-60.svg",
+      "subject": "41–60% (***)",
+      "purpose": "",
+      "alt": "41–60% (***)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "41–60% (***)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/61-80.svg",
+      "subject": "61–80% (****)",
+      "purpose": "",
+      "alt": "61–80% (****)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "61–80% (****)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/81-100.svg",
+      "subject": "81–100% (*****)",
+      "purpose": "",
+      "alt": "81–100% (*****)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "81–100% (*****)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/suggestion-sets-each-month.svg",
+      "subject": "Suggestion sets each month",
+      "purpose": "",
+      "alt": "Suggestion sets each month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Suggestion sets each month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-in.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-in",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/first-month-price.svg",
+      "subject": "First-month price",
+      "purpose": "",
+      "alt": "First-month price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "First-month price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/when-you-are-charged.svg",
+      "subject": "When you are charged",
+      "purpose": "",
+      "alt": "When you are charged",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "When you are charged",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F2F4EF;--surface:#FFFFFF;--surface-alt:#E9EDE4;--text:#1B2436;--text-soft:#4A5468;--accent:#B3261E;--accent-deep:#9E2019;--on-accent:#FFFFFF;--secondary:#1D3A5F;--line:#7B8698;--radius:6px}\nhtml{background:var(--background);color:var(--text);font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6}\nh1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-0.01em;line-height:1.2;color:var(--text);text-wrap:balance}\np{text-wrap:pretty}\n.ss-hero{background:var(--accent)}\n.ss-hero h1{color:var(--on-accent)}\n.ss-hero-intro p{color:var(--on-accent)}\n.ss-tool{background:var(--surface);border-radius:var(--radius)}\nbutton,.btn,a.ss-secondary{font-family:inherit;font-size:1rem;border-radius:var(--radius)}\n.ss-primary{background:var(--accent);color:var(--on-accent);font-weight:600;min-height:48px}\n.ss-primary:hover{background:var(--accent-deep)}\n.ss-primary:active{background:#8A1B15}\n.ss-primary:focus-visible,a:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}\n.ss-primary[aria-disabled=\"true\"]{opacity:.45;cursor:not-allowed}\n.ss-secondary{background:var(--surface);color:var(--secondary);font-weight:600;border:1.5px solid var(--line);min-height:48px}\n.ss-secondary:hover{border-color:var(--secondary);background:var(--surface-alt)}\n.ss-secondary:active{background:#C9D1C3;border-color:var(--secondary)}\n.ss-secondary:disabled{opacity:.45;cursor:not-allowed}\ntextarea,select{border:1.5px solid var(--line);border-radius:var(--radius);font-family:inherit;font-size:1rem;line-height:1.6;background:var(--surface);color:var(--text)}\ntextarea:hover,select:hover{border-color:#4A5468}\ntextarea:focus-visible,select:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}\nselect{appearance:none;min-height:44px;padding-right:36px}\n.score-big{font-family:'Fraunces',Georgia,serif;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}\n.para-excerpt{border-left:3px solid var(--accent);color:var(--text-soft);font-style:italic}\n.closing-band{background:var(--secondary);color:var(--on-accent)}\n.closing-band h2{color:var(--on-accent)}\n.result-enter{animation:result-in 200ms ease-out}\n@keyframes result-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion: reduce){.result-enter{animation:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "ai-score-check"
+    "executableCapabilityIds": [
+      "ai-score-check"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"],
   "ogImage": "/images/late-night-draft.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "AI Detector",
-        "href": "/"
-      },
-      {
-        "label": "AI Score Explained",
-        "href": "/turnitin-ai-score-explained/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "AI Detector",
+          "href": "/"
+        },
+        {
+          "label": "AI Score Explained",
+          "href": "/turnitin-ai-score-explained/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Detector is an independent site run by its owner and is not affiliated with Turnitin, LLC. Every score is an estimate, not an official Turnitin result.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "AI Detector is an independent site run by its owner and is not affiliated with Turnitin, LLC. Every score is an estimate, not an official Turnitin result."
 }

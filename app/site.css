@@ -43,7 +43,8 @@ html { font-family: var(--font-text); font-size: 17px; line-height: 1.6; }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 /* One measure for headings and the lead beside them: the lead breaks between phrases, with no orphan last line. */
-.ss-section .ss-lead { max-inline-size: min(var(--ss-lead), 56ch); text-wrap: balance; }
+.ss-section .ss-head { inline-size: min(100%, var(--ss-lead)); }
+.ss-section .ss-lead { max-inline-size: 40rem; text-wrap: balance; }
 body { color: var(--text); background: var(--background); }
 a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 :focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
@@ -134,7 +135,7 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
   .ss-body[data-aside] > :first-child, .ss-body[data-aside] > :last-child { flex-basis: auto; min-inline-size: 0; inline-size: 100%; }
   .redpen-figure svg { max-inline-size: 100%; }
 }
-:root { --ss-reading: 56ch; }
+:root { --ss-reading: 40rem; }
 :where(.legal-page, .contact-page) article > div > :where(p, ul, ol) { max-inline-size: var(--ss-reading); }
 
 .score-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -142,7 +143,7 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 /* Refund window figure (drawn in code): the labels sit above the track in their own room */
 /* One measure for reading text and one for headings, on every content section: right edges line up from block to block. */
 .ss-section .ss-head, .ss-section .ss-flow > :where(h3, h4) { max-inline-size: var(--ss-lead); }
-.ss-section .ss-flow :where(p, ul, ol, dl, figure), .contact-facts dd { max-inline-size: var(--ss-reading); }
+.ss-section .ss-flow :where(p, ul, ol, dl, figure), .ss-flow > :where(details, blockquote), :where(.ss-faq-item, main details:not([class], .ss-tool details)) > :not(summary), .ss-hero-intro > *, .contact-facts dd { max-inline-size: var(--ss-reading); }
 .legal-meta.home-updated, .ss-hero-intro > p { max-inline-size: var(--ss-reading); }
 .redpen-figure { margin-block: var(--space-m-l, 1.5rem); }
 .redpen-figure svg { display: block; width: 100%; height: auto; max-inline-size: 36rem; }
