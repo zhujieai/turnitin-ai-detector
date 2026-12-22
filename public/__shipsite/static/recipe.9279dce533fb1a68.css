@@ -1,0 +1,29 @@
+:root{--background:#F2F4EF;--surface:#FFFFFF;--surface-alt:#E9EDE4;--text:#1B2436;--text-soft:#4A5468;--accent:#B3261E;--accent-deep:#9E2019;--on-accent:#FFFFFF;--secondary:#1D3A5F;--line:#7B8698;--radius:6px}
+html{background:var(--background);color:var(--text);font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-0.01em;line-height:1.2;color:var(--text);text-wrap:balance}
+p{text-wrap:pretty}
+.ss-hero{background:var(--accent)}
+.ss-hero h1{color:var(--on-accent)}
+.ss-hero-intro p{color:var(--on-accent)}
+.ss-tool{background:var(--surface);border-radius:var(--radius)}
+button,.btn,a.ss-secondary{font-family:inherit;font-size:1rem;border-radius:var(--radius)}
+.ss-primary{background:var(--accent);color:var(--on-accent);font-weight:600;min-height:48px}
+.ss-primary:hover{background:var(--accent-deep)}
+.ss-primary:active{background:#8A1B15}
+.ss-primary:focus-visible,a:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.ss-primary[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.ss-secondary{background:var(--surface);color:var(--secondary);font-weight:600;border:1.5px solid var(--line);min-height:48px}
+.ss-secondary:hover{border-color:var(--secondary);background:var(--surface-alt)}
+.ss-secondary:active{background:#C9D1C3;border-color:var(--secondary)}
+.ss-secondary:disabled{opacity:.45;cursor:not-allowed}
+textarea,select{border:1.5px solid var(--line);border-radius:var(--radius);font-family:inherit;font-size:1rem;line-height:1.6;background:var(--surface);color:var(--text)}
+textarea:hover,select:hover{border-color:#4A5468}
+textarea:focus-visible,select:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+select{appearance:none;min-height:44px;padding-right:36px}
+.score-big{font-family:'Fraunces',Georgia,serif;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.para-excerpt{border-left:3px solid var(--accent);color:var(--text-soft);font-style:italic}
+.closing-band{background:var(--secondary);color:var(--on-accent)}
+.closing-band h2{color:var(--on-accent)}
+.result-enter{animation:result-in 200ms ease-out}
+@keyframes result-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.result-enter{animation:none}}

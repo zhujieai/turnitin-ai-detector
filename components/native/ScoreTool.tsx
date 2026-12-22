@@ -76,7 +76,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
       fill(strings.toolWordCount, { count: result.wordCount }),
       "",
       strings.toolReasonsTitle,
-      ...result.paragraphs.map((p, i) => `${i + 1}. ${p.excerpt}\n   ${fill(strings.toolParagraphReason, { score: Math.round(p.score * 100), flags: p.reasons.map((f) => strings[flagLabel[f as Flag] ?? "flagStockPhrasing"]).join(", ") || "—" })}`),
+      ...result.paragraphs.map((p, i) => `${i + 1}. ${p.excerpt}\n   Risk: ${strings[p.risk === "high" ? "toolRiskHigh" : p.risk === "medium" ? "toolRiskMedium" : "toolRiskLow"]}. ${fill(strings.toolParagraphReason, { score: Math.round(p.score * 100), flags: p.reasons.map((f) => strings[flagLabel[f as Flag] ?? "flagStockPhrasing"]).join(", ") || "—" })}`),
     ];
     return lines.join("\n");
   }, [result, strings]);
@@ -233,7 +233,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
       </div>
       {phase === "error" ? (
         <p className="score-error" role="alert" data-error={errorCode}>
-          {errorCode === "too_large" ? fill(strings.toolTooLarge, { limit: "8 MB" }) : errorCode === "unsupported_format" ? strings.toolUnsupported : strings.toolReadFailed}
+          {errorCode === "empty" ? strings.toolNeedText : errorCode === "too_large" ? fill(strings.toolTooLarge, { limit: "8 MB" }) : errorCode === "unsupported_format" ? strings.toolUnsupported : strings.toolReadFailed}
         </p>
       ) : null}
       <div className="score-actions">
@@ -243,7 +243,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
           data-jtbd-action="ai-score-check"
           className="ss-primary score-start"
           aria-busy={busy}
-          onClick={() => { if (ready && !busy) void run(text); else textarea.current?.focus(); }}
+          onClick={() => { if (busy) return; if (!ready) { setErrorCode("empty"); setPhase("error"); textarea.current?.focus(); return; } void run(text); }}
         >
           {busy ? strings.toolChecking : strings.toolStart}
         </button>
@@ -274,9 +274,10 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
         </div>
       </div>
       <div className="score-mix" aria-hidden="true">
-        <span className="score-mix-human" style={{ width: `${Math.round(result.humanShare)}%` }} />
+        <span className="score-mix-refined" style={{ width: `${Math.max(result.refinedShare, 2)}%` }} />
+        <span className="score-mix-human" style={{ width: `${Math.round(result.humanLikeShare)}%` }} />
       </div>
-      <p className="score-mix-legend"><span>{strings.toolHuman} {Math.round(result.humanShare)}%</span><span>{strings.toolAi} {Math.round(result.aiShare)}%</span></p>
+      <p className="score-mix-legend"><span><i className="score-key score-key-human" />{strings.toolHumanLike} {Math.round(result.humanLikeShare)}%</span><span><i className="score-key score-key-refined" />{strings.toolAiRefined} {Math.round(result.refinedShare)}%</span><span><i className="score-key score-key-ai" />{strings.toolAi} {Math.round(result.aiLikeShare)}%</span></p>
       {notes.length ? <ul className="score-notes">{notes.map((n, i) => <li key={i}>{noteText(n, result, strings)}</li>)}</ul> : null}
 
       {paragraphs.length ? (
@@ -284,11 +285,11 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
           <h3 className="score-sub">{strings.toolReasonsTitle}</h3>
           <ol className="score-paras">
             {paragraphs.map((p, i) => (
-              <li key={i} className="score-para" data-level={p.score >= 0.6 ? "high" : p.score >= 0.3 ? "mid" : "low"}>
+              <li key={i} className="score-para" data-level={p.risk}>
                 <p className="score-excerpt">{p.excerpt}</p>
                 <p className="score-why">
-                  <strong>{Math.round(p.score * 100)}%</strong>{" "}
-                  {fill(strings.toolParagraphReason, { score: Math.round(p.score * 100), flags: p.reasons.map((f) => strings[flagLabel[f as Flag] ?? "flagStockPhrasing"]).join(", ") }).replace(/^\S+\s+reads/, "reads")}
+                  <strong>{strings.toolRiskLabel}: {strings[p.risk === "high" ? "toolRiskHigh" : p.risk === "medium" ? "toolRiskMedium" : "toolRiskLow"]}</strong>
+                  <span className="score-para-reason">{p.reasons.length ? fill(strings.toolParagraphReason, { score: p.score, flags: p.reasons.map((f) => strings[flagLabel[f as Flag] ?? "flagStockPhrasing"]).join(", ") }) : fill(strings.toolParagraphPlain, { score: p.score })}</span>
                 </p>
               </li>
             ))}
@@ -302,7 +303,7 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
           <button type="button" className="score-btn-file" data-shipsite-export onClick={onDownload}>{strings.toolDownloadReport}</button>
           <button type="button" className="score-btn-file" onClick={() => void onCopy()}>{copied ? strings.toolCopied : strings.toolCopyReport}</button>
         </div>
-        <p className="score-visually-hidden" data-tool-result>{JSON.stringify({ score: result.score, confidence: result.confidence, paragraphs: result.paragraphs.length, wordCount: result.wordCount, reason: paragraphs.map((p) => p.reasons.join(", ")).join("; ") })}</p>
+        <p className="score-visually-hidden" data-tool-result>{JSON.stringify({ score: result.score, confidence: result.confidence, paragraphs: result.paragraphs.length, risks: paragraphs.map((p) => p.risk).join(", "), wordCount: result.wordCount, reason: paragraphs.map((p) => p.reasons.join(", ")).join("; ") })}</p>
       </div>
     </div>
   ) : undefined;

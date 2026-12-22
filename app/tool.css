@@ -154,26 +154,54 @@
 .score-counts { font-variant-numeric: tabular-nums; }
 
 .score-mix { display: flex; block-size: 0.75rem; border-radius: 999px; overflow: hidden; background: var(--accent); }
+.score-mix { display: flex; block-size: 0.75rem; border-radius: 999px; overflow: hidden; background: var(--accent); }
 .score-mix-human { display: block; block-size: 100%; background: var(--ink); transition: width 0.5s ease; }
+.score-mix-human { display: block; block-size: 100%; background: var(--ink); transition: width 0.5s ease; }
+.score-mix-refined { display: block; block-size: 100%; background: var(--ink, #1b2436); opacity: 0.55; transition: width 0.5s ease; }
+.score-mix-refined { display: block; block-size: 100%; background: var(--ink, #1b2436); opacity: 0.55; transition: width 0.5s ease; }
+.score-para-reason { display: block; margin-top: 0.15em; font-size: var(--step--1); line-height: 1.5; color: var(--ink); }
+.score-para-reason { display: block; margin-top: 0.15em; font-size: var(--step--1); line-height: 1.5; color: var(--ink); }
+.score-para[data-level="high"] .score-why strong { color: var(--bad, #b3261e); }
+.score-para[data-level="high"] .score-why strong { color: var(--bad, #b3261e); }
+.score-mix-legend { display: flex; justify-content: space-between; gap: var(--space-s); margin: calc(-1 * var(--space-2xs)) 0 0; font-size: var(--step--1); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .score-mix-legend { display: flex; justify-content: space-between; gap: var(--space-s); margin: calc(-1 * var(--space-2xs)) 0 0; font-size: var(--step--1); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
+
+.score-notes { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3xs); }
 .score-notes { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3xs); }
 .score-notes li { font-size: var(--step--1); color: var(--text-muted); padding-inline-start: var(--space-s); position: relative; }
+.score-notes li { font-size: var(--step--1); color: var(--text-muted); padding-inline-start: var(--space-s); position: relative; }
+.score-notes li::before { content: ""; position: absolute; left: 0; top: 0.5em; inline-size: 0.5rem; block-size: 2px; background: var(--accent); }
 .score-notes li::before { content: ""; position: absolute; left: 0; top: 0.5em; inline-size: 0.5rem; block-size: 2px; background: var(--accent); }
 
+
+.score-sub { margin: var(--space-2xs) 0 var(--space-2xs); font-size: var(--step-0); font-weight: 600; color: var(--text); }
 .score-sub { margin: var(--space-2xs) 0 var(--space-2xs); font-size: var(--step-0); font-weight: 600; color: var(--text); }
 .score-reasons { margin-block-start: var(--space-s); }
+.score-reasons { margin-block-start: var(--space-s); }
+
 
 /* each flagged paragraph as a red-pen annotation: the excerpt, then the reason in the margin */
+/* each flagged paragraph as a red-pen annotation: the excerpt, then the reason in the margin */
+.score-paras { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-s); }
 .score-paras { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-s); }
 .score-para { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 16rem); gap: var(--space-s); align-items: start; padding: var(--space-s); border-radius: var(--radius, 8px); background: var(--surface); }
+.score-para { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 16rem); gap: var(--space-s); align-items: start; padding: var(--space-s); border-radius: var(--radius, 8px); background: var(--surface); }
+.score-para[data-level="high"] { background: var(--bad-wash); }
 .score-para[data-level="high"] { background: var(--bad-wash); }
 .score-excerpt { margin: 0; font-size: var(--step-0); line-height: 1.55; color: var(--text); }
+.score-excerpt { margin: 0; font-size: var(--step-0); line-height: 1.55; color: var(--text); }
+.score-excerpt::before { content: "“"; color: var(--accent); font-family: var(--font-display); }
 .score-excerpt::before { content: "“"; color: var(--accent); font-family: var(--font-display); }
 .score-why { margin: 0; font-size: var(--step--1); line-height: 1.5; color: var(--accent-ink); }
+.score-why { margin: 0; font-size: var(--step--1); line-height: 1.5; color: var(--accent-ink); }
+.score-why strong { font-variant-numeric: tabular-nums; }
 .score-why strong { font-variant-numeric: tabular-nums; }
 .score-none { margin: var(--space-2xs) 0 0; font-size: var(--step--1); color: var(--text-muted); }
+.score-none { margin: var(--space-2xs) 0 0; font-size: var(--step--1); color: var(--text-muted); }
 
+
+.score-report { margin-block-start: var(--space-2xs); display: grid; gap: var(--space-2xs); }
 .score-report { margin-block-start: var(--space-2xs); display: grid; gap: var(--space-2xs); }
 .score-report-row { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
 
