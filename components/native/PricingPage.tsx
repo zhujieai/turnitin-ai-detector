@@ -12,20 +12,37 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as unknown as Record<string, unknown>[];
   const plansSection = sections.find((section) => section.id === "plans");
   const planItems = (plansSection?.items ?? []) as PlanItem[];
-  const rest = sections.filter((section) => section.id !== "plans");
+  const billingNote = sections.find((section) => section.id === "faq");
+  const rest = sections.filter((section) => section.id !== "plans" && section.id !== "faq");
+  const faqTitle = (billingNote?.title as string | undefined) ?? strings.faqTitle;
   const faq = content.faq ?? [];
-  const price = (text: string) => {
+  const firstPrice = (text: string) => {
     const match = text.match(/\$[\d.]+/);
     return match ? match[0] : "";
   };
-  const planPrice = ["$0", "$8", "$6.67", "$3.99"];
+  const regularPrice = (text: string) => {
+    const match = text.match(/pay (\$[\d.]+) for the first month/) ?? text.match(/\$[\d.]+ a month/) ?? text.match(/\$[\d.]+/);
+    return match ? (match[1] ?? match[0]).replace(" a month", "") : "";
+  };
+  const periodOf = (title: string, body: string) =>
+    /yearly/i.test(title) ? "a month, billed yearly" : /a month/.test(body) ? (/\"?first month|first-month/i.test(body) ? "first month" : "a month") : /\$0/.test(body) ? "forever" : "once";
+  const termsOf = (body: string) => {
+    const intro = /for the first month/.test(body);
+    const rest = body
+      .replace(/^[^.]*\.\s*/, "")
+      .replace(/New customers pay \$[\d.]+ for the first month\.\s*/, "")
+      .replace(/\$[\d.]+ a month, /, "")
+      .replace(/\$[\d.]+\.?\s*/, "")
+      .replace(/^save/, "Save");
+    return intro ? `Then ${rest}` : rest;
+  };
   const updated = typeof content.dateModified === "string" ? content.dateModified : "";
   const updatedDate = updated ? new Date(`${updated}T00:00:00Z`) : null;
   const updatedLabel = updatedDate && !Number.isNaN(updatedDate.getTime())
     ? updatedDate.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
     : "";
-  const featured = [false, true, false, false];
-  const billing = [undefined, "month", "year", undefined] as ("month" | "year" | undefined)[];
+  const featured = [false, true, false, false, false];
+  const billing = [undefined, "month", "year", "month", "year"] as ("month" | "year" | undefined)[];
   return (
     <>
       <SiteHeader config={config} route="/pricing/" />
@@ -36,11 +53,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <PlanCard
                 key={item.id ?? index}
                 name={inline(item.title ?? "")}
-                price={planPrice[index] ?? price(item.body ?? "")}
-                period={<span> {index === 3 ? "once" : index === 2 ? "a month, billed yearly" : index === 1 ? "a month" : "forever"}</span>}
-                terms={inline((item.body ?? "").replace(/^\$[\d.]+\s*(a month|once)?[.:]?\s*/i, ""))}
+                price={firstPrice(item.body ?? "")}
+                period={<span> {periodOf(item.title ?? "", item.body ?? "")}</span>}
+                terms={inline(termsOf(item.body ?? ""))}
                 features={[]}
-                featured={featured[index]}
+                featured={featured[index] ?? false}
                 billing={billing[index]}
                 className="pricing-card"
               />
@@ -60,7 +77,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </Section>
         ))}
         {faq.length ? (
-          <Section id="faq" title={strings.faqTitle} className="pricing-faq" band={rest.length % 2 === 0}>
+          <Section id="faq" title={faqTitle} lead={billingNote?.body as string | undefined} className="pricing-faq" band={rest.length % 2 === 0}>
             <Faq items={faq.map((item: { question: string; answer: string }) => ({ question: item.question, answer: item.answer }))} />
           </Section>
         ) : null}

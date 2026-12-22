@@ -8,23 +8,23 @@
     {
       "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Most messages fall into one of these.",
+      "body": "Most messages fall into one of these. The owner reads the messages this form stores and answers from that address.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the text you pasted and the score you expected. It helps to say whether you wrote it yourself, edited it with AI, or generated it."
+          "body": "Include the text you pasted and the score you expected. It helps to say whether you wrote it yourself, edited it with AI, or generated it. Your text is never uploaded by the check, so nothing reaches the owner unless you send it here."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you were trying to do when the tool stopped short."
+          "body": "Say what you were trying to do when the tool stopped short, and the browser and device you used."
         },
         {
           "title": "A plan or billing question",
-          "body": "Send the email you checked out with. Details of each plan are on the [pricing page](/pricing/)."
+          "body": "Paid plans are not on sale yet, so there is nothing to refund today. Details of each plan are on the [pricing page](/pricing/)."
         },
         {
           "title": "A privacy request",
-          "body": "Ask for a deletion or a copy of what the site holds, using the address you signed in with."
+          "body": "Ask for a deletion or a copy of what the site holds. The check itself keeps nothing; messages sent from this page are what the site stores."
         }
       ]
     },

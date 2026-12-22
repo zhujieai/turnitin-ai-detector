@@ -72,7 +72,7 @@ export function SiteFooter({ config, language }: ChromeProps) {
       smallprint={
         <>
           <span>
-            © {new Date().getFullYear()} {config.brandName}. {strings.footerEstimate}
+            © {new Date().getFullYear()} {config.brandName}.
           </span>
           {config.footerNote ? <span>{config.footerNote}</span> : null}
         </>

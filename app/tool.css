@@ -10,6 +10,8 @@
 
 .score-drop {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-control, var(--radius, 8px));
   background: var(--surface);
@@ -23,8 +25,9 @@
 .score-text {
   display: block;
   width: 100%;
+  flex: 1 1 auto;
   min-height: 15rem;
-  max-height: 36vh;
+  max-height: none;
   padding: var(--space-m) var(--space-m) var(--space-m) 3.4rem;
   border: 0;
   background:
@@ -60,7 +63,10 @@
 .score-drop:not([data-ready]) .score-btn-file:active { background: var(--accent-soft); color: var(--text); }
 .score-drop:not([data-ready]) .score-btn-file:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .score-file-row {
+  position: relative;
   display: flex;
+  flex: none;
+  border-top: 1px solid var(--line);
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-2xs) var(--space-s);
@@ -218,3 +224,7 @@
   .score-result[data-enter] { animation: none; }
   .score-progress > span, .score-mix-human { transition: none; }
 }
+
+/* The paste box keeps its own height: no inherited stretch or resize grows it over the file row. */
+.score-text { block-size: auto; height: auto; align-self: stretch; flex: 0 0 auto; }
+.score-file-row { z-index: 1; }

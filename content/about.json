@@ -14,27 +14,27 @@
     {
       "id": "who-it-is-for",
       "title": "Who it is for",
-      "body": "Students and other academic writers with a finished English draft and a nagging question: does this read as AI-written? The [free check](/) gives an estimated answer in seconds, with no sign-up."
+      "body": "Students and other academic writers with a finished English draft and a nagging question: does this read as AI-written? The [free check](/) gives an estimated answer in seconds, with no sign-up, and your text stays on your device."
     },
     {
       "id": "how-it-works",
       "title": "How the tool works",
-      "body": "You paste your text. The reading runs in your browser, on your own device, and your text is never uploaded. It returns an estimated AI-likelihood percentage and, for each paragraph, a risk level with the reason behind it.",
+      "body": "You paste your text and press Check this text. The reading runs in your browser, on your own device, and your text is never uploaded. It returns an estimated AI-likelihood percentage, a Human/AI mix bar, and for each paragraph a High, Medium or Low risk level with the named reason behind it. You can copy the report as text; there is no file to download.",
       "items": [
         {
           "title": "The free score",
-          "body": "Looks at sentence rhythm, word choice and structure, and treats the result as an estimate, not a measurement."
+          "body": "A rule set fitted on examples of AI-generated and human writing looks at sentence rhythm, word choice and structure. Under 40 words it says the result is low confidence. The percentage is an estimate, not a measurement."
         },
         {
           "title": "Paid suggestions",
-          "body": "Each suggestion set rewrites one high-risk paragraph. This step uses a stronger cloud model, so that paragraph is sent to the site's server. See [pricing](/pricing/)."
+          "body": "Each suggestion set rewrites one high-risk paragraph. This step uses a stronger cloud model, so that paragraph is sent to the site's server. Paid plans are not on sale yet; see [pricing](/pricing/)."
         }
       ]
     },
     {
       "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "AI Detector is not affiliated with Turnitin and does not produce a Turnitin score. [What that score means](/turnitin-ai-score-explained/) is explained separately.",
+      "body": "AI Detector is not affiliated with Turnitin and does not produce a Turnitin score. [What that score means](/turnitin-ai-score-explained/) is explained separately. Questions about a result or your text reach the owner through the [contact form](/contact/).",
       "items": [
         {
           "title": "It does not judge you",

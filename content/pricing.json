@@ -10,43 +10,21 @@
       "primary": false
     },
     {
-      "label": "Start Pro for $4.99",
+      "label": "Pro: coming soon",
       "href": "/pricing/#plans",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": false
     },
     {
-      "label": "Get Pro yearly",
+      "label": "Plus: coming soon",
       "href": "/pricing/#plans",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Plus",
-      "href": "/pricing/#plans",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Plus yearly",
-      "href": "/pricing/#plans",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus-yearly",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "Start free and upgrade when you want suggestions for rewriting. Billing opens on monthly prices; switch to yearly to save.",
+      "body": "Start free. Paid plans are not on sale yet: sales are paused, so nothing can be bought today. The prices below are what the plans will cost when billing opens.",
       "items": [
         {
           "title": "Free",
@@ -90,9 +68,8 @@
               "None",
               "200",
               "200",
-              "600"
-            ],
-            "status": "working"
+              "200"
+            ]
           },
           {
             "cells": [
@@ -101,8 +78,7 @@
               "With purchase",
               "With purchase",
               "With purchase"
-            ],
-            "status": "working"
+            ]
           },
           {
             "cells": [
@@ -111,8 +87,7 @@
               "$4.99 for new customers",
               "Not offered",
               "Not offered"
-            ],
-            "status": "working"
+            ]
           },
           {
             "cells": [
@@ -120,9 +95,8 @@
               "—",
               "Monthly",
               "Once a year",
-              "Monthly"
-            ],
-            "status": "working"
+              "Once a year"
+            ]
           }
         ]
       }

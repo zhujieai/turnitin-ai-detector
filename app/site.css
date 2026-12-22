@@ -104,6 +104,10 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 .pricing-page h1 { font-size: var(--text-5); }
 @media (min-width: 60rem) {
   .pricing-page .ss-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Plan cards are a surface, not an outline: one tone step from the page. */
+  .pricing-page .ss-plan { border-color: transparent; background: var(--surface-sunken); box-shadow: none; }
+  .pricing-page .ss-plan[data-featured] { background: var(--surface); border-color: var(--accent); }
+  .score-actions .ss-primary { inline-size: 100%; }
 }
 .pricing-page .site-table { margin: 0; }
 
@@ -158,3 +162,42 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 
 /* Jump targets (the home page's score guide and start): no height, on the page's own column like the blocks after them. */
 .ss-anchor { grid-column: full; inline-size: 0; block-size: 0; overflow: hidden; }
+/* Guide: the score ranges as one drawn scale (0 to 100) over the table. */
+.score-scale { margin: 0 0 var(--space-m); display: grid; gap: var(--space-2xs); }
+.score-scale-bar { display: flex; block-size: 1.25rem; border-radius: var(--radius-s); overflow: hidden; }
+.score-scale-bar > span { display: block; }
+.score-scale-bar > span + span { border-inline-start: 2px solid var(--background); }
+.score-scale [data-band="0"] { background: color-mix(in srgb, var(--accent) 12%, var(--background)); }
+.score-scale [data-band="1"] { background: color-mix(in srgb, var(--accent) 30%, var(--background)); }
+.score-scale [data-band="2"] { background: color-mix(in srgb, var(--accent) 50%, var(--background)); }
+.score-scale [data-band="3"] { background: color-mix(in srgb, var(--accent) 75%, var(--background)); }
+.score-scale [data-band="4"] { background: var(--accent); }
+.score-scale-legend { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-s); margin: 0; padding: 0; list-style: none; font-size: var(--text-s); color: var(--text); }
+.score-scale-legend li { display: flex; align-items: center; gap: var(--space-3xs); font-variant-numeric: tabular-nums; }
+.score-scale-chip { inline-size: 0.9em; block-size: 0.9em; border-radius: var(--radius-3xs); border: 1px solid var(--line-strong); }
+.score-scale figcaption { margin-block-start: var(--space-2xs); font-size: var(--text-s); color: var(--text-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .score-scale-bar > span { animation: score-scale-in 420ms ease-out both; }
+  .score-scale-bar > span:nth-child(2) { animation-delay: 60ms; }
+  .score-scale-bar > span:nth-child(3) { animation-delay: 120ms; }
+  .score-scale-bar > span:nth-child(4) { animation-delay: 180ms; }
+  .score-scale-bar > span:nth-child(5) { animation-delay: 240ms; }
+  @keyframes score-scale-in { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+@media (max-width: 640px) { .score-scale-legend { display: grid; grid-template-columns: 1fr 1fr; } }
+
+/* contact: the form and its aside share one content row */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-xl); align-items: start; }
+@media (max-width: 760px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+.contact-form { max-width: none; }
+.contact-form label > span { font-size: var(--step--1); font-weight: 600; }
+
+/* The kit's page index: the same small-print as the rest of the site, no tracked caps, no rule line. */
+.ss-index-label { letter-spacing: 0; text-transform: none; font-weight: 600; font-size: var(--step--1); }
+.ss-index-list { border-inline-start: 0; }
+.ss-index-list a { padding-inline-start: 0; border-inline-start: 0; }
+.ss-index-list a:hover, .ss-index-list a[aria-current] { text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* About: a section title reads as a title, with more room above it than below. */
+.about-page section > :is(h2, h3) { font-size: var(--step-3); line-height: 1.15; margin-block: var(--space-l) var(--space-s); text-wrap: balance; }
+.about-page section > p { margin-block-start: var(--space-s); }

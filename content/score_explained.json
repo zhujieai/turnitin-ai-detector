@@ -19,7 +19,7 @@
     {
       "id": "what-the-score-means",
       "title": "What the score means",
-      "body": "Turnitin groups the sentences it judges AI-generated and reports how much of the paper they cover. Below one in five, it shows no highlighted text at all; above that, a star rating tells you the range.",
+      "body": "Turnitin groups the sentences it judges AI-generated and reports how much of the paper they cover. Below one in five, it shows no highlighted text at all; above that, a star rating tells you the range. This site's check answers a different question: it estimates, for the text you paste, how much of it reads as AI-like and marks each paragraph High, Medium or Low risk with the reason.",
       "table": {
         "caption": "Turnitin's ranges and what to do about each",
         "columns": [
@@ -74,34 +74,29 @@
     {
       "id": "why-results-differ",
       "title": "Why results differ",
-      "body": "The same essay can score 10% in one checker and 60% in another. Each result answers a slightly different question.",
+      "body": "The same essay can score 10% in one checker and 60% in another. Each result answers a slightly different question, and this site's estimate is built to be read beside a real Turnitin report, not in place of one.",
       "items": [
         {
           "title": "Each detector learned differently",
-          "body": "Turnitin's detector and any independent checker, including this one, were trained on different examples of AI-generated and human-written text, so they draw the line in different places."
+          "body": "Turnitin's detector and this site's rule set were fitted on different examples of AI-generated and human-written text, so they draw the line in different places. A 35% here is not a prediction of 35% there."
         },
         {
           "title": "Short drafts swing more",
-          "body": "A low word count gives little to go on. Adding or cutting a few paragraphs can move the number more than a real change in how the paper was written."
+          "body": "The check reads each sentence's rhythm, word choice and structure. Under 40 words it says so and marks the result low confidence, because there is too little to judge."
         },
         {
           "title": "Quotes and references are treated differently",
-          "body": "Turnitin leaves quoted and referenced material out of its score. A checker that counts them will read higher."
+          "body": "Turnitin leaves quoted and referenced material out of its score. This check reads everything you paste, so a draft heavy with quotations reads higher here."
         },
         {
           "title": "Small edits change the pattern",
-          "body": "Rewriting one opening sentence per paragraph can lower a score, because detectors read rhythm and phrasing rather than who typed the words."
+          "body": "Rewriting one opening sentence per paragraph can lower a score, because detectors read rhythm and phrasing rather than who typed the words. That is why the check names the reason beside each flagged paragraph: the stock phrasing, the connective openers, the rule-of-three lists."
         },
         {
           "title": "Human-written text can score high",
           "body": "Writing that is very polished, general or evenly paced can look machine-made. A high score is a reason to revise, not proof of misconduct."
         }
       ]
-    },
-    {
-      "id": "closing",
-      "title": "See where your draft stands",
-      "body": "[Run the free check](/) and read your paragraphs one risk level at a time."
     }
   ],
   "faq": [
@@ -111,7 +106,7 @@
     },
     {
       "question": "Is the score for the whole paper or for each sentence?",
-      "answer": "For the paper as a whole. Turnitin's percentage is the share of the paper covered by the passages it judges AI-generated. The highlighting shows where those passages are, but the detector does not label every sentence separately."
+      "answer": "For the paper as a whole. Turnitin's percentage is the share of the paper covered by the passages it judges AI-generated. The highlighting shows where those passages are, but the detector does not label every sentence separately. This site's check gives the whole-text percentage and a risk level for each paragraph."
     },
     {
       "question": "Why did my score drop after I rewrote only a little?",
@@ -119,7 +114,7 @@
     },
     {
       "question": "Does Turnitin score images, code or other languages?",
-      "answer": "Its AI score covers English prose only. Images, and writing that is not in English, are not given an AI percentage, so a paper mixing languages may be scored on part of its content."
+      "answer": "Its AI score covers English prose only. Images, and writing that is not in English, are not given an AI percentage, so a paper mixing languages may be scored on part of its content. This site's check also reads English only."
     }
   ],
   "schema": {
