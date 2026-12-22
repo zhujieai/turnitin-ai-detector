@@ -6,6 +6,7 @@ import { fileToText, FREE_WORD_LIMIT, scoreDocument, scoreWithModel, type ModelS
 import type { ScoreResult } from "@/lib/detector";
 import type { UiStrings, UiStringKey } from "@/lib/ui-strings";
 import { fill } from "@/lib/ui-strings";
+import { SAMPLE_CREDIT, SAMPLE_TEXT } from "@/lib/sample-passage";
 
 const FILE_LIMIT = 8 * 1024 * 1024;
 const MODEL_BUDGET_MS = 45_000;
@@ -172,6 +173,16 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
     void onFile(event.dataTransfer.files?.[0]);
   };
 
+  const onSample = () => {
+    live.current += 1;
+    setText(SAMPLE_TEXT);
+    setFileName("");
+    setResult(null);
+    setMessage("");
+    setErrorCode(undefined);
+    setPhase("idle");
+  };
+
   const onClear = () => {
     live.current += 1;
     setText("");
@@ -183,7 +194,18 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
   };
 
   const onCopy = async () => {
-    try { await navigator.clipboard.writeText(report); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
+    // Clipboard API first; a browser that refuses it (no permission, an insecure context) gets the selection fallback.
+    let ok = false;
+    try { await navigator.clipboard.writeText(report); ok = true; } catch { ok = false; }
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = report; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      ta.remove();
+    }
+    setCopied(ok);
+    if (ok) setTimeout(() => setCopied(false), 1800);
   };
 
   const onDownload = () => {
@@ -228,8 +250,9 @@ export default function ScoreTool({ strings, defaultText = "" }: { strings: UiSt
           <button type="button" className="score-btn-file" onClick={() => fileInput.current?.click()}>{strings.toolChooseFile}</button>
           <input ref={fileInput} type="file" aria-label={strings.toolChooseFile} accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" className="score-file" data-tool-input="file" onChange={(e) => void onFile(e.target.files?.[0])} />
           <span className="score-drop-hint">{fileName || fill(strings.toolDropHint, { limit: "8 MB" })}</span>
-          {text ? <button type="button" className="score-link" onClick={onClear} aria-label={strings.toolClearLabel}>{strings.toolClear}</button> : null}
+          {text ? <button type="button" className="score-link" onClick={onClear} aria-label={strings.toolClearLabel}>{strings.toolClear}</button> : <button type="button" className="score-link score-sample" data-shipsite-example onClick={onSample}>{strings.toolTrySample}</button>}
         </div>
+        <p className="score-credit" data-shipsite-example-credit>{strings.toolSampleCredit}</p>
       </div>
       {phase === "error" ? (
         <p className="score-error" role="alert" data-error={errorCode}>

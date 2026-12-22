@@ -228,3 +228,5 @@
 /* The paste box keeps its own height: no inherited stretch or resize grows it over the file row. */
 .score-text { block-size: auto; height: auto; align-self: stretch; flex: 0 0 auto; }
 .score-file-row { z-index: 1; }
+
+.score-credit { margin: var(--space-3xs) 0 0; font-size: var(--step--1); color: var(--text-muted); }

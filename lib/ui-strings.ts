@@ -24,6 +24,8 @@ const primary = {
   toolUnsupported: "This file type can't be read. Use a PDF or a TXT file.",
   toolReadFailed: "This file could not be opened. If it is a scanned PDF, paste its text instead.",
   toolLoaded: "{name} loaded into the paste field.",
+  toolTrySample: "Try a sample passage",
+  toolSampleCredit: "Sample text: O. Henry, The Gift of the Magi (1906), from Project Gutenberg, public domain in the United States.",
   toolNeedText: "Paste your draft first",
   toolStart: "Check this text",
   toolChecking: "Checking…",
