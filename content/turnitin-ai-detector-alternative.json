@@ -1,0 +1,153 @@
+{
+  "title": "Free Turnitin AI Detector Alternative: Check Your Draft Now",
+  "description": "A free Turnitin AI detector alternative: no school account, paste your English draft and see an estimated AI score with a risk level and reason for each paragraph.",
+  "h1": "A Free Turnitin AI Detector Alternative You Can Use Right Now",
+  "heroText": "You do not need your school's Turnitin login to check a draft before you submit. Paste your English text into the checker below and it runs in your browser, returning an estimated AI percentage plus a High, Medium or Low risk level and a reason for each paragraph. No sign-up, no upload.",
+  "ctas": [
+    {
+      "label": "Check my draft free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "What each score range means",
+      "href": "/turnitin-ai-score-explained/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-turnitin-ai-detector-alternative",
+      "title": "A free Turnitin AI detector alternative",
+      "body": "If you searched for a way to check your essay before your school runs it through Turnitin, you were probably looking for three things this page delivers.",
+      "items": [
+        {
+          "title": "No school account",
+          "body": "Turnitin's AI report is only available through an institution. This check sits on an open page: you arrive, you paste, you see a result."
+        },
+        {
+          "title": "Free",
+          "body": "The check costs nothing to run and asks for nothing in return — no email, no trial card, no registration form."
+        },
+        {
+          "title": "Paragraph-level results immediately",
+          "body": "Alongside the overall estimated percentage, every paragraph is labelled High, Medium or Low risk with the reason it was flagged, so you know where to revise. Everything runs in your browser; the text you paste is not uploaded anywhere."
+        }
+      ]
+    },
+    {
+      "id": "what-a-real-alternative-has-to-do",
+      "title": "What a real alternative has to do",
+      "body": "Plenty of pages call themselves a Turnitin alternative without doing the job. Four requirements decide whether one is worth your time.",
+      "items": [
+        {
+          "title": "Works without institutional access",
+          "body": "No sign-up and no school credentials. If a tool gates the result behind a login, it fails the job you came for."
+        },
+        {
+          "title": "Costs nothing to try",
+          "body": "You should be able to run a real draft through it and see a real result before any question of paying arises."
+        },
+        {
+          "title": "Shows which paragraphs look AI-written and why",
+          "body": "A single number tells you nothing actionable. This check marks each paragraph's risk level and names the pattern behind it — the stock phrasing, the connective openers — with sentence-level highlights inside the flagged text."
+        },
+        {
+          "title": "Is honest that the number is an estimate",
+          "body": "No independent checker reproduces Turnitin's exact figure. Every score here carries the word 'estimate' because that is what it is: a reading of your text's patterns, not a prediction of the official report."
+        }
+      ]
+    },
+    {
+      "id": "this-check-vs-turnitin",
+      "title": "This check vs Turnitin's own report",
+      "body": "The two answer related but different questions. Here is how they sit side by side.",
+      "items": [
+        {
+          "title": "Access",
+          "body": "Turnitin: an institutional account, reached through your school's submission system. This check: an open page anyone can load."
+        },
+        {
+          "title": "Cost",
+          "body": "Turnitin is licensed to institutions, not sold to students directly; this check is free to run on the page, with no account required."
+        },
+        {
+          "title": "Output",
+          "body": "Turnitin: an official AI report your school acts on, with flagged passages underlined. This check: an estimated AI percentage for the whole text, plus a per-paragraph risk level, the reason for each, and a word count so you can see the check read your full draft."
+        },
+        {
+          "title": "Standing",
+          "body": "Turnitin's report is what your school sees. This estimate is a practice run before that, so nothing on submission day surprises you."
+        }
+      ]
+    },
+    {
+      "id": "where-it-is-honestly-weaker",
+      "title": "Where it is honestly weaker",
+      "body": "This check has real limits, and you should know them before you trust the number.",
+      "items": [
+        {
+          "title": "A detector accuracy ceiling",
+          "body": "AI detection is an inexact reading of writing patterns, and this check is bound by the same ceiling as every detector, Turnitin included."
+        },
+        {
+          "title": "False positives on human-written text",
+          "body": "Very polished, general or evenly paced writing can read as machine-made. A high estimate is a reason to revise, not proof of anything."
+        },
+        {
+          "title": "Mixed and AI-refined texts are hardest",
+          "body": "Drafts that combine your own writing with AI-assisted passages or AI-polished edits are the least reliable to classify, and results on them swing more."
+        },
+        {
+          "title": "English only",
+          "body": "The check reads English prose. Other languages, code and images are not scored."
+        },
+        {
+          "title": "No official standing and no promise",
+          "body": "This site is independent, is not affiliated with Turnitin, holds no standing with any school, and makes no promise about the real Turnitin result. What you get is an honest estimate to guide revision — and the [score explained page](/turnitin-ai-score-explained/) tells you what each range means."
+        }
+      ]
+    },
+    {
+      "id": "try-it-on-your-draft",
+      "title": "Try it on your draft",
+      "body": "The whole cycle takes one sitting, and nothing leaves your device.",
+      "items": [
+        {
+          "title": "1. Paste your full English text",
+          "body": "Copy the complete draft, not an excerpt — the estimate covers exactly what you paste, and short texts get a low-confidence note rather than a firm reading."
+        },
+        {
+          "title": "2. Read the overall estimated percentage",
+          "body": "It appears at the top of the result, always labelled as an estimate."
+        },
+        {
+          "title": "3. Open each flagged paragraph",
+          "body": "Each one shows a risk level, the reason it was flagged, and sentence-level highlights of the patterns that triggered it."
+        },
+        {
+          "title": "4. Revise and re-run",
+          "body": "Rewrite the flagged paragraphs in your own reasoning, then run the check again. Re-running scores the text afresh on your device, so you can watch the estimate move as you edit — the one thing a single Turnitin report can never show you."
+        }
+      ]
+    },
+    {
+      "id": "read-your-result",
+      "title": "Read your result",
+      "body": "A result is a map for revision, not a grade. Start from the paragraph with the highest risk, fix the pattern the reason names, and re-run. If the overall estimate stays high while most paragraphs read Low, look at your opening sentences and connectives — detectors weight rhythm and phrasing heavily. For what each range means in Turnitin's own terms, see the [score explained page](/turnitin-ai-score-explained/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will my school see that I used this checker?",
+      "answer": "No. The check runs entirely in your browser and the text you paste is not uploaded, so there is no record anywhere for a school to find."
+    },
+    {
+      "question": "Can I use this if my essay is not in English?",
+      "answer": "Not yet. The check reads English prose only. Other languages, code and images are not scored."
+    },
+    {
+      "question": "Why did my estimate change when I re-ran the same text?",
+      "answer": "Re-running scores the text afresh on your device each time. If your draft changed even slightly between runs, the estimate moves with it; an unchanged paste on the same device returns the same reading."
+    }
+  ]
+}

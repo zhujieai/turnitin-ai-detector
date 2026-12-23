@@ -74,7 +74,7 @@
     {
       "id": "why-results-differ",
       "title": "Why results differ",
-      "body": "The same essay can score 10% in one checker and 60% in another. Each result answers a slightly different question, and this site's estimate is built to be read beside a real Turnitin report, not in place of one.",
+      "body": "The same essay can score 10% in one checker and 60% in another. Each result answers a slightly different question, and this site's estimate is built to be read beside a real Turnitin report, not in place of one. For a side-by-side look at what each report gives you, see the [free Turnitin AI detector alternative](/turnitin-ai-detector-alternative/).",
       "items": [
         {
           "title": "Each detector learned differently",

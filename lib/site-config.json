@@ -268,6 +268,17 @@
       "copyContractRef": "copy:390a4ffd638267a4f73ff645df7b5cd3fc519e3470444de0c4100bb90b2e104e",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/turnitin-ai-detector-alternative/",
+      "contentKey": "turnitin-ai-detector-alternative",
+      "role": "compare",
+      "title": "Free Turnitin AI Detector Alternative: Check Your Draft Now",
+      "description": "A free Turnitin AI detector alternative: no school account, paste your English draft and see an estimated AI score with a risk level and reason for each paragraph.",
+      "index": true,
+      "navLabel": "Turnitin alternative",
+      "lastModified": "2026-12-23",
+      "canonical": "/turnitin-ai-detector-alternative/"
     }
   ],
   "nav": [
@@ -282,6 +293,10 @@
     {
       "label": "AI Score Explained",
       "href": "/turnitin-ai-score-explained/"
+    },
+    {
+      "label": "Turnitin alternative",
+      "href": "/turnitin-ai-detector-alternative/"
     }
   ],
   "navGroups": [],
@@ -912,6 +927,10 @@
         {
           "label": "AI Score Explained",
           "href": "/turnitin-ai-score-explained/"
+        },
+        {
+          "label": "Turnitin alternative",
+          "href": "/turnitin-ai-detector-alternative/"
         },
         {
           "label": "Pricing",

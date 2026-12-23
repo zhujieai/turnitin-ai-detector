@@ -13,6 +13,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import AboutPage from "./AboutPage";
 import AiScoreExplainedPage from "./AiScoreExplainedPage";
+import TurnitinAlternativePage from "./TurnitinAlternativePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/about/": AboutPage,
   "/turnitin-ai-score-explained/": AiScoreExplainedPage,
+  "/turnitin-ai-detector-alternative/": TurnitinAlternativePage,
 };
 

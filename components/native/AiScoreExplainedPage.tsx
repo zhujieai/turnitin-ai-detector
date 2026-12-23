@@ -81,6 +81,7 @@ export default function AiScoreExplainedPage({ content, config }: NativeRoutePro
             {String(section.id) === "closing" ? (
               <p className="about-ctas">
                 <a className="ss-primary" href="/#tool" data-shipsite-cta data-shipsite-moment="page">{strings.toolStart}</a>
+                <a className="ss-secondary" href="/turnitin-ai-detector-alternative/">How this free checker compares with Turnitin's report</a>
               </p>
             ) : null}
           </Section>
