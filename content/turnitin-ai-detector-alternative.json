@@ -143,7 +143,7 @@
     },
     {
       "question": "Can I use this if my essay is not in English?",
-      "answer": "Not yet. The check reads English prose only. Other languages, code and images are not scored."
+      "answer": "Not yet. If your draft mixes English with another language, paste the English passages as their own check and treat the rest as unscored. A code or image file is never read, so type or paste the text you want scored into the box."
     },
     {
       "question": "Why did my estimate change when I re-ran the same text?",
