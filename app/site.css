@@ -202,3 +202,6 @@ a { color: var(--secondary-ink); text-decoration-thickness: 1px; text-underline-
 /* About: a section title reads as a title, with more room above it than below. */
 .about-page section > :is(h2, h3) { font-size: var(--step-3); line-height: 1.15; margin-block: var(--space-l) var(--space-s); text-wrap: balance; }
 .about-page section > p { margin-block-start: var(--space-s); }
+.attributed-figure { margin: var(--space-l) 0 0; max-width: 720px; }
+.attributed-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.attributed-figure figcaption { margin-top: 12px; font-size: 0.85rem; color: var(--text-muted); }

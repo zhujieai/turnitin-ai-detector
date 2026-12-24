@@ -1,5 +1,5 @@
 {
-  "title": "Turnitin AI Score Explained: What Each Range Means | AI Detector",
+  "title": "What Does Turnitin AI Score Mean? Each Range Explained | AI Detector",
   "description": "What Turnitin's AI score and its asterisk ranges mean, why the same draft scores differently, and how to read your result before you submit.",
   "h1": "Turnitin AI score explained",
   "heroText": "Turnitin's AI score is the percentage of your paper that its detector judges to be AI-generated text, and the parts it flags are underlined in the report. It is a reading of the writing, not a verdict on you. [Check your draft free](/) to see how yours looks first.",
@@ -19,7 +19,7 @@
     {
       "id": "what-the-score-means",
       "title": "What the score means",
-      "body": "Turnitin groups the sentences it judges AI-generated and reports how much of the paper they cover. Below one in five, it shows no highlighted text at all; above that, a star rating tells you the range. This site's check answers a different question: it estimates, for the text you paste, how much of it reads as AI-like and marks each paragraph High, Medium or Low risk with the reason.",
+      "body": "Turnitin groups the sentences it judges AI-generated and reports how much of the paper they cover, as [Turnitin's own overview of its AI writing detection](https://www.turnitin.com/solutions/topics/ai-writing) describes. Below one in five, it shows no highlighted text at all; above that, a star rating tells you the range. This site's check answers a different question: it estimates, for the text you paste, how much of it reads as AI-like and marks each paragraph High, Medium or Low risk with the reason.",
       "table": {
         "caption": "Turnitin's ranges and what to do about each",
         "columns": [
@@ -74,7 +74,7 @@
     {
       "id": "why-results-differ",
       "title": "Why results differ",
-      "body": "The same essay can score 10% in one checker and 60% in another. Each result answers a slightly different question, and this site's estimate is built to be read beside a real Turnitin report, not in place of one. For a side-by-side look at what each report gives you, see the [free Turnitin AI detector alternative](/turnitin-ai-detector-alternative/).",
+      "body": "If you searched for what does Turnitin AI score mean, the one-line answer is the share of your paper the model judges AI-generated; the scale above adds that no asterisk is shown at all below 20%. An essay can score 10% in one checker and 60% in another. Each result answers a slightly different question, and this site's estimate is built to be read beside a real Turnitin report, not in place of one. For a side-by-side look at what each report gives you, see the [free Turnitin AI detector alternative](/turnitin-ai-detector-alternative/).",
       "items": [
         {
           "title": "Each detector learned differently",
@@ -82,7 +82,7 @@
         },
         {
           "title": "Short drafts swing more",
-          "body": "The check reads each sentence's rhythm, word choice and structure. Under 40 words it says so and marks the result low confidence, because there is too little to judge."
+          "body": "The check reads each sentence's rhythm, word choice and structure."
         },
         {
           "title": "Quotes and references are treated differently",
@@ -101,7 +101,7 @@
     {
       "id": "worked-example",
       "title": "A worked example: one short draft, read paragraph by paragraph",
-      "body": "The free checker on this site is the quickest way to see what a Turnitin AI score meaning looks like in practice, without waiting for a class report. Paste English text and press Check this text. You get a whole-text estimate as a percentage, a High, Medium or Low risk level for each paragraph, and a short reason beside each one. Results appear under the tool, not in a pop-up or an email. A very short draft, under 40 words, is marked low confidence because there is too little to judge.\n\nHere is the checker's own editable example: the opening of O. Henry's \"The Gift of the Magi\" (1906, public domain), split into four short excerpts. The risk labels below are the levels the check returns on each excerpt.\n\nAll four excerpts come out Medium, and one level across a short sample is normal: a paragraph of about twenty words gives the check little to weigh, so every whole-text estimate above is also marked low confidence. On a full paper the levels spread out, and that is when the reason beside each paragraph earns its keep.\n\nThe fix for a flagged paragraph is the same either way: rewrite it with your own reasoning and specific evidence from your own study, then paste it back to re-check. A level that refuses to move after that is the case to treat as a possible Turnitin AI false positive rather than a fact about your writing. [Paste a draft into the free checker](/#tool).",
+      "body": "The free checker on this site is the quickest way to see what a Turnitin AI score meaning looks like in practice, without waiting for a class report. Paste English text and press Check this text. You get a whole-text estimate as a percentage, a High, Medium or Low risk level for each paragraph, and a short reason beside each one. Results appear under the tool, not in a pop-up or an email. A very short draft, under 40 words, is marked low confidence because there is too little to judge.\n\nHere is the checker's own editable example: the opening of O. Henry's \"The Gift of the Magi\" (1906, public domain), split into four short excerpts. The risk labels below are the levels the check returns on each excerpt.\n\nAll four excerpts come out Medium, and one level across a short sample is normal: a paragraph of about twenty words gives the check little to weigh, so every whole-text estimate above is also marked low confidence. On a full paper the levels spread out, and that is when the reason beside each paragraph earns its keep.\n\nThe fix for a flagged paragraph is the same either way: rewrite it with your own reasoning and specific evidence from your own study, then paste it back to re-check. A level that refuses to move after that is the case to treat as a possible Turnitin AI false positive rather than a fact about your writing. [Paste a draft into the free checker](/#tool). [Turnitin's guidance for students on AI false positives](https://www.turnitin.com/papers/ai-conversations-handling-false-positives-for-students) explains what to do next.",
       "items": [
         {
           "title": "Paragraph 1 — Medium risk",
@@ -109,7 +109,7 @@
         },
         {
           "title": "Paragraph 2 — Medium risk",
-          "body": "\"Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas.\" How to read it: naming Della and repeating the sum reads as human, yet the sentences fall into an even rhythm of three short beats, so the check gives the rule-of-three reason and Medium."
+          "body": "\"Three times Della counted it. And the next day would be Christmas.\" How to read it: naming Della reads as human, yet the sentences fall into an even rhythm of three short beats, so the check gives the rule-of-three reason and Medium."
         },
         {
           "title": "Paragraph 3 — Medium risk",
@@ -143,6 +143,11 @@
           "body": "The check reads English only, as Turnitin's AI score does. A mixed-language draft is scored on its English part alone, so check the paper in the language it was written, with a tool built for that language."
         }
       ]
+    },
+    {
+      "id": "closing",
+      "title": "See where your draft stands",
+      "body": "[Run the free check](/#tool) and read your paragraphs one risk level at a time."
     }
   ],
   "faq": [
