@@ -48,6 +48,7 @@ export default function AiScoreExplainedPage({ content, config }: NativeRoutePro
     | { caption?: string; columns?: string[]; rows?: { cells: string[] }[] }
     | null;
   const faq = content.faq ?? [];
+  const faqNote = (content as { faqNote?: string }).faqNote;
   const updated = typeof content.dateModified === "string" ? content.dateModified : (config.routes.find((route) => route.path === "/turnitin-ai-score-explained/")?.lastModified ?? "");
   const updatedDate = updated ? new Date(`${updated}T00:00:00Z`) : null;
   const updatedLabel = updatedDate && !Number.isNaN(updatedDate.getTime())
@@ -90,6 +91,7 @@ export default function AiScoreExplainedPage({ content, config }: NativeRoutePro
         {faq.length ? (
           <Section id="faq" title={((content as { faqTitle?: string }).faqTitle ?? strings.faqTitle)} className="guide-faq">
             <Faq items={faq as { question: string; answer: string }[]} />
+            {faqNote ? <p>{inline(faqNote)}</p> : null}
           </Section>
         ) : null}
       </main>

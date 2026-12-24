@@ -97,20 +97,58 @@
           "body": "Writing that is very polished, general or evenly paced can look machine-made. A high score is a reason to revise, not proof of misconduct."
         }
       ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one short draft, read paragraph by paragraph",
+      "body": "The free checker on this site is the quickest way to see what a Turnitin AI score meaning looks like in practice, without waiting for a class report. Paste English text and press Check this text. You get a whole-text estimate as a percentage, a High, Medium or Low risk level for each paragraph, and a short reason beside each one. Results appear under the tool, not in a pop-up or an email. A very short draft, under 40 words, is marked low confidence because there is too little to judge.\n\nHere is the checker's own editable example: the opening of O. Henry's \"The Gift of the Magi\" (1906, public domain), split into four short excerpts. The risk labels below are the levels the check returns on each excerpt.\n\nAll four excerpts come out Medium, and one level across a short sample is normal: a paragraph of about twenty words gives the check little to weigh, so every whole-text estimate above is also marked low confidence. On a full paper the levels spread out, and that is when the reason beside each paragraph earns its keep.\n\nThe fix for a flagged paragraph is the same either way: rewrite it with your own reasoning and specific evidence from your own study, then paste it back to re-check. A level that refuses to move after that is the case to treat as a possible Turnitin AI false positive rather than a fact about your writing. [Paste a draft into the free checker](/#tool).",
+      "items": [
+        {
+          "title": "Paragraph 1 — Medium risk",
+          "body": "\"One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies.\" How to read it: the short fragments and the exact sum are the kind of concrete, named detail that reads as human, but the closing sentence lands on a three-beat list, and that rule-of-three reason is what tips it to Medium."
+        },
+        {
+          "title": "Paragraph 2 — Medium risk",
+          "body": "\"Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas.\" How to read it: naming Della and repeating the sum reads as human, yet the sentences fall into an even rhythm of three short beats, so the check gives the rule-of-three reason and Medium."
+        },
+        {
+          "title": "Paragraph 3 — Medium risk",
+          "body": "\"There was clearly nothing to do but flop down on the shabby little couch and howl. So Della did it.\" How to read it: the line opens with an empty phrase (\"There was clearly nothing to do but\") that AI-like text overuses. The voice of \"So Della did it\" pulls the other way, and the paragraph settles in the middle on the rule-of-three reason."
+        },
+        {
+          "title": "Paragraph 4 — Medium risk",
+          "body": "\"While the mistress of the home is gradually subsiding from the first stage to the second, take a look at the home. A furnished flat at $8 per week.\" How to read it: a long, evenly built sentence that opens with the stock connective \"While\" and carries no specific detail is the shape the check treats as AI-like, so it reads Medium rather than Low."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the score looks wrong",
+      "body": "A result that does not match what you know about your draft usually has one of four causes. Each is about what the check could read, not about how much of the work is yours.",
+      "items": [
+        {
+          "title": "A very short draft",
+          "body": "Under 40 words the check marks the result low confidence and the level can swing widely. Add more of the paper and run it again before you draw any conclusion."
+        },
+        {
+          "title": "Images and PDFs",
+          "body": "The check reads pasted text, not pictures. A scanned page, a screenshot or an image-only PDF contributes nothing, so paste the text itself."
+        },
+        {
+          "title": "Code, citations and quotations",
+          "body": "This check reads everything you paste, while Turnitin leaves quoted and referenced material out of its score. A draft heavy with quotations therefore reads higher here. Remove them and re-run to compare like with like."
+        },
+        {
+          "title": "Non-English text",
+          "body": "The check reads English only, as Turnitin's AI score does. A mixed-language draft is scored on its English part alone, so check the paper in the language it was written, with a tool built for that language."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "Does Turnitin show an AI percentage below 20%?",
       "answer": "It reports the percentage, but it does not highlight any sentences below 20%. A paper at 15% is shown as 15% with no underlined text. Schools that set a threshold usually act on the highlighted passages rather than on the number alone."
-    },
-    {
-      "question": "Is the score for the whole paper or for each sentence?",
-      "answer": "For the paper as a whole. Turnitin's percentage is the share of the paper covered by the passages it judges AI-generated. The highlighting shows where those passages are, but the detector does not label every sentence separately. This site's check gives the whole-text percentage and a risk level for each paragraph."
-    },
-    {
-      "question": "Why did my score drop after I rewrote only a little?",
-      "answer": "Detectors read how sentences are built: their length, rhythm and word choice. Changing the shape of a few paragraphs changes those patterns across the paper. That is also why a score is a guide for revision and not a measure of how much of the work is yours."
     },
     {
       "question": "Does Turnitin score images, code or other languages?",
@@ -146,22 +184,6 @@
           },
           {
             "@type": "Question",
-            "name": "Is the score for the whole paper or for each sentence?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For the paper as a whole. Turnitin's percentage is the share of the paper covered by the passages it judges AI-generated. The highlighting shows where those passages are, but the detector does not label every sentence separately."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why did my score drop after I rewrote only a little?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Detectors read how sentences are built: their length, rhythm and word choice. Changing the shape of a few paragraphs changes those patterns across the paper. That is also why a score is a guide for revision and not a measure of how much of the work is yours."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "Does Turnitin score images, code or other languages?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -171,5 +193,6 @@
         ]
       }
     ]
-  }
+  },
+  "faqNote": "For whether a high score proves AI use and how to handle a false positive, see the [home page guide](/#false-positive-steps)."
 }
