@@ -5,6 +5,8 @@ import { sectionParts, Updated } from "./copy";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 /** The visitor's table cells: first cell is the range, e.g. "0–20% (none)" or "41–60% (***)" or "81–100%". */
+/** A run of two or three asterisks with a hair space between them: still Turnitin's star notation, never markdown emphasis. */
+const stars = (text: string) => text.replace(/\*{2,}/g, (run) => run.split("").join("\u200A"));
 const RANGE = /(\d+)\s*[–-]\s*(\d+)%/;
 
 function ScoreScale({ rows }: { rows: { cells: string[] }[] }) {
@@ -18,7 +20,7 @@ function ScoreScale({ rows }: { rows: { cells: string[] }[] }) {
   if (bands.length < 2) return null;
   return (
     <figure className="score-scale" aria-label="Turnitin AI score ranges from 0 to 100 percent">
-      <div className="score-scale-bar" role="img" aria-label={bands.map((b) => `${b.label}: ${b.meaning}`).join(". ")}>
+      <div className="score-scale-bar" role="img" aria-label={bands.map((b) => stars(`${b.label}: ${b.meaning}`)).join(". ")}>
         {bands.map((b, i) => (
           <span
             key={b.label}
@@ -31,11 +33,11 @@ function ScoreScale({ rows }: { rows: { cells: string[] }[] }) {
         {bands.map((b, i) => (
           <li key={b.label}>
             <span className="score-scale-chip" data-band={i} aria-hidden="true" />
-            <span>{b.label}</span>
+            <span>{stars(b.label)}</span>
           </li>
         ))}
       </ol>
-      <figcaption>{bands.map((b) => `${b.label} ${b.meaning}`).join(" · ")}</figcaption>
+      <figcaption>{bands.map((b) => stars(`${b.label} ${b.meaning}`)).join(" · ")}</figcaption>
     </figure>
   );
 }

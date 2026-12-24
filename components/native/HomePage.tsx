@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { HeroTool, Section, Faq, Closing, Points, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ScoreTool from "@/components/native/ScoreTool";
+import { siteConfig as config } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Updated, proseBlocks } from "./copy";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -247,6 +248,18 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             band={index % 2 === 1}
           >
             {partsWithFigures(section)}
+            {String(section.id) === "before-you-submit"
+              ? (() => {
+                  const shot = (config.assetPlan ?? []).find((a) => a.route === "/" && a.sectionId === "before-you-submit" && a.path);
+                  if (!shot) return null; const credit = (shot as { attribution?: string }).attribution;
+                  return (
+                    <figure className="attributed-figure">
+                      <img src={shot.path} alt={shot.alt ?? ""} width={1880} height={1253} loading="lazy" />
+                      {credit ? <figcaption>{credit}</figcaption> : null}
+                    </figure>
+                  );
+                })()
+              : null}
             {section.id && figureAfter[String(section.id)] ? figureAfter[String(section.id)]() : null}
           </Section>
           </Fragment>
