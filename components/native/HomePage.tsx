@@ -201,9 +201,14 @@ function RecheckFigure() {
 
 /** A figure that follows a section's content across the full column, rather than standing in a short aside beside it. */
 const figureAfter: Record<string, () => ReactNode> = {
-  "how-it-works": FlowFigure,
-  accuracy: EvidenceFigure,
   "turnitin-score-meaning": BandsFigure,
+};
+
+/* Sections whose figure stands beside the prose (Section's aside) instead of after it: no empty half beside a reading column. */
+const asideFor: Record<string, () => ReactNode> = {
+  "how-it-works": FlowFigure,
+  "detector-accuracy": EvidenceFigure,
+  "before-you-submit": RecheckFigure,
 };
 
 /* Reading figures set into a long section, after the paragraph whose point they draw (index = paragraph order in the body). */
@@ -246,6 +251,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             id={section.id ? String(section.id) : undefined}
             title={section.title ? inline(String(section.title)) : undefined}
             band={index % 2 === 1}
+            aside={section.id && asideFor[String(section.id)] ? asideFor[String(section.id)]() : undefined}
           >
             {partsWithFigures(section)}
             {String(section.id) === "before-you-submit"

@@ -18,6 +18,7 @@
   overflow: hidden;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
+.score-drop.is-over .score-text, .score-drop:focus-within .score-text { border-color: var(--accent); }
 .score-drop.is-over { border-color: var(--accent); background: var(--accent-wash); }
 .score-drop:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
@@ -29,7 +30,9 @@
   min-height: 15rem;
   max-height: none;
   padding: var(--space-m) var(--space-m) var(--space-m) 3.4rem;
-  border: 0;
+  /* The field carries its own 3:1 edge (WCAG 1.4.11); it overlaps the drop's border so one line shows. */
+  border: 1px solid color-mix(in srgb, var(--line-strong), var(--ink) 20%);
+  margin: -1px;
   background:
     linear-gradient(to right, transparent 2.35rem, var(--accent) 2.35rem, var(--accent) calc(2.35rem + 1px), transparent calc(2.35rem + 1px));
   background-color: transparent;
